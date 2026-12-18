@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.m3u
+*.m3u8
+.DS_Store
+*.jks
+*.keystore
+hs_err_pid*.log
