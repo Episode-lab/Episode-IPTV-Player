@@ -1,0 +1,3 @@
+-keep class org.videolan.libvlc.** { *; }
+-keep interface org.videolan.libvlc.** { *; }
+-keep class androidx.media3.decoder.ffmpeg.** { *; }
