@@ -1,0 +1,9 @@
+#EXTM3U url-tvg="/tmp/none.xml.gz, http://epg.example/guide.xml"
+#EXTINF:-1 tvg-id="perviy.ru" tvg-name="Первый канал" tvg-logo="https://example.com/1.png" group-title="Эфирные, федеральные",Первый канал HD
+#EXTVLCOPT:http-user-agent=MyBox/1.0
+http://provider.example/XXX/XXX/101.m3u8
+#EXTINF:-1 tvg-id="" group-title="4K",Nature 4K
+http://provider.example/live/XXX/XXX/202.ts
+#EXTINF:0,Без атрибутов, с запятой
+#EXTGRP:Кино
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8

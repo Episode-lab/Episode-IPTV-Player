@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+ <channel id="Perviy.ru"><display-name lang="ru">Первый канал</display-name></channel>
+ <channel id="nat"><display-name>Nature UHD</display-name></channel>
+ <programme start="20261113200000 +0300" stop="20261113210000 +0300" channel="Perviy.ru"><title lang="ru">Время</title><desc>Новости</desc></programme>
+ <programme start="20261113210000 +0300" stop="20261113223000 +0300" channel="Perviy.ru"><title>Фильм</title></programme>
+ <programme start="20261113200000 +0000" stop="20261113230000 +0000" channel="nat"><title><![CDATA[Planet & Earth]]></title></programme>
+ <programme start="20200101000000 +0000" stop="20200101010000 +0000" channel="nat"><title>old</title></programme>
+</tv>
