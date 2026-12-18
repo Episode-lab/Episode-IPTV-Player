@@ -30,6 +30,10 @@
 | `v1` (ETV) | The player with playlists, archive, TV guide and all settings. |
 | `v1c` (ETV cam) | The same player and a camera window. A recorder or an IP camera appears in a small window over the channel. You can swap the camera and the channel. Hikvision, Dahua and custom addresses. You enter the login and password yourself. |
 
+## ETV for Mac
+
+A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/episode-tv/releases/latest).
+
 ## Requirements
 
 - **Android 7.0 or newer** (API 24).
