@@ -44,6 +44,20 @@
 
 Версия плеера для macOS лежит в [`mac/`](mac/README.ru.md). Скачайте `ETV-for-Mac-1.0.0.dmg` из [последнего релиза](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
+## Скриншоты
+
+Главное меню, панель плеера и настройки. Своих каналов в приложении нет.
+
+<p align="center">
+  <img src="docs/screenshots/etv-menu.png" alt="Главное меню ETV: каналы, избранное, недавние, программа, архив, поиск, плейлисты, настройки" width="260">
+</p>
+<p align="center">
+  <img src="docs/screenshots/etv-player-bar.png" alt="Панель плеера ETV: список, эфир, архив, программа, назад, перемотка на 30 секунд, пауза, вперёд, далее, избранное, камера, настройки, стоп" width="760">
+</p>
+<p align="center">
+  <img src="docs/screenshots/etv-settings.png" alt="Настройки ETV: вид, плеер, картинка, звук, плейлисты и программа, таймер и запуск, камеры" width="760">
+</p>
+
 ## Требования
 
 - **Android 7.0 или новее** (API 24).

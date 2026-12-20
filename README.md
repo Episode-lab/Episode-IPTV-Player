@@ -44,6 +44,20 @@ Details: [Requirements](#requirements) for Android and [`mac/README.md`](mac/REA
 
 A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
+## Screenshots
+
+Main menu, player bar and settings. The app shows no channels of its own.
+
+<p align="center">
+  <img src="docs/screenshots/etv-menu.png" alt="ETV main menu: Channels, Favourites, Recent, TV guide, Archive, Search, Playlists, Settings" width="260">
+</p>
+<p align="center">
+  <img src="docs/screenshots/etv-player-bar.png" alt="ETV player bar: list, live, archive, TV guide, previous, rewind 30 seconds, pause, forward 30 seconds, next, favourite, camera, settings, stop" width="760">
+</p>
+<p align="center">
+  <img src="docs/screenshots/etv-settings.png" alt="ETV settings: Look, Player, Picture, Sound, Playlists and guide, Timer and start-up, Cameras" width="760">
+</p>
+
 ## Requirements
 
 - **Android 7.0 or newer** (API 24).
