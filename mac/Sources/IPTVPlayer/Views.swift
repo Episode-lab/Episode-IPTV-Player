@@ -57,9 +57,17 @@ struct WelcomeView: View {
                     Button { state.openFilePanel() } label: {
                         Label("Открыть файл…", systemImage: "folder")
                     }
+                    Button { openPartnerLink() } label: {
+                        Label("Получить плейлист: регистрация у партнёра", systemImage: "person.badge.plus")
+                    }
                 }
                 .controlSize(.large)
                 .padding(.top, 8)
+                Text("Нет плейлиста? Плейлист выдаёт провайдер после регистрации, есть тестовый период. Партнёрская ссылка.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 480)
             }
         }
         .padding(40)

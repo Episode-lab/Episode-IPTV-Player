@@ -28,7 +28,7 @@
 
 ## Install
 
-1. Open the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) and download `ETV-for-Mac-1.0.0.dmg`.
+1. Open the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) and download `ETV-for-Mac-1.1.0.dmg`.
 2. Double-click the dmg file. A window opens.
 3. Drag `IPTV Player` onto the `Applications` folder in that window.
 4. **First start only:** right-click the app, choose **Open**, then click **Open** again. The app is not from the App Store, so macOS asks once.

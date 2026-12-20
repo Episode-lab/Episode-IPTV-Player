@@ -99,3 +99,5 @@
 "В плейлисте ссылка на телепрограмму не указана." = "The playlist does not specify a program guide link.";
 "Из плейлиста: %@" = "From the playlist: %@";
 "Обновить телепрограмму" = "Refresh Program Guide";
+"Получить плейлист: регистрация у партнёра" = "Get a Playlist: Sign Up with a Partner";
+"Нет плейлиста? Плейлист выдаёт провайдер после регистрации, есть тестовый период. Партнёрская ссылка." = "No playlist? The provider gives you a playlist after sign-up, and there is a trial period. Partner link.";

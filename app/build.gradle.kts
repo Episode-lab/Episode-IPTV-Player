@@ -11,8 +11,8 @@ android {
         minSdk = 24
         // 29: на Android 11 приложение может читать .m3u с флешки и из «Загрузок» обычным разрешением
         targetSdk = 29
-        versionCode = 1
-        versionName = "v1"
+        versionCode = 2
+        versionName = "v1.1"
         ndk { abiFilters += listOf("armeabi-v7a") }
     }
     buildTypes {
@@ -28,7 +28,7 @@ android {
     flavorDimensions += "kind"
     productFlavors {
         create("v1") { dimension = "kind"; resValue("string", "app_name", "ETV") }
-        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1c"; resValue("string", "app_name", "ETV cam") }
+        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.1c"; resValue("string", "app_name", "ETV cam") }
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }

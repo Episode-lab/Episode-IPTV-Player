@@ -39,6 +39,8 @@ struct AppCommands: Commands {
             Button("Обновить плейлист") { Task { await state.reload() } }
                 .keyboardShortcut("r")
                 .disabled(state.sourceURL == nil)
+            Divider()
+            Button("Получить плейлист: регистрация у партнёра") { openPartnerLink() }
         }
         CommandMenu("Канал") {
             Button("Следующий канал") { state.step(1) }
@@ -63,4 +65,12 @@ struct AppCommands: Commands {
                 .disabled(state.current == nil)
         }
     }
+}
+
+/// Короткий адрес партнёрской ссылки на сайте автора. Меняется в одном месте.
+let partnerURLString = "https://episode-lab.github.io/go/iptv/"
+
+/// Открывает партнёрскую ссылку в браузере по умолчанию.
+func openPartnerLink() {
+    if let u = URL(string: partnerURLString) { NSWorkspace.shared.open(u) }
 }

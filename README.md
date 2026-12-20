@@ -27,9 +27,11 @@ Details: [Requirements](#requirements) for Android and [`mac/README.md`](mac/REA
 - **Three ways to add a playlist.** From a file (USB stick or storage), from a link (short links work too), or from a phone by scanning a QR code.
 - **Channels.** Groups, search, favourites (hold OK) and a list of recent channels.
 - **TV guide and archive.** Programme information and playback of past programmes, when your provider supplies them.
-- **Player.** Audio track, subtitles, resolution and picture format. Two engines: Media3 (ExoPlayer) and VLC. A stop timer asks "Are you still watching?".
+- **Player.** Pause and resume, audio track, subtitles, resolution and picture format. Two engines: Media3 (ExoPlayer) and VLC. A stop timer asks "Are you still watching?".
+- **Resolution by connection speed.** If a stream offers several resolutions, the Auto mode picks the one that fits your connection. When the connection is weak, the resolution goes down by itself. You can also choose a resolution by hand.
 - **Made for a remote.** Works with a normal remote and with an air mouse. Up and down switch channels while a channel plays.
 - **Sound on weak boxes.** The normal mode mixes 5.1 and 7.1 sound down to stereo. This removes crackling on some boxes.
+- **Volume leveling.** An optional setting. The loudness stays the same on all channels, so you do not turn the volume up and down when you switch channels.
 - **Looks.** Four home screens (menu with preview, grid, tiles, video first) and five accent colours.
 - **Languages.** English, Russian, Ukrainian.
 
@@ -42,7 +44,7 @@ Details: [Requirements](#requirements) for Android and [`mac/README.md`](mac/REA
 
 ## ETV for Mac
 
-A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
+A macOS version of the player lives in [`mac/`](mac/README.md). It is a simpler player: it has no catch-up archive. Download `ETV-for-Mac-1.1.0.dmg` from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
 ## Need a playlist?
 

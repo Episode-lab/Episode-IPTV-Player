@@ -86,9 +86,15 @@ fun Field(value: String, hint: String, modifier: Modifier = Modifier, url: Boole
 }
 
 // ======================= Плейлисты =======================
+/** Открывает партнёрскую ссылку в браузере. Если браузера нет (часть приставок), ничего не происходит. */
+fun openPartner(ctx: android.content.Context) {
+    try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://" + PARTNER_URL)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) { }
+}
+
 @Composable
 fun SourcesScreen(app: AppState) {
     val f = remember { FocusRequester() }
+    val ctx = LocalContext.current
     val welcome = app.sources.isEmpty()
     Column(Modifier.fillMaxSize()) {
         if (welcome) Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 34.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -127,6 +133,14 @@ fun SourcesScreen(app: AppState) {
                             Icon(typeIcon(t), null, Modifier.size(if (welcome) 46.dp else 32.dp), onPress(a, LocalAccent.current))
                             Column { Txt(typeTitle(t), 19.sp, onPress(a), FontWeight.Bold); Txt(typeSub(t), 13.sp, onPress(a, TextDim), lines = 2) }
                         }
+                    }
+                }
+                // третья-четвёртая карточка: получить плейлист по партнёрской ссылке (адрес виден на карточке)
+                Press({ openPartner(ctx) },
+                    Modifier.weight(1f).height(if (welcome) 190.dp else 120.dp), idle = Surface1, grow = 1.02f, shape = RoundedCornerShape(18.dp)) { a ->
+                    Column(Modifier.fillMaxSize().padding(18.dp), Arrangement.SpaceBetween) {
+                        Icon(Icons.Rounded.PersonAdd, null, Modifier.size(if (welcome) 46.dp else 32.dp), onPress(a, LocalAccent.current))
+                        Column { Txt(L.partnerBtn(), 19.sp, onPress(a), FontWeight.Bold); Txt(L.partnerTitle(), 13.sp, onPress(a, TextDim), lines = 2) }
                     }
                 }
             }
@@ -331,6 +345,7 @@ private class Sec(val icon: ImageVector, val title: String, val sub: String)
 @Composable
 fun SettingsScreen(app: AppState) {
     val s = app.settings
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val canSwitch = (androidx.compose.ui.platform.LocalContext.current as? dev.tv.app.MainActivity)?.screenMode?.canSwitch == true
     val f = remember { FocusRequester() }
     val secs = listOf(
@@ -390,6 +405,7 @@ fun SettingsScreen(app: AppState) {
                     }
                     4 -> {
                         item { Line(L.playlists(), "${app.sources.size}") { Btn(L.open(), Icons.AutoMirrored.Rounded.PlaylistAdd) { app.go(Screen.Sources) } } }
+                        item { Line(L.partnerTitle(), L.partnerSub()) { Btn(L.partnerBtn(), Icons.Rounded.PersonAdd) { openPartner(ctx) } } }
                         item { Switch(L.hideAdult(), null, s.hideAdult) { app.update { it.copy(hideAdult = !it.hideAdult) } } }
                         item { Line(L.epgName(), app.epgStatus?.invoke()) { Btn(L.update(), Icons.Rounded.Refresh) { app.updateEpg(force = true) } } }
                         item {
