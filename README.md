@@ -1,16 +1,26 @@
-# ETV
+# IPTV Player Toolkit
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
 ![Platform: Android](https://img.shields.io/badge/Platform-Android_7.0%2B-3DDC84)
 ![CPU: ARM 32-bit](https://img.shields.io/badge/CPU-armeabi--v7a-blue)
 
-**ETV is a free IPTV player for Android TV boxes.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**.
+**IPTV Player Toolkit is a set of free IPTV players for M3U and M3U8 playlists.** It has **ETV** for Android TV and Android TV boxes, **ETV cam** (the same player with a camera window) and **ETV for Mac** for macOS, on Intel and Apple Silicon. The apps contain **no channels and no playlists**. You add your own playlist.
 
 [Русская версия](README.ru.md) · Part of [Episode Lab](https://episode-lab.github.io)
 
 > **Important.** This is an experiment, published for information and for personal, non-commercial use. It is provided as is, without warranty. You are fully responsible for the content that you play and for following the rules of your provider and your country. Read [DISCLAIMER.md](DISCLAIMER.md).
 
-*Keywords: IPTV player, M3U player, Android TV, TV box, EPG, catch-up archive, Media3, ExoPlayer, VLC, Jetpack Compose, Kotlin.*
+*Keywords: IPTV player, M3U player, M3U8 player, IPTV for Android TV, Android TV box IPTV, IPTV player for Mac, macOS IPTV player, Apple Silicon, Intel Mac, EPG, XMLTV, catch-up archive, Media3, ExoPlayer, VLC, VLCKit, Jetpack Compose, Kotlin, Swift.*
+
+## Which device is supported
+
+| Device | App | Notes |
+|---|---|---|
+| Android TV and Android TV box, Android 7.0 or newer | ETV, ETV cam | Made for a remote or an air mouse. Tested on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). |
+| Android phone or tablet, Android 7.0 or newer | ETV | Phones are **not tested**. The app is designed for a TV remote. A phone without 32-bit ARM support cannot install it. |
+| Mac with Intel or Apple Silicon, macOS 13 Ventura or newer | ETV for Mac | Universal build. It covers older Intel Macs that run macOS 13 and new Apple Silicon Macs. macOS 12 and older are **not supported**. |
+
+Details: [Requirements](#requirements) for Android and [`mac/README.md`](mac/README.md) for Mac.
 
 ## Features
 
@@ -32,7 +42,7 @@
 
 ## ETV for Mac
 
-A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/episode-tv/releases/latest).
+A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
 ## Requirements
 

@@ -5,7 +5,9 @@
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 
-**ETV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**.
+**ETV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**. Он входит в набор [IPTV Player Toolkit](../README.ru.md). Он работает на Mac с Intel и на Mac с Apple Silicon под macOS 13 Ventura или новее. Подходят старые Mac с Intel, которые тянут macOS 13, и новые Mac. macOS 12 и старее не поддерживаются.
+
+*Ключевые слова: IPTV-плеер для Mac, M3U-плеер для macOS, M3U8, Apple Silicon, Intel Mac, универсальная сборка, EPG, XMLTV, VLCKit, Swift.*
 
 [English version](README.md) · [ETV для Android](../README.ru.md) · Часть [Episode Lab](https://episode-lab.github.io)
 
@@ -26,7 +28,7 @@
 
 ## Установка
 
-1. Откройте [последний релиз](https://github.com/Episode-lab/episode-tv/releases/latest) и скачайте `ETV-for-Mac-1.0.0.dmg`.
+1. Откройте [последний релиз](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) и скачайте `ETV-for-Mac-1.0.0.dmg`.
 2. Дважды щёлкните по dmg-файлу. Откроется окно.
 3. Перетащите `IPTV Player` на папку «Программы» в этом окне.
 4. **Только первый запуск:** щёлкните по приложению правой кнопкой, выберите **Открыть**, затем ещё раз **Открыть**. Приложение не из App Store, поэтому macOS спрашивает один раз.

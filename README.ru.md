@@ -1,14 +1,26 @@
-# ETV
+# IPTV Player Toolkit
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
 ![Platform: Android](https://img.shields.io/badge/Platform-Android_7.0%2B-3DDC84)
 ![CPU: ARM 32-bit](https://img.shields.io/badge/CPU-armeabi--v7a-blue)
 
-**ETV — бесплатный IPTV-плеер для приставок Android TV.** Он воспроизводит списки M3U, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**.
+**IPTV Player Toolkit — набор бесплатных IPTV-плееров для списков M3U и M3U8.** В нём **ETV** для Android TV и приставок Android TV, **ETV cam** (тот же плеер с окном камеры) и **ETV for Mac** для macOS, на Intel и Apple Silicon. В приложениях **нет каналов и нет плейлистов**. Список вы добавляете сами.
 
 [English version](README.md) · Проект [Episode Lab](https://episode-lab.github.io)
 
 > **Важно.** Это эксперимент, опубликованный для ознакомления и личного некоммерческого использования. Он предоставляется как есть, без гарантий. Вы полностью отвечаете за контент, который воспроизводите, и за соблюдение правил вашего провайдера и вашей страны. Прочтите [DISCLAIMER.md](DISCLAIMER.md).
+
+*Ключевые слова: IPTV-плеер, M3U-плеер, M3U8, IPTV для Android TV, IPTV для приставки Android, IPTV-плеер для Mac, macOS, Apple Silicon, Intel Mac, телепрограмма EPG, XMLTV, архив передач, Media3, ExoPlayer, VLC, VLCKit, Jetpack Compose, Kotlin, Swift.*
+
+## Какие устройства подходят
+
+| Устройство | Приложение | Примечание |
+|---|---|---|
+| Android TV и приставка Android TV, Android 7.0 или новее | ETV, ETV cam | Рассчитано на пульт или аэромышь. Проверено на Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9). |
+| Телефон или планшет Android, Android 7.0 или новее | ETV | Телефоны **не проверялись**. Приложение рассчитано на пульт ТВ. На телефон без поддержки 32-битного ARM оно не установится. |
+| Mac с Intel или Apple Silicon, macOS 13 Ventura или новее | ETV for Mac | Универсальная сборка. Подходит старым Mac с Intel, на которых работает macOS 13, и новым Mac с Apple Silicon. macOS 12 и старее **не поддерживаются**. |
+
+Подробности: раздел «Требования» для Android и [`mac/README.ru.md`](mac/README.ru.md) для Mac.
 
 ## Возможности
 
@@ -30,7 +42,7 @@
 
 ## ETV for Mac
 
-Версия плеера для macOS лежит в [`mac/`](mac/README.ru.md). Скачайте `ETV-for-Mac-1.0.0.dmg` из [последнего релиза](https://github.com/Episode-lab/episode-tv/releases/latest).
+Версия плеера для macOS лежит в [`mac/`](mac/README.ru.md). Скачайте `ETV-for-Mac-1.0.0.dmg` из [последнего релиза](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
 ## Требования
 
