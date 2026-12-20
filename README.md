@@ -44,6 +44,10 @@ Details: [Requirements](#requirements) for Android and [`mac/README.md`](mac/REA
 
 A macOS version of the player lives in [`mac/`](mac/README.md). Download `ETV-for-Mac-1.0.0.dmg` from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
 
+## Need a playlist?
+
+ETV has no playlists of its own. It was tested with a playlist provider that offers a free trial period. Partner link: https://episode-lab.github.io/go/iptv/
+
 ## Screenshots
 
 Main menu, player bar and settings. The app shows no channels of its own.
