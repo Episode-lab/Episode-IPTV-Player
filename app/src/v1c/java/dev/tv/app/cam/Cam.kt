@@ -44,7 +44,7 @@ private object C {
         "The Camera button in the player bar opens a camera window over the channel. Click the window (or long-press the Camera button) to swap the camera and the channel. Back returns the channel to full screen.")
     val kind = T("Что подключаем", "Що підключаємо", "Device")
     val own = T("Своя ссылка", "Власне посилання", "Own link")
-    val host = T("Адрес регистратора, например 192.168.1.64", "Адреса реєстратора, наприклад 192.168.1.64", "Recorder address, for example 192.168.1.64")
+    val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10")
     val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera")
     val user = T("Логин", "Логін", "Login")
     val pass = T("Пароль", "Пароль", "Password")
@@ -147,7 +147,7 @@ class Cam(private val ctx: Context) {
         if (attached) start()
     }
     private fun esc(t: String) = t.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;")
-    private fun page() = """<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ETV</title>
+    private fun page() = """<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Episode IPTV cam</title>
 <style>body{background:#0a0d12;color:#f2f5f8;font:17px/1.45 system-ui,sans-serif;padding:28px 20px;max-width:560px;margin:auto}h1{font-size:26px}label{display:block;color:#98a4b3;margin-top:12px;font-size:14px}input,select,button{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;border:0;padding:14px;margin:4px 0;background:#1c232e;color:#f2f5f8;min-height:54px}button{background:#ff6b3d;color:#0a0d12;font-weight:700;margin-top:18px}#m{font-weight:600}</style>
 <h1>${C.name()}</h1>
 <label>${C.kind()}</label><select id="kind" onchange="t()"><option value="0">Hikvision</option><option value="1">Dahua</option><option value="2">${C.own()}</option></select>

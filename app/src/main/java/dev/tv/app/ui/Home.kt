@@ -62,6 +62,8 @@ fun navItems(app: AppState) = listOf(
     NavItem(Icons.Rounded.Search, L.search()) { app.go(Screen.Search) },
     NavItem(Icons.AutoMirrored.Rounded.PlaylistAdd, L.playlists()) { app.go(Screen.Sources) },
     NavItem(Icons.Rounded.Settings, L.settings()) { app.go(Screen.Settings) },
+    // «Проверить обновления»: открывает раздел «Обновления» и сразу проверяет
+    NavItem(Icons.Rounded.SystemUpdateAlt, L.updates(), app.upd.st is UpdSt.Found) { app.settingsUpd = true; app.go(Screen.Settings); app.upd.check(quiet = false) },
 )
 
 // ======================= Вариант 1: полоска значков, группы, каналы, карточка передачи =======================

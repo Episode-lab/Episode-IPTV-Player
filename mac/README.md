@@ -1,19 +1,18 @@
-# ETV for Mac
+# Episode IPTV for Mac: IPTV player for Mac
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
+![Version: 1.2](https://img.shields.io/badge/Version-1.2-orange)
 
-**ETV for Mac is a free IPTV player for macOS.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**. It is part of the [IPTV Player Toolkit](../README.md). It runs on Intel Macs and on Apple Silicon Macs with macOS 13 Ventura or newer. This covers older Intel Macs that can run macOS 13 and new Macs. macOS 12 and older are not supported.
+**Episode IPTV for Mac is a free IPTV player for macOS.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**. It is part of [Episode IPTV Player](../README.md) (repository IPTV-Player-Toolkit). It runs on Intel Macs and on Apple Silicon Macs with macOS 13 Ventura or newer. This covers older Intel Macs that can run macOS 13 and new Macs. macOS 12 and older are not supported.
 
-*Keywords: IPTV player for Mac, M3U player for macOS, M3U8, Apple Silicon, Intel Mac, universal build, EPG, XMLTV, VLCKit, Swift.*
-
-[Русская версия](README.ru.md) · [ETV for Android](../README.md) · Part of [Episode Lab](https://episode-lab.github.io)
+[Русская версия](README.ru.md) · [Episode IPTV for Android](../README.md) · Part of [Episode Lab](https://episode-lab.github.io)
 
 > **Disclaimer.** This is an experiment, published for information and for personal, non-commercial use. It is provided as is, without warranty. You are fully responsible for the content that you play and for following the rules of your provider and your country. Read [DISCLAIMER.md](../DISCLAIMER.md).
 
-![ETV for Mac: channel list, video and program guide](docs/img/04-playing.png)
+![Episode IPTV for Mac: channel list, video and program guide](docs/img/04-playing.png)
 
 ## Features
 
@@ -24,15 +23,16 @@
 | Program guide | XMLTV guide from the playlist or from your own link. |
 | Player | Audio track choice, full screen, volume, keyboard control. |
 | Languages | English, Russian (follows the system language). |
-| Privacy | No account, no analytics. The app talks only to the addresses that you add. |
+| Updates | **Check for Updates…** in the app menu and in Settings. At launch the app checks GitHub, at most once a day (on by default, you can turn it off in Settings). When a newer version exists, it asks: **Open Release Page** or **Later**. It does not download or install anything by itself. |
+| Privacy | No account, no analytics. The app talks to the addresses that you add, and to `api.github.com` for the update check. The check sends only the `User-Agent` header with the app version. |
 
 ## Install
 
-1. Open the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) and download `ETV-for-Mac-1.1.0.dmg`.
+1. Open the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) and download `Episode-IPTV-for-Mac-1.2.0.dmg`. Version 1.1 had the name `ETV-for-Mac-1.1.0.dmg`.
 2. Double-click the dmg file. A window opens.
-3. Drag `IPTV Player` onto the `Applications` folder in that window.
+3. Drag `Episode IPTV for Mac` onto the `Applications` folder in that window. If you have the old app `IPTV Player`, you can delete it after that: your playlist, favourites and settings stay, because the app identifier did not change.
 4. **First start only:** right-click the app, choose **Open**, then click **Open** again. The app is not from the App Store, so macOS asks once.
-5. If macOS says that the app is damaged, open Terminal and run: `xattr -dr com.apple.quarantine "/Applications/IPTV Player.app"`
+5. If macOS says that the app is damaged, open Terminal and run: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV for Mac.app"`
 6. Click **Paste URL…** and paste the playlist link from your provider. Or click **Open File…**.
 
 | Step | Screenshot |

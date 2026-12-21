@@ -171,7 +171,7 @@ fun AddScreen(app: AppState, type: SourceType) {
         }
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 40.dp)) {
             when (type) {
-                SourceType.FILE -> FilePick { f -> run { app.addFile(f) } }
+                SourceType.FILE -> FilePick({ f -> run { app.addFile(f) } }, { u -> run { app.addUri(u) } }, { error = it })
                 SourceType.LINK -> LinkForm { u, n -> run { app.addLink(u, n) } }
                 SourceType.PHONE -> PhonePane({ u -> run { app.addLink(u, "", SourceType.PHONE) } }, { n, b -> run { app.addBytes(n, b) } })
             }
@@ -211,15 +211,33 @@ private fun roots(ctx: Context): List<Entry> {
     return usb.map { Entry(it, "${L.usb()} ${it.name}", true) } + Entry(main, L.storage(), true) + Entry(File(main, "Download"), "Download", true)
 }
 
+/**
+ * Свой просмотр флешки и памяти (удобно с пульта) и системный выбор файла.
+ * Android 11+ при targetSdk 35 показывает своему просмотру не все файлы, а Android 13+ не даёт разрешение на чтение вовсе:
+ * тогда файл открывают через системный выбор. На части ТВ-приставок системного выбора нет — тогда подсказка.
+ */
 @Composable
-private fun FilePick(onPick: (File) -> Unit) {
+private fun FilePick(onPick: (File) -> Unit, onDoc: (android.net.Uri) -> Unit, onError: (String) -> Unit) {
     val ctx = LocalContext.current
-    fun has() = ctx.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    val legacy = android.os.Build.VERSION.SDK_INT <= 32
+    fun has() = !legacy || ctx.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
     var ok by remember { mutableStateOf(has()) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok = it }
+    val get = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { u -> if (u != null) onDoc(u) }
+    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) onDoc(u) }
+    fun system() {
+        try { open.launch(arrayOf("*/*")) } catch (e: android.content.ActivityNotFoundException) {
+            try { get.launch("*/*") } catch (e: android.content.ActivityNotFoundException) { onError(L.noPicker()) }
+        }
+    }
     val f = remember { FocusRequester() }
     if (!ok) {
-        Box(Modifier.fillMaxSize(), Alignment.Center) { Btn(L.needAccess(), Icons.Rounded.FolderOpen, primary = true, focus = f) { ask.launch(Manifest.permission.READ_EXTERNAL_STORAGE) } }
+        Box(Modifier.fillMaxSize(), Alignment.Center) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Btn(L.needAccess(), Icons.Rounded.FolderOpen, primary = true, focus = f) { ask.launch(Manifest.permission.READ_EXTERNAL_STORAGE) }
+                Btn(L.sysPick(), Icons.Rounded.FileOpen) { system() }
+            }
+        }
         f.grab(); return
     }
     // флешку могли вставить уже при открытом экране
@@ -238,6 +256,13 @@ private fun FilePick(onPick: (File) -> Unit) {
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(230.dp), Arrangement.spacedBy(6.dp)) {
             rootList.forEachIndexed { i, r -> FileRow(r, dir.path.startsWith(r.file.path), if (i == 0) f else null) { dir = r.file } }
+            Spacer(Modifier.height(6.dp))
+            Press({ system() }, Modifier.fillMaxWidth().height(46.dp), idle = Surface2) { a ->
+                Row(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.FileOpen, null, Modifier.size(22.dp), onPress(a, LocalAccent.current)); Spacer(Modifier.width(12.dp))
+                    Txt(L.sysPick(), 14.sp, onPress(a), FontWeight.SemiBold)
+                }
+            }
         }
         Spacer(Modifier.width(16.dp))
         val ls = rememberLazyListState()
@@ -287,7 +312,7 @@ private fun qrBitmap(t: String): Bitmap {
     return Bitmap.createBitmap(px, m.width, m.height, Bitmap.Config.ARGB_8888)
 }
 
-private fun phonePage() = """<!doctype html><html lang="${lang.code}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ETV</title>
+private fun phonePage() = """<!doctype html><html lang="${lang.code}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Episode IPTV</title>
 <style>body{margin:0;background:#0a0d12;color:#f2f5f8;font:17px/1.45 system-ui,sans-serif;padding:28px 20px;max-width:520px;margin:auto}h1{font-size:26px}textarea,button,input{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;border:0;padding:14px;margin:8px 0}textarea,input{background:#1c232e;color:#f2f5f8;min-height:54px}button{background:#ff6b3d;color:#0a0d12;font-weight:700;min-height:54px}p{color:#98a4b3}#m{color:#f2f5f8;font-weight:600}</style>
 <h1>${L.add()}</h1><textarea id="u" rows="3" placeholder="${L.linkHint()}" autocapitalize="off" autocorrect="off"></textarea><button onclick="s('link',u.value)">${L.send()}</button>
 <p>${L.orFile()}</p><input id="f" type="file"><button onclick="f.files[0]&&s('file',f.files[0],f.files[0].name)">${L.send()}</button><p id="m"></p>
@@ -351,13 +376,13 @@ fun SettingsScreen(app: AppState) {
     val secs = listOf(
         Sec(Icons.Rounded.Palette, L.secLook(), L.secLookSub()), Sec(Icons.Rounded.PlayCircle, L.secPlayer(), L.secPlayerSub()),
         Sec(Icons.Rounded.Tv, L.secPicture(), L.secPictureSub()), Sec(Icons.Rounded.Headphones, L.secSound(), L.secSoundSub()),
-        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSub())) +
+        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSub()), Sec(Icons.Rounded.SystemUpdateAlt, L.secUpd(), L.secUpdSub())) +
         if (app.cam.enabled) listOf(Sec(Icons.Rounded.Videocam, L.secCam(), L.secCamSub())) else emptyList()
     // кнопка «Камера» без настроенной камеры ведёт сразу в её раздел
-    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else -1).also { app.settingsCam = false } }
+    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else if (app.settingsUpd) UPD_SEC else -1).also { app.settingsCam = false; app.settingsUpd = false } }
     BackLayer(sec >= 0) { sec = -1 }
     Column(Modifier.fillMaxSize()) {
-        Header(if (sec < 0) L.settings() else L.settings() + "  ›  " + secs[sec].title, { if (sec >= 0) sec = -1 else app.back() }) { Txt("ETV ${BuildConfig.VERSION_NAME}", 13.sp, TextDim) }
+        Header(if (sec < 0) L.settings() else L.settings() + "  ›  " + secs[sec].title, { if (sec >= 0) sec = -1 else app.back() }) { Txt("${androidx.compose.ui.res.stringResource(dev.tv.app.R.string.app_name)} ${BuildConfig.VERSION_NAME}", 13.sp, TextDim) }
         if (sec < 0) {
             Column(Modifier.weight(1f).padding(start = 88.dp, end = 88.dp, top = 6.dp, bottom = 30.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val perRow = if (secs.size > 6) 4 else 3
@@ -430,6 +455,7 @@ fun SettingsScreen(app: AppState) {
                             }
                         }
                     }
+                    UPD_SEC -> updateItems(app)
                     else -> app.cam.settings(this)
                 }
             }

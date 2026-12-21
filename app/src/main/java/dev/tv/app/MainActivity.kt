@@ -69,5 +69,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStart() { super.onStart(); app.touch(); app.uiStarted(); app.player.wake(); app.cam.wake() }
+    // вернулись с экрана «Разрешить установку из этого приложения»: продолжаем обновление
+    override fun onResume() { super.onResume(); app.upd.resumed() }
     override fun onStop() { super.onStop(); app.uiStopped(); app.player.suspend(); app.cam.suspend() }
 }

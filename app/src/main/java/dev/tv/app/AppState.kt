@@ -85,7 +85,20 @@ data class Settings(
     val gridCols: Int = 8,
     /** Выравнивать громкость между каналами. */
     val level: Boolean = true,
+    /** Проверять обновление на GitHub при запуске, не чаще раза в сутки. Новый ключ v1.2: у старых установок его нет, берётся true. */
+    val autoUpdate: Boolean = true,
 )
+
+/**
+ * Настройки из SharedPreferences «devtv». Ключи v1.0/v1.1 читаются как раньше; новые ключи (v1.2: autoUpdate) имеют значение по умолчанию.
+ * При смене версии ничего не сбрасывается (проверка — UpdateTest.oldPrefsKept).
+ */
+internal fun loadSettings(prefs: android.content.SharedPreferences): Settings {
+    fun <E : Enum<E>> enum(key: String, def: E): E = runCatching { def.javaClass.enumConstants!!.first { it.name == prefs.getString(key, null) } }.getOrDefault(def)
+    return Settings().let { d -> Settings(enum("layout", d.layout), prefs.getInt("accent", 0), prefs.getBoolean("startLast", false), prefs.getBoolean("hideAdult", true),
+        enum("engine", d.engine), prefs.getInt("buffer", d.bufferSec), prefs.getString("audioLang", "")!!, enum("aspect", d.aspect),
+        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), prefs.getBoolean("autoUpdate", d.autoUpdate)) }
+}
 
 sealed interface Screen {
     data object Home : Screen
@@ -125,6 +138,9 @@ class AppState(private val ctx: Context) {
     var panelOpen by mutableStateOf(false)
     /** Открыть настройки сразу на разделе камер. */
     var settingsCam = false
+    /** Открыть настройки сразу на разделе обновлений. */
+    var settingsUpd = false
+    val upd = Updater(ctx, scope, prefs) { say(it) }
     var toast by mutableStateOf<String?>(null); private set
     fun say(t: String) { toast = t; scope.launch { delay(4000); if (toast == t) toast = null } }
 
@@ -164,6 +180,7 @@ class AppState(private val ctx: Context) {
             epgVersion++
             openActive(first = true)
             ready = true
+            upd.atStart(settings.autoUpdate)
         }
         scope.launch { while (true) { refreshNow(); delay(30_000) } }
         scope.launch { while (true) { checkIdle(); delay(1000) } }
@@ -278,6 +295,15 @@ class AppState(private val ctx: Context) {
         val text = withContext(Dispatchers.IO) { Links.decode(f.inputStream().use { Links.readAll(it) }) }
         addText(text, f.nameWithoutExtension, SourceType.FILE, "")
     }
+    /** Файл из системного выбора файлов (Android 11+ не даёт читать флешку напрямую). */
+    suspend fun addUri(u: android.net.Uri): String? = guard {
+        val (name, bytes) = withContext(Dispatchers.IO) {
+            val r = ctx.contentResolver
+            val n = runCatching { r.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } }.getOrNull() ?: "IPTV"
+            n to ((r.openInputStream(u) ?: throw LinkError(LinkError.Kind.EMPTY)).use { Links.readAll(it) })
+        }
+        addText(withContext(Dispatchers.IO) { Links.decode(bytes) }, name.substringBeforeLast('.').ifBlank { "IPTV" }, SourceType.FILE, "")
+    }
     suspend fun addBytes(name: String, b: ByteArray): String? = guard {
         addText(withContext(Dispatchers.IO) { Links.decode(Links.readAll(b.inputStream())) }, name.substringBeforeLast('.').ifBlank { "IPTV" }, SourceType.PHONE, "")
     }
@@ -363,16 +389,13 @@ class AppState(private val ctx: Context) {
         if (old.layout != s.layout) panelOpen = false
         prefs.edit().putString("layout", s.layout.name).putInt("accent", s.accent).putBoolean("startLast", s.startLast).putBoolean("hideAdult", s.hideAdult)
             .putString("engine", s.engine.name).putInt("buffer", s.bufferSec).putString("audioLang", s.audioLang).putString("aspect", s.aspect.name)
-            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).apply()
+            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).putBoolean("autoUpdate", s.autoUpdate).apply()
         if (old.engine != s.engine || old.bufferSec != s.bufferSec || old.audioLang != s.audioLang || old.pcm != s.pcm || old.softVideo != s.softVideo || old.level != s.level) player.rebuild()
         if (old.aspect != s.aspect) player.applyAspect()
         if (old.epgUrl != s.epgUrl) updateEpg(force = true)
     }
 
-    private inline fun <reified E : Enum<E>> enum(key: String, def: E) = runCatching { enumValueOf<E>(prefs.getString(key, null)!!) }.getOrDefault(def)
-    private fun readSettings() = Settings().let { d -> Settings(enum("layout", d.layout), prefs.getInt("accent", 0), prefs.getBoolean("startLast", false), prefs.getBoolean("hideAdult", true),
-        enum("engine", d.engine), prefs.getInt("buffer", d.bufferSec), prefs.getString("audioLang", "")!!, enum("aspect", d.aspect),
-        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true)) }
+    private fun readSettings() = loadSettings(prefs)
 
     private fun readList(k: String): List<String> = runCatching { JSONArray(prefs.getString(k, "[]")).let { a -> List(a.length()) { a.getString(it) } } }.getOrDefault(emptyList())
     private fun writeList(k: String, l: List<String>) = prefs.edit().putString(k, JSONArray(l).toString()).apply()

@@ -53,6 +53,8 @@ fun Root(app: AppState, exit: () -> Unit) {
             app.toast?.let { Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp).clipTo(14).background(TextMain).padding(horizontal = 22.dp, vertical = 12.dp)) { Txt(it, 15.sp, Ink, FontWeight.SemiBold, lines = 2) } }
             app.idleLeft?.let { IdleWarning(it) }
         }
+        // новая версия: окно поверх всех экранов и плеера
+        UpdateDialog(app)
     }
 }
 

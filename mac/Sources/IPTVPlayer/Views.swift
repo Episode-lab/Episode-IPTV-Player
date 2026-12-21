@@ -42,7 +42,7 @@ struct WelcomeView: View {
             Image(systemName: "play.tv.fill")
                 .font(.system(size: 64))
                 .foregroundStyle(.tint)
-            Text("IPTV Player").font(.largeTitle.bold())
+            Text("Episode IPTV for Mac").font(.largeTitle.bold())
             Text("Добавьте плейлист от вашего провайдера — ссылкой или файлом .m3u / .m3u8.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -245,7 +245,7 @@ struct PlayerPane: View {
                     .frame(width: 300)
             }
         }
-        .navigationTitle(state.current?.name ?? "IPTV Player")
+        .navigationTitle(state.current?.name ?? "Episode IPTV for Mac")
         .toolbar {
             ToolbarItemGroup {
                 if !state.isFullscreen {
@@ -676,6 +676,7 @@ struct SettingsView: View {
     @AppStorage(Prefs.epgEnabled) private var epgEnabled = true
     @AppStorage(Prefs.epgURL) private var epgURL = ""
     @AppStorage(Prefs.autoplay) private var autoplay = true
+    @AppStorage(UpdateCheck.autoKey, store: AppPaths.defaults) private var autoUpdate = true
 
     var body: some View {
         Form {
@@ -710,6 +711,12 @@ struct SettingsView: View {
                         Text(epg.status).font(.caption).foregroundStyle(.secondary)
                     }
                 }
+            }
+            Section("Обновления") {
+                Toggle("Проверять обновления при запуске (раз в сутки)", isOn: $autoUpdate)
+                Button("Проверить обновления…") { Task { await UpdateCheck.run(manual: true) } }
+                Text("Проверка обращается к api.github.com и передаёт только номер версии. Новая версия открывается на странице релиза.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

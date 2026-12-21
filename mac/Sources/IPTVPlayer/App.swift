@@ -9,13 +9,13 @@ struct IPTVApp: App {
     @StateObject private var state = AppState()
 
     var body: some Scene {
-        Window("IPTV Player", id: "main") {
+        Window("Episode IPTV for Mac", id: "main") {
             ContentView()
                 .environmentObject(state)
                 .environmentObject(state.epg)
                 .environmentObject(state.engine)
                 .frame(minWidth: 900, minHeight: 540)
-                .task { state.start() }
+                .task { state.start(); UpdateCheck.atLaunch() }
         }
         .commands { AppCommands(state: state) }
 
@@ -31,6 +31,9 @@ struct AppCommands: Commands {
     @ObservedObject var state: AppState
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Проверить обновления…") { Task { await UpdateCheck.run(manual: true) } }
+        }
         CommandGroup(replacing: .newItem) {
             Button("Плейлист по ссылке…") { state.showURLSheet = true }
                 .keyboardShortcut("l")

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Сборка универсального IPTV Player.app (Intel + Apple Silicon) без Xcode.
+# Сборка универсального Episode IPTV for Mac.app (Intel + Apple Silicon) без Xcode.
 set -euo pipefail
 cd "$(dirname "$0")"
 SDK=$(xcrun --sdk macosx --show-sdk-path)
@@ -21,7 +21,7 @@ if [ ! -f build/AppIcon.icns ]; then
     iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 fi
 
-APP="build/IPTV Player.app"
+APP="build/Episode IPTV for Mac.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources/ru.lproj"
 cp build/IPTVPlayer "$APP/Contents/MacOS/IPTVPlayer"

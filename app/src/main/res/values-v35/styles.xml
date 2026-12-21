@@ -1,0 +1,11 @@
+<resources>
+    <!-- Android 15 при targetSdk 35 растягивает окно под системные панели и вырез камеры.
+         Приложение и так на весь экран; оставляем прежнюю раскладку (флаг работает до targetSdk 35). -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

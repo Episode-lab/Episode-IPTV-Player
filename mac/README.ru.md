@@ -1,19 +1,18 @@
-# ETV for Mac
+# Episode IPTV for Mac: IPTV-плеер для Mac
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
+![Version: 1.2](https://img.shields.io/badge/Version-1.2-orange)
 
-**ETV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**. Он входит в набор [IPTV Player Toolkit](../README.ru.md). Он работает на Mac с Intel и на Mac с Apple Silicon под macOS 13 Ventura или новее. Подходят старые Mac с Intel, которые тянут macOS 13, и новые Mac. macOS 12 и старее не поддерживаются.
+**Episode IPTV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**. Он входит в [Episode IPTV Player](../README.ru.md) (репозиторий IPTV-Player-Toolkit). Он работает на Mac с Intel и на Mac с Apple Silicon под macOS 13 Ventura или новее. Подходят старые Mac с Intel, которые тянут macOS 13, и новые Mac. macOS 12 и старее не поддерживаются.
 
-*Ключевые слова: IPTV-плеер для Mac, M3U-плеер для macOS, M3U8, Apple Silicon, Intel Mac, универсальная сборка, EPG, XMLTV, VLCKit, Swift.*
-
-[English version](README.md) · [ETV для Android](../README.ru.md) · Часть [Episode Lab](https://episode-lab.github.io)
+[English version](README.md) · [Episode IPTV для Android](../README.ru.md) · Часть [Episode Lab](https://episode-lab.github.io)
 
 > **Отказ от ответственности.** Это эксперимент. Он опубликован для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы сами отвечаете за контент, который воспроизводите, и за соблюдение правил провайдера и вашей страны. Прочитайте [DISCLAIMER.md](../DISCLAIMER.md).
 
-![ETV for Mac: список каналов, видео и телепрограмма](docs/img/04-playing.png)
+![Episode IPTV for Mac: список каналов, видео и телепрограмма](docs/img/04-playing.png)
 
 ## Возможности
 
@@ -24,15 +23,16 @@
 | Телепрограмма | XMLTV из плейлиста или по вашей ссылке. |
 | Плеер | Выбор звуковой дорожки, полный экран, громкость, клавиши. |
 | Языки | Английский, русский (по языку системы). |
-| Приватность | Нет аккаунта и аналитики. Приложение обращается только к адресам, которые вы добавили. |
+| Обновления | **Проверить обновления…** в меню приложения и в настройках. При запуске приложение проверяет GitHub, не чаще раза в сутки (включено по умолчанию, выключается в настройках). Если есть новая версия, оно спрашивает: **Открыть страницу релиза** или **Позже**. Само ничего не скачивает и не ставит. |
+| Приватность | Нет аккаунта и аналитики. Приложение обращается к адресам, которые вы добавили, и к `api.github.com` для проверки обновлений. Проверка передаёт только заголовок `User-Agent` с номером версии. |
 
 ## Установка
 
-1. Откройте [последний релиз](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) и скачайте `ETV-for-Mac-1.1.0.dmg`.
+1. Откройте [последний релиз](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) и скачайте `Episode-IPTV-for-Mac-1.2.0.dmg`. У версии 1.1 файл назывался `ETV-for-Mac-1.1.0.dmg`.
 2. Дважды щёлкните по dmg-файлу. Откроется окно.
-3. Перетащите `IPTV Player` на папку «Программы» в этом окне.
+3. Перетащите `Episode IPTV for Mac` на папку «Программы» в этом окне. Старое приложение `IPTV Player` после этого можно удалить: плейлист, избранное и настройки сохранятся, потому что идентификатор приложения не изменился.
 4. **Только первый запуск:** щёлкните по приложению правой кнопкой, выберите **Открыть**, затем ещё раз **Открыть**. Приложение не из App Store, поэтому macOS спрашивает один раз.
-5. Если macOS пишет, что приложение повреждено, откройте Терминал и выполните: `xattr -dr com.apple.quarantine "/Applications/IPTV Player.app"`
+5. Если macOS пишет, что приложение повреждено, откройте Терминал и выполните: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV for Mac.app"`
 6. Нажмите **Вставить ссылку…** и вставьте ссылку на плейлист от провайдера. Или нажмите **Открыть файл…**.
 
 Скриншоты (на английском) — в [английской версии](README.md#install). Они сделаны на публичных тестовых потоках.

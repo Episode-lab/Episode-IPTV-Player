@@ -16,7 +16,9 @@ class BootReceiver : BroadcastReceiver() {
         val done = goAsync()
         // рабочий стол при загрузке открывается сам; ждём, чтобы оказаться поверх него
         Handler(Looper.getMainLooper()).postDelayed({
-            runCatching { ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            // Android 15 (targetSdk 35) сверяет запрос с intent-filter окна: передаём те же MAIN и LAUNCHER, что и ярлык.
+            // Запуск из фона Android 10+ разрешает, только если пользователь включил «Поверх других окон» (SYSTEM_ALERT_WINDOW).
+            runCatching { ctx.startActivity(Intent(ctx, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             done.finish()
         }, 4000)
     }

@@ -2,11 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- WAKE_LOCK убран в v1.2: ни код приложения, ни Media3/LibVLC его не берут; экран держит FLAG_KEEP_SCREEN_ON (без разрешения) -->
+    <!-- встроенный просмотр флешки и памяти до Android 12; на Android 13+ разрешение ничего не даёт, там системный выбор файлов -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- «Проверить обновления»: открыть системный установщик для скачанного APK. Ставит только сам пользователь -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- без этого разрешения Android 10+ не даёт открыть приложение после загрузки -->
+    <!-- без этого разрешения Android 10+ не даёт открыть приложение после загрузки (запуск окна из фона);
+         пользователь включает его сам, только для автозапуска -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -38,5 +42,13 @@
         <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>
+        <!-- скачанное обновление отдаётся системному установщику только через эту ссылку -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths" />
+        </provider>
     </application>
 </manifest>

@@ -9,26 +9,30 @@ android {
     defaultConfig {
         applicationId = "dev.tv.app"
         minSdk = 24
-        // 29: на Android 11 приложение может читать .m3u с флешки и из «Загрузок» обычным разрешением
-        targetSdk = 29
-        versionCode = 2
-        versionName = "v1.1"
-        ndk { abiFilters += listOf("armeabi-v7a") }
+        // 35: Google Play Protect блокирует приложения, у которых targetSdk ниже уровня Android на устройстве больше чем на 2.
+        // Файлы с флешки на Android 11+ открываются ещё и через системный выбор файлов (см. FilePick).
+        targetSdk = 35
+        versionCode = 3
+        versionName = "v1.2"
+        // armeabi-v7a — приставки; arm64-v8a — телефоны и новые приставки
+        ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // приложение ставится на свою приставку, не в магазин
+            // приложение ставится на свою приставку, не в магазин.
+            // Ключ не менять: обновление ставится поверх v1.0/v1.1 и сохраняет данные только с той же подписью.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
     // v1 — основная; v1c — то же самое плюс камера видеонаблюдения
     flavorDimensions += "kind"
     productFlavors {
-        create("v1") { dimension = "kind"; resValue("string", "app_name", "ETV") }
-        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.1c"; resValue("string", "app_name", "ETV cam") }
+        // Название для пользователя меняется, идентификатор пакета — нет (иначе обновление не встанет поверх старой версии).
+        create("v1") { dimension = "kind"; resValue("string", "app_name", "Episode IPTV") }
+        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.2c"; resValue("string", "app_name", "Episode IPTV cam") }
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
@@ -38,6 +42,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     lint { checkReleaseBuilds = false }
+    // Библиотеки VLC в APK сжаты: файл для скачивания почти вдвое меньше. Android распаковывает только библиотеки своей архитектуры при установке.
+    packaging { jniLibs { useLegacyPackaging = true } }
 }
 
 dependencies {

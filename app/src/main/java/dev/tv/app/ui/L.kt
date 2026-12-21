@@ -99,9 +99,11 @@ object L {
         "Плейлист видає провайдер після реєстрації, є тестовий період. Партнерське посилання",
         "The provider gives you a playlist after sign-up, there is a trial period. Partner link")
     val fileHelp = T(
-        "1. Скопируйте файл .m3u или .m3u8 на флешку и вставьте её в приставку. Можно положить файл и в папку Download.\n2. Откройте слева флешку или память и найдите файл.\n3. Нажмите на файл. Список сохранится в приложении, флешку потом можно вынуть.",
-        "1. Скопіюйте файл .m3u або .m3u8 на флешку та вставте її в приставку. Можна покласти файл і в папку Download.\n2. Відкрийте зліва флешку або пам’ять і знайдіть файл.\n3. Натисніть на файл. Список збережеться в застосунку, флешку потім можна вийняти.",
-        "1. Copy the .m3u or .m3u8 file to a USB stick and plug it into the box. The Download folder works too.\n2. Open the USB stick or storage and find the file.\n3. Select the file. The list is saved in the app, so you can remove the USB stick afterwards.")
+        "1. Скопируйте файл .m3u или .m3u8 на флешку и вставьте её в приставку. Можно положить файл и в папку Download.\n2. Откройте слева флешку или память и найдите файл. Если файла не видно, нажмите «Системный выбор файла».\n3. Нажмите на файл. Список сохранится в приложении, флешку потом можно вынуть.",
+        "1. Скопіюйте файл .m3u або .m3u8 на флешку та вставте її в приставку. Можна покласти файл і в папку Download.\n2. Відкрийте зліва флешку або пам’ять і знайдіть файл. Якщо файлу не видно, натисніть «Системний вибір файлу».\n3. Натисніть на файл. Список збережеться в застосунку, флешку потім можна вийняти.",
+        "1. Copy the .m3u or .m3u8 file to a USB stick and plug it into the box. The Download folder works too.\n2. Open the USB stick or storage and find the file. If you cannot see the file, press System file picker.\n3. Select the file. The list is saved in the app, so you can remove the USB stick afterwards.")
+    val sysPick = T("Системный выбор файла", "Системний вибір файлу", "System file picker")
+    val noPicker = T("На этом устройстве нет системного выбора файлов. Добавьте плейлист по ссылке или с телефона", "На цьому пристрої немає системного вибору файлів. Додайте плейлист за посиланням або з телефона", "This device has no system file picker. Add the playlist from a link or from a phone")
     val linkHelp = T(
         "1. Введите ссылку от провайдера. Подойдёт и короткая, например clck.ru/abc или bit.ly/abc. Писать http:// не обязательно.\n2. Нажмите «Загрузить». Приложение само откроет короткую ссылку и найдёт плейлист.\n3. Длинную ссылку удобнее вставить с телефона: вариант «С телефона».",
         "1. Введіть посилання від провайдера. Підійде й коротке, наприклад clck.ru/abc або bit.ly/abc. Писати http:// не обов’язково.\n2. Натисніть «Завантажити». Застосунок сам відкриє коротке посилання та знайде плейлист.\n3. Довге посилання зручніше вставити з телефона: варіант «З телефона».",
@@ -151,8 +153,8 @@ object L {
     val accentName = T("Цвет оформления", "Колір оформлення", "Accent colour")
     val startLast = T("Включать последний канал при запуске", "Вмикати останній канал під час запуску", "Play the last channel on start")
     val autoStart = T("Автозапуск", "Автозапуск", "Start with the box")
-    val autoStartSub = T("Приставка после включения сразу откроет ETV", "Приставка після ввімкнення одразу відкриє ETV", "The box opens ETV right after it turns on")
-    val autoStartAsk = T("Разрешите ETV показ поверх других приложений, иначе автозапуск не сработает", "Дозвольте ETV показ поверх інших застосунків, інакше автозапуск не спрацює", "Allow ETV to display over other apps, otherwise it cannot start by itself")
+    val autoStartSub = T("Приставка после включения сразу откроет Episode IPTV", "Приставка після ввімкнення одразу відкриє Episode IPTV", "The box opens Episode IPTV right after it turns on")
+    val autoStartAsk = T("Разрешите Episode IPTV показ поверх других приложений, иначе автозапуск не сработает", "Дозвольте Episode IPTV показ поверх інших застосунків, інакше автозапуск не спрацює", "Allow Episode IPTV to display over other apps, otherwise it cannot start by itself")
     val hideAdult = T("Скрывать группы 18+", "Приховувати групи 18+", "Hide 18+ groups")
     val engineName = T("Движок плеера", "Рушій плеєра", "Player engine")
     val engineSub = T("Авто сам переключится на VLC, если формат не поддерживается", "Авто сам перемкнеться на VLC, якщо формат не підтримується", "Auto switches to VLC when a format is not supported")
@@ -214,6 +216,53 @@ object L {
     val today = T("Сегодня", "Сьогодні", "Today")
     val yesterday = T("Вчера", "Вчора", "Yesterday")
     val tomorrow = T("Завтра", "Завтра", "Tomorrow")
+    // обновления
+    val updates = T("Обновления", "Оновлення", "Updates")
+    val secUpd = T("Обновления", "Оновлення", "Updates")
+    val secUpdSub = T("Версия, проверка, автопроверка", "Версія, перевірка, автоперевірка", "Version, check, auto-check")
+    val updCurrent = T("Установлена версия", "Встановлена версія", "Installed version")
+    val updCheck = T("Проверить обновления", "Перевірити оновлення", "Check for updates")
+    val updChecking = T("Проверяю обновления…", "Перевіряю оновлення…", "Checking for updates…")
+    val updAuto = T("Проверять при запуске", "Перевіряти під час запуску", "Check at start")
+    val updAutoSub = T("Не чаще раза в сутки. Ставится только после вашего подтверждения", "Не частіше разу на добу. Встановлюється лише після вашого підтвердження", "At most once a day. Nothing installs without your confirmation")
+    val updLatest = T("У вас последняя версия", "У вас остання версія", "You have the latest version")
+    val updNew = T("Доступна новая версия", "Доступна нова версія", "New version available")
+    val updKept = T("Ваши плейлисты, избранное и настройки сохранятся.", "Ваші плейлисти, обране й налаштування збережуться.", "Your playlists, favourites and settings are kept.")
+    val updKeptCam = T("Ваши плейлисты, избранное, настройки и настройки камер сохранятся.", "Ваші плейлисти, обране, налаштування й налаштування камер збережуться.", "Your playlists, favourites, settings and camera settings are kept.")
+    val updRestart = T("После установки Android перезапустит приложение.", "Після встановлення Android перезапустить застосунок.", "Android restarts the app after the installation.")
+    val updNow = T("Установить сейчас", "Встановити зараз", "Install now")
+    val updLater = T("Напомнить позже", "Нагадати пізніше", "Remind later")
+    val updInstall = T("Установить", "Встановити", "Install")
+    val updPage = T("Страница релиза", "Сторінка релізу", "Open release page")
+    val updRetry = T("Повторить", "Повторити", "Try again")
+    val updCancel = T("Отменить", "Скасувати", "Cancel")
+    val updDownloading = T("Скачиваю", "Завантажую", "Downloading")
+    val updConfirm = T("Подтвердите установку в окне Android", "Підтвердьте встановлення у вікні Android", "Confirm the installation in the Android window")
+    val updSize = T("Размер", "Розмір", "Size")
+    val updPrivacy = T("Проверка обращается к api.github.com, скачивание — к github.com и его файловому серверу. Приложение передаёт только номер своей версии (заголовок User-Agent)",
+        "Перевірка звертається до api.github.com, завантаження — до github.com і його файлового сервера. Застосунок передає лише номер своєї версії (заголовок User-Agent)",
+        "The check contacts api.github.com; the download uses github.com and its file server. The app sends only its version number (User-Agent header)")
+    val updErrNet = T("Нет связи с GitHub. Проверьте интернет", "Немає зв’язку з GitHub. Перевірте інтернет", "Cannot reach GitHub. Check the internet connection")
+    val updErrTls = T("Не удалось установить защищённое соединение с GitHub. На старых версиях Android так бывает. Откройте страницу на другом устройстве:",
+        "Не вдалося встановити захищене з’єднання з GitHub. На старих версіях Android так буває. Відкрийте сторінку на іншому пристрої:",
+        "Could not make a secure connection to GitHub. This can happen on old Android versions. Open this page on another device:")
+    val updErrRate = T("GitHub временно ограничил запросы с вашего адреса. Попробуйте через час", "GitHub тимчасово обмежив запити з вашої адреси. Спробуйте за годину", "GitHub limits requests from your address for now. Try again in an hour")
+    val updErrHttp = T("GitHub ответил ошибкой", "GitHub відповів помилкою", "GitHub returned an error")
+    val updNoRelease = T("На GitHub пока нет релизов", "На GitHub поки немає релізів", "There are no releases on GitHub yet")
+    val updNoAsset = T("В новом релизе нет файла для этой версии приложения. Откройте страницу релиза", "У новому релізі немає файлу для цієї версії застосунку. Відкрийте сторінку релізу", "The new release has no file for this app version. Open the release page")
+    val updErrData = T("Непонятный ответ GitHub", "Незрозуміла відповідь GitHub", "Unexpected reply from GitHub")
+    val updErrCheck = T("Файл скачался с ошибкой (размер или контрольная сумма). Попробуйте ещё раз", "Файл завантажився з помилкою (розмір або контрольна сума). Спробуйте ще раз", "The download is damaged (size or checksum). Try again")
+    val updErrSpace = T("Мало места в памяти для скачивания", "Замало місця в пам’яті для завантаження", "Not enough free storage for the download")
+    val updAllowNeeded = T("Установка не разрешена. Разрешите установку из этого приложения и нажмите «Установить»", "Встановлення не дозволено. Дозвольте встановлення з цього застосунку й натисніть «Встановити»", "Installation is not allowed. Allow installs from this app, then press Install")
+    val updAllowManual = T("Откройте Настройки → Приложения → Специальный доступ → Установка неизвестных приложений и разрешите Episode IPTV", "Відкрийте Налаштування → Застосунки → Спеціальний доступ → Встановлення невідомих застосунків і дозвольте Episode IPTV", "Open Settings → Apps → Special app access → Install unknown apps and allow Episode IPTV")
+    val updNoInstaller = T("На этом устройстве не открылся установщик приложений", "На цьому пристрої не відкрився інсталятор застосунків", "The app installer did not open on this device")
+    val updNoBrowser = T("Браузер не открылся. Адрес:", "Браузер не відкрився. Адреса:", "No browser opened. Address:")
+    val updBadFile = T("Скачанный файл не является приложением Android", "Завантажений файл не є застосунком Android", "The downloaded file is not an Android app")
+    val updOtherApp = T("Файл предназначен для другого приложения", "Файл призначений для іншого застосунку", "The file is for another app")
+    val updOlder = T("Файл старее установленной версии", "Файл старіший за встановлену версію", "The file is older than the installed version")
+    val updOtherKey = T("Файл подписан другим ключом. Android не установит его поверх этой версии. Скачайте файл со страницы релиза Episode Lab",
+        "Файл підписаний іншим ключем. Android не встановить його поверх цієї версії. Завантажте файл зі сторінки релізу Episode Lab",
+        "The file is signed with a different key. Android will not install it over this version. Download the file from the Episode Lab release page")
     val watchRec = T("Смотреть запись", "Дивитися запис", "Watch recording")
     val fromStart = T("С начала", "З початку", "From start")
 }
