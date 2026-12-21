@@ -9,7 +9,7 @@
 ![Version: v1.2](https://img.shields.io/badge/Version-v1.2-orange)
 ![Status: experimental](https://img.shields.io/badge/Status-experimental-yellow)
 
-**Episode IPTV Player — бесплатный IPTV-плеер для приставок Android TV и для Mac.** Он играет ваши плейлисты M3U и M3U8, показывает телепрограмму и архив передач. Он рассчитан на пульт ТВ и аэромышь. В приложении **нет каналов и нет плейлистов**: плейлист от провайдера вы добавляете сами.
+**Episode IPTV Player — бесплатный IPTV-плеер с открытым кодом для приставок Android TV и для Mac.** Он играет ваши плейлисты M3U и M3U8, показывает телепрограмму и архив передач (просмотр прошедших передач). Сборка cam добавляет окно камер: камеры и регистраторы видеонаблюдения (CCTV) по RTSP рядом с каналом. Он рассчитан на пульт ТВ и аэромышь. В приложении **нет каналов и нет плейлистов**: плейлист от провайдера вы добавляете сами.
 
 [English version](README.md) · [Карточка на сайте](https://episode-lab.github.io/etv.html) · Проект [Episode Lab](https://episode-lab.github.io)
 
