@@ -2,8 +2,6 @@
 // © 2026 Episode Lab
 package dev.tv.app.data
 
-import java.io.File
-import java.io.FileNotFoundException
 import java.io.InterruptedIOException
 import java.net.ConnectException
 import java.net.HttpURLConnection
@@ -11,7 +9,6 @@ import java.net.NoRouteToHostException
 import java.net.SocketException
 import java.net.URL
 import java.net.UnknownHostException
-import java.security.MessageDigest
 import java.util.Locale
 import javax.net.ssl.SSLException
 
@@ -89,6 +86,31 @@ object UpdateLogic {
         now >= snoozeUntil && (now - lastCheck >= DAY || now < lastCheck)
 
     const val DAY = 24 * 3600_000L
+
+    /** Файлы релиза качаются только с этого адреса (browser_download_url). */
+    const val DL_PREFIX = "https://github.com/$REPO/releases/download/"
+
+    /** true — адрес файла из релизов этого репозитория, по https, без лишнего в пути. */
+    fun okUrl(url: String?): Boolean {
+        val u = url?.trim() ?: return false
+        if (!u.startsWith(DL_PREFIX) || u.length > 300) return false
+        val rest = u.substring(DL_PREFIX.length)
+        val parts = rest.split('/')
+        return parts.size == 2 && parts.all { it.isNotEmpty() && it != "." && it != ".." } && u.none { it.isWhitespace() || it == '?' || it == '#' || it == '\\' }
+    }
+
+    /** Имя файла в «Загрузках»: «Episode-IPTV-v1.3.apk» / «Episode-IPTV-cam-v1.3.apk». Только латиница, цифры, точка и дефис. */
+    fun dlName(tag: String, cam: Boolean): String {
+        val t = tag.trim().filter { it.isLetterOrDigit() && it.code < 128 || it == '.' || it == '-' }.trim('.', '-').take(20).ifEmpty { "new" }
+        return (if (cam) "Episode-IPTV-cam-" else "Episode-IPTV-") + t + ".apk"
+    }
+
+    /** Заголовок в уведомлении о загрузке: «Episode IPTV v1.3». */
+    fun dlTitle(app: String, tag: String): String = "$app ${tag.trim()}".trim()
+
+    /** Скачанный файл проверен: размер совпал, контрольная сумма совпала (если GitHub её дал). */
+    fun fileOk(size: Long, sha: String?, want: UpdAsset): Boolean =
+        size == want.size && (want.sha256 == null || sha == want.sha256)
 }
 
 /** Запросы к GitHub. Передаётся только заголовок User-Agent с номером версии; ничего о пользователе и устройстве. */
@@ -127,40 +149,8 @@ object UpdateNet {
             val i = UpdateLogic.pickAsset(list.map { it.optString("name") }, cam)
             val asset = if (i < 0) null else list[i].let {
                 UpdAsset(it.optString("name"), it.optString("browser_download_url"), it.optLong("size"), UpdateLogic.sha256Of(it.optString("digest").takeIf { d -> d.isNotEmpty() }))
-            }?.takeIf { it.url.startsWith("https://") && it.size > 0 }
+            }?.takeIf { UpdateLogic.okUrl(it.url) && it.size > 0 }
             UpdRelease(tag, UpdateLogic.shortNotes(o.optString("body")), o.optString("html_url").takeIf { it.startsWith("https://github.com/") } ?: UpdateLogic.PAGE, asset)
         } finally { c.disconnect() }
-    }
-
-    /** Скачивает файл, проверяет размер и SHA-256 (если известна). При ошибке файл удаляется. */
-    fun download(a: UpdAsset, dest: File, ua: String, progress: (Long) -> Unit, cancelled: () -> Boolean): Unit = guard {
-        dest.parentFile?.mkdirs()
-        if ((dest.parentFile ?: dest).usableSpace < a.size + 20L * 1048576) throw UpdateError(UpdateError.Kind.SPACE)
-        val tmp = File(dest.path + ".part")
-        val c = conn(a.url, ua, "application/octet-stream")
-        try {
-            val code = c.responseCode
-            if (code == 404) throw UpdateError(UpdateError.Kind.NO_ASSET)
-            if (code !in 200..299) throw UpdateError(UpdateError.Kind.HTTP, code)
-            val md = MessageDigest.getInstance("SHA-256")
-            var got = 0L
-            c.inputStream.use { inp ->
-                tmp.outputStream().use { out ->
-                    val b = ByteArray(1 shl 16)
-                    while (true) {
-                        if (cancelled()) throw UpdateError(UpdateError.Kind.CANCELLED)
-                        val n = inp.read(b); if (n < 0) break
-                        got += n
-                        if (got > a.size) throw UpdateError(UpdateError.Kind.SIZE)
-                        md.update(b, 0, n); out.write(b, 0, n); progress(got)
-                    }
-                }
-            }
-            if (got != a.size) throw UpdateError(UpdateError.Kind.SIZE)
-            val hex = md.digest().joinToString("") { "%02x".format(it) }
-            if (a.sha256 != null && hex != a.sha256) throw UpdateError(UpdateError.Kind.DIGEST)
-            dest.delete()
-            if (!tmp.renameTo(dest)) throw FileNotFoundException(dest.path)
-        } catch (e: Throwable) { tmp.delete(); throw e } finally { c.disconnect() }
     }
 }

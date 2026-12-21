@@ -70,6 +70,39 @@ class UpdateTest {
         assertEquals("", UpdateLogic.sizeText(0))
     }
 
+    @Test fun downloadUrl() {
+        val ok = "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/Episode-IPTV.apk"
+        assertTrue(UpdateLogic.okUrl(ok))
+        assertTrue(UpdateLogic.okUrl("https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.1/ETV-cam.apk"))
+        for (bad in listOf(null, "", "http://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/Episode-IPTV.apk",
+            "https://github.com/other/repo/releases/download/v1.2/Episode-IPTV.apk",
+            "https://github.com.evil.example/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/a.apk",
+            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/../../x/a.apk",
+            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/a.apk?x=1",
+            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/sub/a.apk",
+            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/"))
+            assertFalse("url $bad", UpdateLogic.okUrl(bad))
+    }
+
+    @Test fun downloadNameAndTitle() {
+        assertEquals("Episode-IPTV-v1.3.apk", UpdateLogic.dlName("v1.3", cam = false))
+        assertEquals("Episode-IPTV-cam-v1.3.apk", UpdateLogic.dlName(" v1.3 ", cam = true))
+        assertEquals("Episode-IPTV-v1.3.apk", UpdateLogic.dlName("v1.3/../", cam = false))
+        assertEquals("Episode-IPTV-new.apk", UpdateLogic.dlName("../", cam = false))
+        assertEquals("Episode IPTV v1.3", UpdateLogic.dlTitle("Episode IPTV", "v1.3"))
+        assertEquals("Episode IPTV cam v1.3", UpdateLogic.dlTitle("Episode IPTV cam", " v1.3"))
+    }
+
+    @Test fun fileCheck() {
+        val h = "b0a3a686ee945869bd1639137bb7c9fee55a37391bf9d39eaeb7fe28eacae087"
+        val a = dev.tv.app.data.UpdAsset("Episode-IPTV.apk", "https://x", 100, h)
+        assertTrue(UpdateLogic.fileOk(100, h, a))
+        assertFalse(UpdateLogic.fileOk(99, h, a))
+        assertFalse(UpdateLogic.fileOk(100, "0".repeat(64), a))
+        assertTrue("no digest in release", UpdateLogic.fileOk(100, "0".repeat(64), a.copy(sha256 = null)))
+        assertFalse(UpdateLogic.fileOk(101, null, a.copy(sha256 = null)))
+    }
+
     @Test fun autoSchedule() {
         val day = UpdateLogic.DAY; val t = 1_800_000_000_000L
         assertTrue(UpdateLogic.dueAuto(t, 0, 0))

@@ -4,6 +4,8 @@ package dev.tv.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
@@ -60,7 +62,7 @@ fun LazyListScope.updateItems(app: AppState) {
             is UpdSt.Found, is UpdSt.Loading, is UpdSt.Ready -> Line(L.updNew()) { Btn(L.updNow(), Icons.Rounded.SystemUpdateAlt, primary = true) { app.upd.showDialog() } }
         }
     }
-    item { Txt(L.updPrivacy(), 12.sp, TextDim, lines = 3, lineHeight = 16.sp, modifier = Modifier.padding(horizontal = 4.dp)) }
+    item { Txt(L.updPrivacy(), 12.sp, TextDim, lines = 4, lineHeight = 16.sp, modifier = Modifier.padding(horizontal = 4.dp)) }
 }
 
 /**
@@ -104,23 +106,46 @@ fun UpdateDialog(app: AppState) {
                     Row(Modifier.fillMaxWidth().clipTo(12).background(Color(0xFF4A1F1F)).padding(12.dp)) { Icon(Icons.Rounded.ErrorOutline, null, tint = TextMain); Spacer(Modifier.width(10.dp)); Txt(s.text, 14.sp, lines = 4) }
                     Spacer(Modifier.height(12.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Btn(L.updRetry(), Icons.Rounded.Refresh, primary = true, focus = f) { u.installNow() }
+                        Btn(L.updRetry(), Icons.Rounded.Refresh, primary = true, focus = f) { u.downloadNow() }
                         Btn(L.updPage(), Icons.AutoMirrored.Rounded.OpenInNew) { u.openPage(rel.page) }
                         Btn(L.updLater(), Icons.Rounded.Schedule) { u.later() }
                     }
                 }
-                else -> {
-                    if (s is UpdSt.Ready && s.asked) { Txt(L.updConfirm(), 13.sp, a, FontWeight.SemiBold); Spacer(Modifier.height(8.dp)) }
+                is UpdSt.Ready -> {
+                    Row(Modifier.fillMaxWidth().clipTo(12).background(Surface1).padding(12.dp)) { Icon(Icons.Rounded.CheckCircle, null, tint = a); Spacer(Modifier.width(10.dp)); Txt(L.updDone(), 14.sp, lines = 4) }
+                    Spacer(Modifier.height(12.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Btn(if (s is UpdSt.Ready) L.updInstall() else L.updNow(), Icons.Rounded.SystemUpdateAlt, primary = true, focus = f) { u.installNow() }
-                        Btn(L.updLater(), Icons.Rounded.Schedule) { u.later() }
-                        Btn(L.updPage(), Icons.AutoMirrored.Rounded.OpenInNew) { u.openPage(rel.page) }
+                        Btn(L.updOk(), Icons.Rounded.Check, primary = true, focus = f) { u.close() }
+                        Btn(L.updDownloads(), Icons.Rounded.Download) { u.openDownloads() }
                     }
+                    Spacer(Modifier.height(6.dp))
+                    PageLink(u, rel)
+                }
+                else -> {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Btn(L.updNow(), Icons.Rounded.Download, primary = true, focus = f) { u.downloadNow() }
+                        Btn(L.updLater(), Icons.Rounded.Schedule) { u.later() }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    PageLink(u, rel)
                 }
             }
         }
         // фокус пульта — на первой кнопке; заново при смене состояния (кнопки меняются)
         f.grab(s::class)
+    }
+}
+
+/** Небольшая ссылка «Страница релиза» — для тех, кто хочет скачать файл в браузере. */
+@Composable
+private fun PageLink(u: dev.tv.app.Updater, rel: UpdRelease) {
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    Row(Modifier.clipTo(8).background(if (focused) Surface1 else Color.Transparent)
+        .clickable(interactionSource = src, indication = null) { u.openPage(rel.page) }.padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp), TextDim); Spacer(Modifier.width(6.dp))
+        Txt(L.updPage(), 13.sp, if (focused) TextMain else TextDim)
     }
 }
 

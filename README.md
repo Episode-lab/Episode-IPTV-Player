@@ -98,7 +98,8 @@ All files are on the [latest release](https://github.com/Episode-lab/IPTV-Player
 |---|---|
 | Check for updates | Menu item **Updates** and the settings section **Updates**: installed version, **Check for updates** button, **Check at start** switch. |
 | Check at start | On by default. The app checks GitHub at start, at most once a day. You can turn it off. |
-| New version | A window over all screens shows the new version, short release notes and the file size. **Install now** downloads the file, checks its size and SHA-256, then opens the Android installer. **Remind later** hides the window for 24 hours. Nothing installs without your confirmation. |
+| New version | A window over all screens shows the new version, short release notes and the file size. **Download update** gives the file to the Android download manager. The file goes to the **Downloads** folder (Android 7–9: the app folder on the device storage), with a download notification. Then the app checks the file: size, SHA-256 from the release, package name, version and signing key. If the check fails, the app deletes the file and shows the error. **Remind later** hides the window for 24 hours. **Open release page** opens the release in the browser. |
+| Install | The app downloads the file; you tap it to install. Open the download notification or the **Downloads** app and tap the file. The app does not install anything and does not open the installer itself. Android can ask you once to allow installs from the app that opens the file (for example, Files or Downloads). On a TV box without a Downloads app, open the file in a file manager. |
 | Your data | Playlists, favourites, recent channels, settings and camera settings are kept. This works because the package name and the signing key stay the same. |
 
 ### Cameras (Episode IPTV cam)
@@ -195,7 +196,7 @@ The APK files appear in `app/build/outputs/apk/`. If `gradlew` is not executable
 
 - No account, no analytics, no server of the developer.
 - The app connects to the playlist, guide and logo addresses that you add, and (cam build) to the camera addresses that you enter.
-- **Updates:** the app connects to `api.github.com` when it checks for updates. This check is **on by default** at start (at most once a day), and you can turn it off in **Settings → Updates**. When you press **Install now**, it downloads the file from `github.com` and its file server. The app sends no identifiers. It sends only the `User-Agent` header with the app version, for example `EpisodeIPTV/v1.2`. GitHub sees your IP address, as any web server does.
+- **Updates:** the app connects to `api.github.com` when it checks for updates. This check is **on by default** at start (at most once a day), and you can turn it off in **Settings → Updates**. When you press **Download update**, the Android download manager saves the file from `github.com` and its file server to **Downloads**. The app reads the file only to check it and does not install it. The app sends no identifiers. It sends only the `User-Agent` header with the app version, for example `EpisodeIPTV/v1.2`. GitHub sees your IP address, as any web server does.
 - **From a phone** and **Enter from a computer or phone** start a small web page in your local network only, while that screen is open.
 - Playlists, favourites and settings stay on your device.
 

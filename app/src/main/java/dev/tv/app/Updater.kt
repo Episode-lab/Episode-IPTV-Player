@@ -2,7 +2,7 @@
 // © 2026 Episode Lab
 package dev.tv.app
 
-import android.content.ActivityNotFoundException
+import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -10,6 +10,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,6 +22,8 @@ import dev.tv.app.ui.L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -33,40 +36,44 @@ sealed interface UpdSt {
     data class Latest(val tag: String) : UpdSt
     data class Found(val rel: UpdRelease) : UpdSt
     data class Loading(val rel: UpdRelease, val done: Long) : UpdSt
-    /** Файл скачан и проверен. asked — уже открывали установщик или экран разрешения. */
-    data class Ready(val rel: UpdRelease, val file: File, val asked: Boolean = false) : UpdSt
+    /** Файл в «Загрузках» и проверен. Ставит пользователь сам: нажимает на файл. */
+    data class Ready(val rel: UpdRelease) : UpdSt
     data class Failed(val text: String, val rel: UpdRelease?) : UpdSt
 }
 
 /**
- * Проверка обновлений на GitHub. Ничего не ставит само: скачанный файл открывается в системном установщике,
- * установку подтверждает пользователь. Данные приложения сохраняются, потому что пакет и ключ подписи те же.
+ * Проверка обновлений на GitHub. Приложение ничего не устанавливает и не открывает установщик:
+ * файл скачивает системный менеджер загрузок в папку «Загрузки», пользователь сам нажимает на него.
+ * Данные приложения сохраняются, потому что пакет и ключ подписи те же.
  */
 class Updater(private val ctx: Context, private val scope: CoroutineScope, private val prefs: SharedPreferences, private val say: (String) -> Unit) {
     val cam = BuildConfig.FLAVOR == "v1c"
     private val ua = "EpisodeIPTV/${BuildConfig.VERSION_NAME}"
+    /** Временная копия только для чтения PackageManager; удаляется сразу после проверки. */
     private val dir = File(ctx.cacheDir, "updates")
+    private val dm: DownloadManager? get() = ctx.getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager
 
     var st by mutableStateOf<UpdSt>(UpdSt.Idle); private set
     /** Окно поверх всего приложения. */
     var dialog by mutableStateOf(false); private set
     private var job: Job? = null
-    @Volatile private var stop = false
 
-    /** Пользователя отправили на экран «Разрешить установку». Android при смене разрешения часто перезапускает приложение: тогда продолжаем после запуска. */
-    private var resume: Boolean
-        get() = prefs.getBoolean("updResume", false)
-        set(v) { prefs.edit().putBoolean("updResume", v).apply() }
-    private var cont = false
+    /** Номер загрузки в менеджере загрузок и тег релиза: чтобы после перезапуска не качать второй раз. */
+    private var dlId: Long
+        get() = prefs.getLong("updDl", -1)
+        set(v) { prefs.edit().putLong("updDl", v).apply() }
+    private var dlTag: String
+        get() = prefs.getString("updDlTag", "") ?: ""
+        set(v) { prefs.edit().putString("updDlTag", v).apply() }
 
     init {
-        // после установки старый файл не нужен; если ждём разрешения на установку — оставляем
-        if (!resume) runCatching { dir.listFiles()?.forEach { it.delete() } }
+        // копии от прошлых проверок (и файлы установщика из v1.2-ранних сборок) не нужны
+        runCatching { dir.listFiles()?.forEach { it.delete() } }
+        prefs.edit().remove("updResume").apply()
     }
 
-    /** При запуске: продолжить прерванную установку или проверить (включено в настройках, не чаще раза в сутки, без ошибок на экране). */
+    /** При запуске: проверить, если включено в настройках, не чаще раза в сутки, без ошибок на экране. */
     fun atStart(enabled: Boolean) {
-        if (resume) { resume = false; cont = true; check(quiet = false); return }
         val now = System.currentTimeMillis()
         if (!enabled || !UpdateLogic.dueAuto(now, prefs.getLong("updAt", 0), prefs.getLong("updSnooze", 0))) return
         check(quiet = true)
@@ -87,87 +94,104 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope, priva
             } catch (e: UpdateError) { UpdSt.Failed(text(e), null) } catch (e: Exception) { UpdSt.Failed(L.updErrNet(), null) }
             Dlog.i("update check: ${st::class.simpleName}")
             val s = st
-            val go = cont; cont = false
-            if (s is UpdSt.Found && go) { dialog = true; download(s.rel) }
-            else if (s is UpdSt.Found || !quiet && s is UpdSt.Failed && s.rel != null) dialog = true
+            // новая версия уже стоит: старый файл из «Загрузок» не нужен
+            if (s is UpdSt.Latest && dlId >= 0) drop()
+            if (s is UpdSt.Found || !quiet && s is UpdSt.Failed && s.rel != null) dialog = true
             else if (quiet && s is UpdSt.Failed) st = UpdSt.Idle
             else if (!quiet && s is UpdSt.Latest) say("${L.updLatest()} (${s.tag})")
             else if (!quiet && s is UpdSt.Failed) say(s.text)
         }
     }
 
-    /** «Установить сейчас»: скачать, проверить, открыть установщик. */
-    fun installNow() {
+    /** «Скачать обновление»: файл качает системный менеджер загрузок. */
+    fun downloadNow() {
         when (val s = st) {
             is UpdSt.Found -> download(s.rel)
             is UpdSt.Failed -> if (s.rel?.asset != null) download(s.rel) else check(quiet = false)
-            is UpdSt.Ready -> install(s)
+            is UpdSt.Ready -> dialog = false
             else -> {}
         }
     }
 
-    /** «Напомнить позже»: окно снова появится при проверке через сутки. */
+    /** «Напомнить позже»: окно снова появится при проверке через сутки. Идущая загрузка отменяется. */
     fun later() {
-        if (st is UpdSt.Loading) { stop = true; job?.cancel() }
-        resume = false; waitAllow = false
+        if (st is UpdSt.Loading) { job?.cancel(); drop(); st = (st as UpdSt.Loading).let { UpdSt.Found(it.rel) } }
         prefs.edit().putLong("updSnooze", System.currentTimeMillis() + UpdateLogic.DAY).apply()
         dialog = false
     }
+
+    /** Закрыть окно «файл в Загрузках». */
+    fun close() { dialog = false }
 
     fun showDialog() { if (st is UpdSt.Found || st is UpdSt.Loading || st is UpdSt.Ready || st is UpdSt.Failed) dialog = true }
 
     private fun download(rel: UpdRelease) {
         val a = rel.asset ?: return
-        stop = false
+        val m = dm ?: run { st = UpdSt.Failed(L.updNoDm(), rel); return }
         st = UpdSt.Loading(rel, 0)
-        val f = File(dir, a.name)
         job = scope.launch {
-            var last = 0L
             st = try {
-                // файл уже скачан до перезапуска (экран разрешения) и совпадает — не качаем снова
-                val have = withContext(Dispatchers.IO) { f.length() == a.size && (a.sha256 == null || sha(f) == a.sha256) }
-                if (!have) withContext(Dispatchers.IO) {
-                    UpdateNet.download(a, f, ua, { got -> if (got - last > 512 * 1024 || got == a.size) { last = got; scope.launch { if (st is UpdSt.Loading) st = UpdSt.Loading(rel, got) } } }, { stop })
+                // та же загрузка уже идёт или закончилась (например, до перезапуска) — не качаем второй раз
+                var id = if (dlTag == rel.tag) dlId else -1L
+                if (id >= 0 && withContext(Dispatchers.IO) { status(m, id) } == null) id = -1L
+                if (id < 0) {
+                    drop()
+                    val name = UpdateLogic.dlName(rel.tag, cam)
+                    val r = DownloadManager.Request(Uri.parse(a.url))
+                        .setTitle(UpdateLogic.dlTitle(ctx.getString(R.string.app_name), rel.tag))
+                        .setDescription(L.updDlDesc())
+                        .addRequestHeader("User-Agent", ua)
+                        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    // Android 10+: общая папка «Загрузки» без разрешений. Android 7–9: туда нужен доступ к памяти,
+                    // поэтому файл идёт в папку приложения на памяти устройства; он виден в приложении «Загрузки» и в уведомлении
+                    if (Build.VERSION.SDK_INT >= 29) r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
+                    else r.setDestinationInExternalFilesDir(ctx, Environment.DIRECTORY_DOWNLOADS, name)
+                    id = withContext(Dispatchers.IO) { m.enqueue(r) }
+                    dlId = id; dlTag = rel.tag
                 }
-                UpdSt.Ready(rel, f)
-            } catch (e: UpdateError) {
-                if (e.kind == UpdateError.Kind.CANCELLED) UpdSt.Found(rel) else UpdSt.Failed(text(e), rel)
-            } catch (e: kotlinx.coroutines.CancellationException) { f.delete(); UpdSt.Found(rel)
-            } catch (e: Exception) { UpdSt.Failed(L.updErrNet(), rel) }
+                wait(m, id, rel)
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e
+            } catch (e: Exception) { Dlog.i("update download: ${e.javaClass.simpleName}"); drop(); UpdSt.Failed(L.updErrNet(), rel) }
             Dlog.i("update download: ${st::class.simpleName}")
-            (st as? UpdSt.Ready)?.let { install(it) }
+            if (st is UpdSt.Ready) dialog = true
         }
     }
 
-    private fun install(s: UpdSt.Ready) {
-        verify(s.file)?.let { st = UpdSt.Failed(it, s.rel); s.file.delete(); return }
-        val pm = ctx.packageManager
-        if (Build.VERSION.SDK_INT >= 26 && !pm.canRequestPackageInstalls()) {
-            // первый раз Android просит разрешить установку из этого приложения; после возврата продолжаем сами (см. resumed)
-            st = s.copy(asked = true)
-            try {
-                resume = true; waitAllow = true
-                ctx.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + ctx.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (e: Exception) { resume = false; waitAllow = false; st = UpdSt.Failed(L.updAllowManual(), s.rel) }
-            return
+    /** Ждём менеджер загрузок, показываем ход, после успеха проверяем файл. */
+    private suspend fun wait(m: DownloadManager, id: Long, rel: UpdRelease): UpdSt {
+        val a = rel.asset!!
+        while (scope.isActive) {
+            val q = withContext(Dispatchers.IO) { status(m, id) } ?: run { dlId = -1; return UpdSt.Failed(L.updErrNet(), rel) }
+            when (q.first) {
+                DownloadManager.STATUS_SUCCESSFUL -> {
+                    val bad = withContext(Dispatchers.IO) { verify(m, id, a) }
+                    if (bad != null) { drop(); return UpdSt.Failed(bad, rel) }
+                    return UpdSt.Ready(rel)
+                }
+                DownloadManager.STATUS_FAILED -> { drop(); return UpdSt.Failed(if (q.third == DownloadManager.ERROR_INSUFFICIENT_SPACE) L.updErrSpace() else L.updErrNet(), rel) }
+                else -> st = UpdSt.Loading(rel, q.second.coerceAtLeast(0))
+            }
+            delay(700)
         }
-        resume = false
-        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".updates", s.file)
-        st = s.copy(asked = true)
-        try {
-            ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: ActivityNotFoundException) { st = UpdSt.Failed(L.updNoInstaller(), s.rel) }
+        return UpdSt.Found(rel)
     }
 
-    private var waitAllow = false
-    /** Вернулись в приложение (например, с экрана разрешения установки). */
-    fun resumed() {
-        val s = st
-        if (!waitAllow || s !is UpdSt.Ready) return
-        waitAllow = false; resume = false
-        if (Build.VERSION.SDK_INT >= 26 && ctx.packageManager.canRequestPackageInstalls()) install(s)
-        else st = UpdSt.Failed(L.updAllowNeeded(), s.rel)
+    /** (состояние, скачано байт, причина ошибки) или null, если такой загрузки нет. */
+    private fun status(m: DownloadManager, id: Long): Triple<Int, Long, Int>? =
+        runCatching {
+            m.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+                if (!c.moveToFirst()) null
+                else Triple(c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)),
+                    c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)),
+                    c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)))
+            }
+        }.getOrNull()
+
+    /** Убрать загрузку из менеджера загрузок (вместе с файлом). */
+    private fun drop() {
+        val id = dlId
+        if (id >= 0) runCatching { dm?.remove(id) }
+        dlId = -1; dlTag = ""
     }
 
     fun openPage(page: String?) {
@@ -175,25 +199,51 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope, priva
         catch (e: Exception) { st = UpdSt.Failed(L.updNoBrowser() + " " + (page ?: UpdateLogic.PAGE).removePrefix("https://"), rel()) }
     }
 
-    private fun rel(): UpdRelease? = when (val s = st) { is UpdSt.Found -> s.rel; is UpdSt.Loading -> s.rel; is UpdSt.Ready -> s.rel; is UpdSt.Failed -> s.rel; else -> null }
-
-    // ---------- проверка файла до установщика ----------
-    /** Текст ошибки или null. Тот же пакет, не старее текущей версии, та же подпись. */
-    private fun verify(f: File): String? {
-        val pm = ctx.packageManager
-        val info = archive(pm, f.path) ?: return L.updBadFile()
-        if (info.packageName != ctx.packageName) return L.updOtherApp()
-        val mine = runCatching { own(pm) }.getOrNull()
-        if (mine != null && code(info) < code(mine)) return L.updOlder()
-        val a = certs(info); val b = certs(mine)
-        if (a.isNotEmpty() && b.isNotEmpty() && a != b) return L.updOtherKey()
-        return null
+    /** Открыть список загрузок системы (не сам файл). На части ТВ-приставок такого экрана нет. */
+    fun openDownloads() {
+        try { ctx.startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        catch (e: Exception) { say(L.updNoDlApp()) }
     }
 
-    private fun sha(f: File): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        f.inputStream().use { i -> val b = ByteArray(1 shl 16); while (true) { val n = i.read(b); if (n < 0) break; md.update(b, 0, n) } }
-        return md.digest().joinToString("") { "%02x".format(it) }
+    private fun rel(): UpdRelease? = when (val s = st) { is UpdSt.Found -> s.rel; is UpdSt.Loading -> s.rel; is UpdSt.Ready -> s.rel; is UpdSt.Failed -> s.rel; else -> null }
+
+    // ---------- проверка скачанного файла (только чтение) ----------
+    /**
+     * Текст ошибки или null. Файл читается через менеджер загрузок: размер и SHA-256 из релиза,
+     * затем копия в cacheDir для PackageManager: тот же пакет, не старее текущей версии, та же подпись. Копия удаляется.
+     */
+    private fun verify(m: DownloadManager, id: Long, a: dev.tv.app.data.UpdAsset): String? {
+        dir.mkdirs()
+        val copy = File(dir, "check-${System.nanoTime()}.bin")
+        try {
+            val md = MessageDigest.getInstance("SHA-256")
+            var got = 0L
+            val pfd = m.openDownloadedFile(id)
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).use { inp ->
+                copy.outputStream().use { out ->
+                    val b = ByteArray(1 shl 16)
+                    while (true) {
+                        val n = inp.read(b); if (n < 0) break
+                        got += n
+                        if (got > a.size) return L.updErrCheck()
+                        md.update(b, 0, n); out.write(b, 0, n)
+                    }
+                }
+            }
+            val hex = md.digest().joinToString("") { "%02x".format(it) }
+            if (!UpdateLogic.fileOk(got, hex, a)) return L.updErrCheck()
+            val pm = ctx.packageManager
+            val info = archive(pm, copy.path) ?: return L.updBadFile()
+            if (info.packageName != ctx.packageName) return L.updOtherApp()
+            val mine = runCatching { own(pm) }.getOrNull()
+            if (mine != null && code(info) < code(mine)) return L.updOlder()
+            val x = certs(info); val y = certs(mine)
+            if (x.isEmpty() || y.isEmpty() || x != y) return L.updOtherKey()
+            return null
+        } catch (e: Exception) {
+            Dlog.i("update verify: ${e.javaClass.simpleName}")
+            return L.updErrCheck()
+        } finally { copy.delete() }
     }
 
     @Suppress("DEPRECATION")

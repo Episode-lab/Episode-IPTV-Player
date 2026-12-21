@@ -224,24 +224,30 @@ object L {
     val updCheck = T("Проверить обновления", "Перевірити оновлення", "Check for updates")
     val updChecking = T("Проверяю обновления…", "Перевіряю оновлення…", "Checking for updates…")
     val updAuto = T("Проверять при запуске", "Перевіряти під час запуску", "Check at start")
-    val updAutoSub = T("Не чаще раза в сутки. Ставится только после вашего подтверждения", "Не частіше разу на добу. Встановлюється лише після вашого підтвердження", "At most once a day. Nothing installs without your confirmation")
+    val updAutoSub = T("Не чаще раза в сутки. Приложение скачивает файл, устанавливаете его вы: нажмите на файл", "Не частіше разу на добу. Застосунок завантажує файл, встановлюєте його ви: натисніть на файл", "At most once a day. The app downloads the file; you tap it to install")
     val updLatest = T("У вас последняя версия", "У вас остання версія", "You have the latest version")
     val updNew = T("Доступна новая версия", "Доступна нова версія", "New version available")
     val updKept = T("Ваши плейлисты, избранное и настройки сохранятся.", "Ваші плейлисти, обране й налаштування збережуться.", "Your playlists, favourites and settings are kept.")
     val updKeptCam = T("Ваши плейлисты, избранное, настройки и настройки камер сохранятся.", "Ваші плейлисти, обране, налаштування й налаштування камер збережуться.", "Your playlists, favourites, settings and camera settings are kept.")
-    val updRestart = T("После установки Android перезапустит приложение.", "Після встановлення Android перезапустить застосунок.", "Android restarts the app after the installation.")
-    val updNow = T("Установить сейчас", "Встановити зараз", "Install now")
+    val updRestart = T("Приложение только скачивает файл в «Загрузки». Устанавливаете его вы: нажмите на файл.", "Застосунок лише завантажує файл у «Завантаження». Встановлюєте його ви: натисніть на файл.", "The app only downloads the file to Downloads. You tap the file to install it.")
+    val updNow = T("Скачать обновление", "Завантажити оновлення", "Download update")
     val updLater = T("Напомнить позже", "Нагадати пізніше", "Remind later")
-    val updInstall = T("Установить", "Встановити", "Install")
+    val updOk = T("Понятно", "Зрозуміло", "OK")
+    val updDownloads = T("Открыть «Загрузки»", "Відкрити «Завантаження»", "Open Downloads")
+    val updDone = T("Файл в «Загрузках». Откройте уведомление о загрузке или приложение «Загрузки» и нажмите на файл, чтобы установить. Ваши данные сохранятся.",
+        "Файл у «Завантаженнях». Відкрийте сповіщення про завантаження або застосунок «Завантаження» й натисніть на файл, щоб встановити. Ваші дані збережуться.",
+        "The file is in Downloads. Open the download notification or the Downloads app and tap the file to install. Your data is kept.")
+    val updDlDesc = T("Обновление. Нажмите на файл, чтобы установить", "Оновлення. Натисніть на файл, щоб встановити", "Update. Tap the file to install")
+    val updNoDm = T("На этом устройстве нет менеджера загрузок. Откройте страницу релиза", "На цьому пристрої немає менеджера завантажень. Відкрийте сторінку релізу", "This device has no download manager. Open the release page")
+    val updNoDlApp = T("На этом устройстве нет приложения «Загрузки». Найдите файл в файловом менеджере, папка Download", "На цьому пристрої немає застосунку «Завантаження». Знайдіть файл у файловому менеджері, папка Download", "This device has no Downloads app. Find the file in a file manager, folder Download")
     val updPage = T("Страница релиза", "Сторінка релізу", "Open release page")
     val updRetry = T("Повторить", "Повторити", "Try again")
     val updCancel = T("Отменить", "Скасувати", "Cancel")
     val updDownloading = T("Скачиваю", "Завантажую", "Downloading")
-    val updConfirm = T("Подтвердите установку в окне Android", "Підтвердьте встановлення у вікні Android", "Confirm the installation in the Android window")
     val updSize = T("Размер", "Розмір", "Size")
-    val updPrivacy = T("Проверка обращается к api.github.com, скачивание — к github.com и его файловому серверу. Приложение передаёт только номер своей версии (заголовок User-Agent)",
-        "Перевірка звертається до api.github.com, завантаження — до github.com і його файлового сервера. Застосунок передає лише номер своєї версії (заголовок User-Agent)",
-        "The check contacts api.github.com; the download uses github.com and its file server. The app sends only its version number (User-Agent header)")
+    val updPrivacy = T("Проверка обращается к api.github.com. Файл скачивает системный менеджер загрузок с github.com в папку «Загрузки». Приложение передаёт только номер своей версии (заголовок User-Agent) и ничего не устанавливает само",
+        "Перевірка звертається до api.github.com. Файл завантажує системний менеджер завантажень з github.com у папку «Завантаження». Застосунок передає лише номер своєї версії (заголовок User-Agent) і нічого не встановлює сам",
+        "The check contacts api.github.com. The system download manager saves the file from github.com to Downloads. The app sends only its version number (User-Agent header) and installs nothing itself")
     val updErrNet = T("Нет связи с GitHub. Проверьте интернет", "Немає зв’язку з GitHub. Перевірте інтернет", "Cannot reach GitHub. Check the internet connection")
     val updErrTls = T("Не удалось установить защищённое соединение с GitHub. На старых версиях Android так бывает. Откройте страницу на другом устройстве:",
         "Не вдалося встановити захищене з’єднання з GitHub. На старих версіях Android так буває. Відкрийте сторінку на іншому пристрої:",
@@ -251,11 +257,8 @@ object L {
     val updNoRelease = T("На GitHub пока нет релизов", "На GitHub поки немає релізів", "There are no releases on GitHub yet")
     val updNoAsset = T("В новом релизе нет файла для этой версии приложения. Откройте страницу релиза", "У новому релізі немає файлу для цієї версії застосунку. Відкрийте сторінку релізу", "The new release has no file for this app version. Open the release page")
     val updErrData = T("Непонятный ответ GitHub", "Незрозуміла відповідь GitHub", "Unexpected reply from GitHub")
-    val updErrCheck = T("Файл скачался с ошибкой (размер или контрольная сумма). Попробуйте ещё раз", "Файл завантажився з помилкою (розмір або контрольна сума). Спробуйте ще раз", "The download is damaged (size or checksum). Try again")
+    val updErrCheck = T("Файл скачался с ошибкой (размер или контрольная сумма) и удалён. Попробуйте ещё раз", "Файл завантажився з помилкою (розмір або контрольна сума) і видалений. Спробуйте ще раз", "The download is damaged (size or checksum) and was deleted. Try again")
     val updErrSpace = T("Мало места в памяти для скачивания", "Замало місця в пам’яті для завантаження", "Not enough free storage for the download")
-    val updAllowNeeded = T("Установка не разрешена. Разрешите установку из этого приложения и нажмите «Установить»", "Встановлення не дозволено. Дозвольте встановлення з цього застосунку й натисніть «Встановити»", "Installation is not allowed. Allow installs from this app, then press Install")
-    val updAllowManual = T("Откройте Настройки → Приложения → Специальный доступ → Установка неизвестных приложений и разрешите Episode IPTV", "Відкрийте Налаштування → Застосунки → Спеціальний доступ → Встановлення невідомих застосунків і дозвольте Episode IPTV", "Open Settings → Apps → Special app access → Install unknown apps and allow Episode IPTV")
-    val updNoInstaller = T("На этом устройстве не открылся установщик приложений", "На цьому пристрої не відкрився інсталятор застосунків", "The app installer did not open on this device")
     val updNoBrowser = T("Браузер не открылся. Адрес:", "Браузер не відкрився. Адреса:", "No browser opened. Address:")
     val updBadFile = T("Скачанный файл не является приложением Android", "Завантажений файл не є застосунком Android", "The downloaded file is not an Android app")
     val updOtherApp = T("Файл предназначен для другого приложения", "Файл призначений для іншого застосунку", "The file is for another app")
