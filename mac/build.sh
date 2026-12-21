@@ -15,11 +15,15 @@ for arch in x86_64 arm64; do
 done
 lipo -create build/IPTVPlayer-x86_64 build/IPTVPlayer-arm64 -output build/IPTVPlayer
 
-if [ ! -f build/AppIcon.icns ]; then
-    echo "Иконка…"
-    swift Tools/make_icon.swift build/AppIcon.iconset
-    iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
-fi
+# Иконка: из готового рисунка 1024×1024 (Resources/AppIcon-1024.png, отрисован из SVG-мастера), все размеры — через sips
+echo "Иконка…"
+rm -rf build/AppIcon.iconset && mkdir -p build/AppIcon.iconset
+for s in 16 32 128 256 512; do
+    sips -s format png -z $s $s Resources/AppIcon-1024.png --out "build/AppIcon.iconset/icon_${s}x${s}.png" >/dev/null
+    d=$((s * 2))
+    sips -s format png -z $d $d Resources/AppIcon-1024.png --out "build/AppIcon.iconset/icon_${s}x${s}@2x.png" >/dev/null
+done
+iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 
 APP="build/Episode IPTV for Mac.app"
 rm -rf "$APP"

@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" height="128" alt="Episode IPTV icon">
+
 # Episode IPTV Player: IPTV player for Android TV box and Mac
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
