@@ -98,7 +98,7 @@ All files are on the [latest release](https://github.com/Episode-lab/IPTV-Player
 
 | Feature | Details |
 |---|---|
-| Check for updates | Menu item **Updates** and the settings section **Updates**: installed version, **Check for updates** button, **Check at start** switch. |
+| Check for updates | Settings section **Updates**: installed version, **Check for updates** button, **Check at start** switch. |
 | Check at start | On by default. The app checks GitHub at start, at most once a day. You can turn it off. |
 | New version | A window over all screens shows the new version, short release notes and the file size. **Download update** gives the file to the Android download manager. The file goes to the **Downloads** folder (Android 7–9: the app folder on the device storage), with a download notification. Then the app checks the file: size, SHA-256 from the release, package name, version and signing key. If the check fails, the app deletes the file and shows the error. **Remind later** hides the window for 24 hours. **Open release page** opens the release in the browser. |
 | Install | The app downloads the file; you tap it to install. Open the download notification or the **Downloads** app and tap the file. The app does not install anything and does not open the installer itself. Android can ask you once to allow installs from the app that opens the file (for example, Files or Downloads). On a TV box without a Downloads app, open the file in a file manager. |
@@ -144,7 +144,7 @@ The build `Episode IPTV cam` adds a window for IP cameras and video recorders. T
 7. Add your playlist: **From a file**, **From a link**, or **From a phone** (scan the QR code with the phone camera).
 8. Choose a channel and press **OK**. Press **OK** again for full screen.
 
-**Update.** Use **Updates** in the app, or install the new APK over the old one. Install the same build: `Episode-IPTV.apk` over `Episode IPTV` (or the old `ETV`), `Episode-IPTV-cam.apk` over `Episode IPTV cam` (or the old `ETV cam`). Your data is kept. The two builds are separate apps with separate data: they do not share playlists or settings.
+**Update.** Use **Settings → Updates** in the app, or install the new APK over the old one. Install the same build: `Episode-IPTV.apk` over `Episode IPTV` (or the old `ETV`), `Episode-IPTV-cam.apk` over `Episode IPTV cam` (or the old `ETV cam`). Your data is kept. The two builds are separate apps with separate data: they do not share playlists or settings.
 
 **Signing.** The APK is signed with a debug key, the same key as v1.0 and v1.1. It is made for your own device, not for an app store. Because the key is the same, the new version installs over the old one and keeps your data.
 
