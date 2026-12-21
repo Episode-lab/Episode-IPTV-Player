@@ -54,7 +54,7 @@ fun LazyListScope.updateItems(app: AppState) {
             UpdSt.Checking -> Row(Modifier.fillMaxWidth().clipTo(16).background(Surface1).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(24.dp), LocalAccent.current); Spacer(Modifier.width(12.dp)); Txt(L.updChecking(), 15.sp)
             }
-            is UpdSt.Latest -> Line("${L.updLatest()} (${s.tag})") { }
+            is UpdSt.Latest -> Line("${L.updLatest()} (${BuildConfig.VERSION_NAME})") { }
             is UpdSt.Failed -> Line(s.text.lines().first(), null) {
                 if (s.rel != null) Btn(L.updNow(), Icons.Rounded.SystemUpdateAlt) { app.upd.showDialog() }
                 Btn(L.updPage(), Icons.AutoMirrored.Rounded.OpenInNew) { app.upd.openPage(s.rel?.page) }

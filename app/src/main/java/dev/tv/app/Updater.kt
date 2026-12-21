@@ -98,7 +98,7 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope, priva
             if (s is UpdSt.Latest && dlId >= 0) drop()
             if (s is UpdSt.Found || !quiet && s is UpdSt.Failed && s.rel != null) dialog = true
             else if (quiet && s is UpdSt.Failed) st = UpdSt.Idle
-            else if (!quiet && s is UpdSt.Latest) say("${L.updLatest()} (${s.tag})")
+            else if (!quiet && s is UpdSt.Latest) say("${L.updLatest()} (${BuildConfig.VERSION_NAME})")
             else if (!quiet && s is UpdSt.Failed) say(s.text)
         }
     }
