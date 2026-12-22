@@ -23,7 +23,7 @@
 | `Episode-IPTV-cam.apk` | Android 7.0 or newer | The same player and a window for IP cameras and recorders. |
 | `Episode-IPTV-for-Mac-1.2.0.dmg` | macOS 13 or newer | The player for Mac (Intel and Apple Silicon). See [`mac/README.md`](mac/README.md). |
 
-All files are on the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) page. Releases v1.0 and v1.1 used the old names `ETV.apk`, `ETV-cam.apk` and `ETV-for-Mac-…`.
+All files are on the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) page. Releases v1.0 and v1.1 used the old names `ETV.apk`, `ETV-cam.apk` and `ETV-for-Mac-…`.
 
 <p align="center">
   <img src="docs/screenshots/etv-settings.png" alt="Episode IPTV Player settings on an Android TV box: Look, Player, Picture, Sound, Playlists and guide, Timer and start-up, Cameras" width="760">
@@ -135,7 +135,7 @@ The build `Episode IPTV cam` adds a window for IP cameras and video recorders. T
 
 ## Install the APK
 
-1. Download `Episode-IPTV.apk` (or `Episode-IPTV-cam.apk`) from the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
+1. Download `Episode-IPTV.apk` (or `Episode-IPTV-cam.apk`) from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
 2. Copy the file to a USB stick, or download it directly on the device.
 3. Allow installs from **unknown sources** for your file manager or browser. On Android 8 and newer Android asks for this when you open the file. The name of this switch differs between devices.
 4. Open the file with a file manager and press **Install**.

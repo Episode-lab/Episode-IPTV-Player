@@ -5,8 +5,8 @@ import AppKit
 /// Проверка новой версии на GitHub. Ничего не скачивает и не ставит: при новой версии открывает страницу релиза в браузере.
 /// Запрос передаёт только заголовок User-Agent с номером версии.
 enum UpdateCheck {
-    static let api = URL(string: "https://api.github.com/repos/Episode-lab/IPTV-Player-Toolkit/releases/latest")!
-    static let page = URL(string: "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest")!
+    static let api = URL(string: "https://api.github.com/repos/Episode-lab/Episode-IPTV-Player/releases/latest")!
+    static let page = URL(string: "https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest")!
     static let autoKey = "updateAutoCheck"
     private static let lastKey = "updateLastCheck"
     private static let snoozeKey = "updateSnoozeUntil"

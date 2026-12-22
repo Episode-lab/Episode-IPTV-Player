@@ -6,7 +6,7 @@
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 ![Version: 1.2](https://img.shields.io/badge/Version-1.2-orange)
 
-**Episode IPTV for Mac is a free IPTV player for macOS.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**. It is part of [Episode IPTV Player](../README.md) (repository IPTV-Player-Toolkit). It runs on Intel Macs and on Apple Silicon Macs with macOS 13 Ventura or newer. This covers older Intel Macs that can run macOS 13 and new Macs. macOS 12 and older are not supported.
+**Episode IPTV for Mac is a free IPTV player for macOS.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**. It is part of [Episode IPTV Player](../README.md) (repository Episode-IPTV-Player). It runs on Intel Macs and on Apple Silicon Macs with macOS 13 Ventura or newer. This covers older Intel Macs that can run macOS 13 and new Macs. macOS 12 and older are not supported.
 
 [Русская версия](README.ru.md) · [Episode IPTV for Android](../README.md) · Part of [Episode Lab](https://episode-lab.github.io)
 
@@ -28,7 +28,7 @@
 
 ## Install
 
-1. Open the [latest release](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) and download `Episode-IPTV-for-Mac-1.2.0.dmg`. Version 1.1 had the name `ETV-for-Mac-1.1.0.dmg`.
+1. Open the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and download `Episode-IPTV-for-Mac-1.2.0.dmg`. Version 1.1 had the name `ETV-for-Mac-1.1.0.dmg`.
 2. Double-click the dmg file. A window opens.
 3. Drag `Episode IPTV for Mac` onto the `Applications` folder in that window. If you have the old app `IPTV Player`, you can delete it after that: your playlist, favourites and settings stay, because the app identifier did not change.
 4. **First start only:** right-click the app, choose **Open**, then click **Open** again. The app is not from the App Store, so macOS asks once.

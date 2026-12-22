@@ -23,7 +23,7 @@
 | `Episode-IPTV-cam.apk` | Android 7.0 или новее | Тот же плеер и окно для IP-камер и регистраторов. |
 | `Episode-IPTV-for-Mac-1.2.0.dmg` | macOS 13 или новее | Плеер для Mac (Intel и Apple Silicon). См. [`mac/README.ru.md`](mac/README.ru.md). |
 
-Все файлы — на странице [последнего релиза](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest). В релизах v1.0 и v1.1 были старые имена `ETV.apk`, `ETV-cam.apk` и `ETV-for-Mac-…`.
+Все файлы — на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest). В релизах v1.0 и v1.1 были старые имена `ETV.apk`, `ETV-cam.apk` и `ETV-for-Mac-…`.
 
 <p align="center">
   <img src="docs/screenshots/etv-settings.png" alt="Настройки Episode IPTV Player на приставке Android TV: Вид, Плеер, Картинка, Звук, Плейлисты и программа, Таймер и запуск, Камеры" width="760">
@@ -135,7 +135,7 @@ Episode IPTV for Mac — более простой плеер: плейлист�
 
 ## Установка APK
 
-1. Скачайте `Episode-IPTV.apk` (или `Episode-IPTV-cam.apk`) на странице [последнего релиза](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest).
+1. Скачайте `Episode-IPTV.apk` (или `Episode-IPTV-cam.apk`) на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
 2. Скопируйте файл на флешку или скачайте его прямо на устройстве.
 3. Разрешите установку из **неизвестных источников** для файлового менеджера или браузера. Android 8 и новее спрашивает это сам при открытии файла. Название переключателя на разных устройствах разное.
 4. Откройте файл в файловом менеджере и нажмите **Установить**.

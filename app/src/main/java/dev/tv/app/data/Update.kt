@@ -24,7 +24,7 @@ class UpdateError(val kind: Kind, val code: Int = 0) : Exception("$kind $code") 
 
 /** Логика проверки обновлений без Android: её проверяют юнит-тесты. */
 object UpdateLogic {
-    const val REPO = "Episode-lab/IPTV-Player-Toolkit"
+    const val REPO = "Episode-lab/Episode-IPTV-Player"
     const val API = "https://api.github.com/repos/$REPO/releases/latest"
     const val PAGE = "https://github.com/$REPO/releases/latest"
 

@@ -71,16 +71,16 @@ class UpdateTest {
     }
 
     @Test fun downloadUrl() {
-        val ok = "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/Episode-IPTV.apk"
+        val ok = "https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/Episode-IPTV.apk"
         assertTrue(UpdateLogic.okUrl(ok))
-        assertTrue(UpdateLogic.okUrl("https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.1/ETV-cam.apk"))
-        for (bad in listOf(null, "", "http://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/Episode-IPTV.apk",
+        assertTrue(UpdateLogic.okUrl("https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.1/ETV-cam.apk"))
+        for (bad in listOf(null, "", "http://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/Episode-IPTV.apk",
             "https://github.com/other/repo/releases/download/v1.2/Episode-IPTV.apk",
-            "https://github.com.evil.example/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/a.apk",
-            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/../../x/a.apk",
-            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/a.apk?x=1",
-            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/sub/a.apk",
-            "https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/download/v1.2/"))
+            "https://github.com.evil.example/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/a.apk",
+            "https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/../../x/a.apk",
+            "https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/a.apk?x=1",
+            "https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/sub/a.apk",
+            "https://github.com/Episode-lab/Episode-IPTV-Player/releases/download/v1.2/"))
             assertFalse("url $bad", UpdateLogic.okUrl(bad))
     }
 

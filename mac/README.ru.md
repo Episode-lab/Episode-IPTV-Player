@@ -6,7 +6,7 @@
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 ![Version: 1.2](https://img.shields.io/badge/Version-1.2-orange)
 
-**Episode IPTV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**. Он входит в [Episode IPTV Player](../README.ru.md) (репозиторий IPTV-Player-Toolkit). Он работает на Mac с Intel и на Mac с Apple Silicon под macOS 13 Ventura или новее. Подходят старые Mac с Intel, которые тянут macOS 13, и новые Mac. macOS 12 и старее не поддерживаются.
+**Episode IPTV for Mac — бесплатный IPTV-плеер для macOS.** Он играет M3U-плейлисты, которые вы добавляете сами. В приложении **нет каналов и нет плейлистов**. Он входит в [Episode IPTV Player](../README.ru.md) (репозиторий Episode-IPTV-Player). Он работает на Mac с Intel и на Mac с Apple Silicon под macOS 13 Ventura или новее. Подходят старые Mac с Intel, которые тянут macOS 13, и новые Mac. macOS 12 и старее не поддерживаются.
 
 [English version](README.md) · [Episode IPTV для Android](../README.ru.md) · Часть [Episode Lab](https://episode-lab.github.io)
 
@@ -28,7 +28,7 @@
 
 ## Установка
 
-1. Откройте [последний релиз](https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest) и скачайте `Episode-IPTV-for-Mac-1.2.0.dmg`. У версии 1.1 файл назывался `ETV-for-Mac-1.1.0.dmg`.
+1. Откройте [последний релиз](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) и скачайте `Episode-IPTV-for-Mac-1.2.0.dmg`. У версии 1.1 файл назывался `ETV-for-Mac-1.1.0.dmg`.
 2. Дважды щёлкните по dmg-файлу. Откроется окно.
 3. Перетащите `Episode IPTV for Mac` на папку «Программы» в этом окне. Старое приложение `IPTV Player` после этого можно удалить: плейлист, избранное и настройки сохранятся, потому что идентификатор приложения не изменился.
 4. **Только первый запуск:** щёлкните по приложению правой кнопкой, выберите **Открыть**, затем ещё раз **Открыть**. Приложение не из App Store, поэтому macOS спрашивает один раз.
