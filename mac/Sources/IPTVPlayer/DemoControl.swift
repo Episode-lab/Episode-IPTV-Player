@@ -1,0 +1,103 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © 2026 Episode Lab
+import AppKit
+
+/// Только в демо-режиме (IPTV_DEMO=1): управление по сценарию для скриншотов, без мыши и фокуса окна.
+/// Команда — строка в уведомлении local.iptvplayer.demo.command, например:
+/// `go settings`, `section 3`, `layout grid`, `play 2`, `group Кино`, `sheet menu`, `link <url> <name>`, `shot 01-home`, `frame 01-video`.
+/// Снимок окна не содержит видео: его кадр сохраняет команда `frame`. Файлы сохраняются в IPTV_SHOT_DIR (по умолчанию — «Рабочий стол»).
+@MainActor
+enum DemoControl {
+    private static var listener: Listener?
+
+    static func install(_ state: AppState) {
+        guard AppPaths.demo, listener == nil else { return }
+        listener = Listener(state)
+    }
+
+    /// Окно сценария обычно в фоне: команды принимаются сразу, а «сон» приложения (App Nap) отключён.
+    private final class Listener: NSObject {
+        let state: AppState
+        let activity = ProcessInfo.processInfo.beginActivity(options: .userInitiated, reason: "Demo control")
+
+        init(_ state: AppState) {
+            self.state = state
+            super.init()
+            DistributedNotificationCenter.default().addObserver(
+                self, selector: #selector(receive(_:)), name: Notification.Name("local.iptvplayer.demo.command"),
+                object: nil, suspensionBehavior: .deliverImmediately)
+        }
+
+        @objc func receive(_ n: Notification) {
+            let text = n.object as? String ?? ""
+            let state = state
+            Task { @MainActor in DemoControl.run(text, state) }
+        }
+    }
+
+    private static func run(_ text: String, _ state: AppState) {
+        let parts = text.split(separator: " ", maxSplits: 1).map(String.init)
+        guard let cmd = parts.first else { return }
+        let arg = parts.count > 1 ? parts[1] : ""
+        let engine = state.engine
+        switch cmd {
+        case "go":
+            switch arg {
+            case "home": state.home()
+            case "player": state.go(.player)
+            case "search": state.go(.search)
+            case "sources": state.go(.sources)
+            case "settings": state.openSettings()
+            case "guide": state.go(.guide(archiveOnly: false, channelID: state.current?.id))
+            case "archive": state.go(.guide(archiveOnly: true, channelID: state.current?.id))
+            case "add-link": state.go(.add(.link))
+            case "add-file": state.go(.add(.file))
+            case "back": state.back()
+            default: break
+            }
+        case "section": state.openSettings(section: Int(arg))
+        case "layout": if let l = HomeLayout(rawValue: arg.uppercased()) { state.update { $0.layout = l } }
+        case "lang": if let l = Lang(rawValue: arg == "system" ? "" : arg) { state.update { $0.lang = l } }
+        case "accent": if let i = Int(arg) { state.update { $0.accent = i } }
+        case "play": if let n = Int(arg) { state.byNumber(n) }
+        case "group": state.selectGroup(arg)
+        case "fav": if let ch = state.current { state.toggleFavorite(ch) }
+        case "step": state.step(Int(arg) ?? 1)
+        case "seek": engine.seekBy(TimeInterval(Int(arg) ?? 30))
+        case "pause": engine.togglePause()
+        case "live": engine.goLive()
+        case "stop": state.stop()
+        case "bar": state.showBar()
+        case "panel": state.panelOpen = arg != "off"
+        case "sheet":
+            switch arg {
+            case "menu": state.sheet = .menu
+            case "audio": state.sheet = .audio
+            case "subs": state.sheet = .subs
+            case "format": state.sheet = .format
+            case "buffer": state.sheet = .buffer
+            default: state.sheet = nil
+            }
+        case "link":
+            let a = arg.split(separator: " ", maxSplits: 1).map(String.init)
+            state.addFromUI { await state.addLink(a.first ?? "", name: a.count > 1 ? a[1] : "") }
+        case "shot": shot(arg.isEmpty ? "episode-iptv" : arg)
+        case "frame": engine.saveFrame(to: folder.appendingPathComponent((arg.isEmpty ? "frame" : arg) + ".png").path)
+        default: break
+        }
+    }
+
+    /// Снимок рисует содержимое окна само, поэтому разрешение на запись экрана не нужно.
+    private static func shot(_ name: String) {
+        guard let view = NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain })?.contentView,
+              let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        guard let png = rep.representation(using: .png, properties: [:]) else { return }
+        try? png.write(to: folder.appendingPathComponent(name + ".png"))
+    }
+
+    private static var folder: URL {
+        ProcessInfo.processInfo.environment["IPTV_SHOT_DIR"].map { URL(fileURLWithPath: $0) }
+            ?? FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask)[0]
+    }
+}

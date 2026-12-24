@@ -2,6 +2,15 @@
 // © 2026 Episode Lab
 import AppKit
 
+/// Состояние проверки для раздела «Обновления» в настройках.
+@MainActor
+final class UpdateStatus: ObservableObject {
+    static let shared = UpdateStatus()
+    @Published var checking = false
+    @Published var text: String?
+    @Published var newer = false
+}
+
 /// Проверка новой версии на GitHub. Ничего не скачивает и не ставит: при новой версии открывает страницу релиза в браузере.
 /// Запрос передаёт только заголовок User-Agent с номером версии.
 enum UpdateCheck {
@@ -50,6 +59,10 @@ enum UpdateCheck {
 
     /// Пункт меню «Проверить обновления…»: результат показывается всегда.
     @MainActor static func run(manual: Bool) async {
+        let status = UpdateStatus.shared
+        guard !status.checking else { return }
+        status.checking = true
+        defer { status.checking = false }
         AppPaths.defaults.set(Date().timeIntervalSince1970, forKey: lastKey)
         var req = URLRequest(url: api, timeoutInterval: 20)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -63,15 +76,21 @@ enum UpdateCheck {
                   let o = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let tag = o["tag_name"] as? String, parse(tag) != nil else {
                 text = code == 403 || code == 429 ? tr("GitHub временно ограничил запросы. Попробуйте позже.") : String(format: tr("GitHub ответил ошибкой %d."), code)
+                status.text = text
+                status.newer = false
                 if manual { alert(tr("Не удалось проверить обновления"), text, newer: false) }
                 return
             }
             newer = isNewer(tag, than: current)
             text = newer ? String(format: tr("Доступна версия %@. У вас %@."), tag, current) : String(format: tr("У вас последняя версия (%@)."), current)
         } catch {
+            status.text = tr("Нет связи с GitHub. Проверьте интернет.")
+            status.newer = false
             if manual { alert(tr("Не удалось проверить обновления"), tr("Нет связи с GitHub. Проверьте интернет."), newer: false) }
             return
         }
+        status.text = text
+        status.newer = newer
         if newer || manual { alert(newer ? tr("Доступна новая версия") : tr("Обновлений нет"), text, newer: newer) }
     }
 
