@@ -18,6 +18,7 @@ import dev.tv.app.data.UpdRelease
 import dev.tv.app.data.UpdateError
 import dev.tv.app.data.UpdateLogic
 import dev.tv.app.data.UpdateNet
+import dev.tv.app.data.UpdFreq
 import dev.tv.app.ui.L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -72,10 +73,9 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope, priva
         prefs.edit().remove("updResume").apply()
     }
 
-    /** При запуске: проверить, если включено в настройках, не чаще раза в сутки, без ошибок на экране. */
-    fun atStart(enabled: Boolean) {
-        val now = System.currentTimeMillis()
-        if (!enabled || !UpdateLogic.dueAuto(now, prefs.getLong("updAt", 0), prefs.getLong("updSnooze", 0))) return
+    /** Автопроверка по расписанию из настроек, без ошибок на экране. cold — первый запуск процесса. */
+    fun auto(f: UpdFreq, cold: Boolean) {
+        if (!UpdateLogic.dueAuto(f, cold, System.currentTimeMillis(), prefs.getLong("updAt", 0), prefs.getLong("updSnooze", 0))) return
         check(quiet = true)
     }
 

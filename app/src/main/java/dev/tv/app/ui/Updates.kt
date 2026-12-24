@@ -31,6 +31,7 @@ import dev.tv.app.AppState
 import dev.tv.app.BuildConfig
 import dev.tv.app.R
 import dev.tv.app.UpdSt
+import dev.tv.app.data.UpdFreq
 import dev.tv.app.data.UpdRelease
 import dev.tv.app.data.UpdateLogic
 
@@ -47,7 +48,11 @@ fun LazyListScope.updateItems(app: AppState) {
         }
         f.grab()
     }
-    item { Switch(L.updAuto(), L.updAutoSub(), app.settings.autoUpdate) { app.update { it.copy(autoUpdate = !it.autoUpdate) } } }
+    item {
+        Line(L.updAuto(), L.updAutoSub()) {
+            for (f in UpdFreq.entries) Chip(when (f) { UpdFreq.START -> L.updStart(); UpdFreq.DAILY -> L.updDaily(); UpdFreq.WEEKLY -> L.updWeekly(); UpdFreq.OFF -> L.off() }, app.settings.updFreq == f) { app.update { it.copy(updFreq = f) } }
+        }
+    }
     item {
         when (val s = app.upd.st) {
             UpdSt.Idle -> {}

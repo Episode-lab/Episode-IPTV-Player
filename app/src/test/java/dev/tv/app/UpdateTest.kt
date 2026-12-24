@@ -3,6 +3,7 @@
 package dev.tv.app
 
 import android.content.SharedPreferences
+import dev.tv.app.data.UpdFreq
 import dev.tv.app.data.UpdateLogic
 import dev.tv.app.player.Aspect
 import dev.tv.app.player.EngineMode
@@ -112,6 +113,18 @@ class UpdateTest {
         assertTrue("clock moved back", UpdateLogic.dueAuto(t, t + day, 0))
     }
 
+    @Test fun autoFrequency() {
+        val day = UpdateLogic.DAY; val t = 1_800_000_000_000L
+        fun due(f: UpdFreq, cold: Boolean, last: Long, snooze: Long = 0) = UpdateLogic.dueAuto(f, cold, t, last, snooze)
+        assertFalse(due(UpdFreq.OFF, true, 0))
+        assertTrue("every start", due(UpdFreq.START, true, t - 1000))
+        assertFalse("start only, not on return to screen", due(UpdFreq.START, false, 0))
+        assertFalse("start respects remind later", due(UpdFreq.START, true, 0, t + 1000))
+        assertFalse(due(UpdFreq.DAILY, true, t - day / 2)); assertTrue(due(UpdFreq.DAILY, false, t - day))
+        assertFalse(due(UpdFreq.WEEKLY, true, t - 6 * day)); assertTrue(due(UpdFreq.WEEKLY, false, t - 7 * day))
+        assertTrue("weekly, clock moved back", due(UpdFreq.WEEKLY, true, t + day))
+    }
+
     /** Установка v1.2 поверх v1.1: старые ключи «devtv» читаются как были, новый ключ autoUpdate включён по умолчанию. */
     @Test fun oldPrefsKept() {
         val v11 = FakePrefs(mapOf("layout" to "GRID", "accent" to 3, "startLast" to true, "hideAdult" to false, "engine" to "VLC", "buffer" to 40,
@@ -123,8 +136,10 @@ class UpdateTest {
         assertEquals(EngineMode.VLC, s.engine); assertEquals(40, s.bufferSec); assertEquals("uk", s.audioLang); assertEquals(Aspect.ZOOM, s.aspect)
         assertEquals(60, s.seekStep); assertEquals("http://example.org/epg.xml.gz", s.epgUrl); assertFalse(s.idleOn); assertEquals(240, s.idleMin)
         assertTrue(s.autoStart); assertEquals(AutoScreen.FULL, s.autoScreen); assertFalse(s.pcm); assertTrue(s.softVideo); assertEquals(10, s.gridCols); assertFalse(s.level)
-        assertTrue("new key defaults to on", s.autoUpdate)
-        assertFalse(loadSettings(FakePrefs(mapOf("autoUpdate" to false))).autoUpdate)
+        assertEquals("v1.2 key absent: daily", UpdFreq.DAILY, s.updFreq)
+        assertEquals("v1.2 auto-check off stays off", UpdFreq.OFF, loadSettings(FakePrefs(mapOf("autoUpdate" to false))).updFreq)
+        assertEquals(UpdFreq.DAILY, loadSettings(FakePrefs(mapOf("autoUpdate" to true))).updFreq)
+        assertEquals("v1.3 key wins", UpdFreq.WEEKLY, loadSettings(FakePrefs(mapOf("autoUpdate" to false, "updFreq" to "WEEKLY"))).updFreq)
         assertEquals("v1.3: panels keep the v1.2 look", 1, s.panelAlpha)
         assertEquals(3, loadSettings(FakePrefs(mapOf("panelAlpha" to 3))).panelAlpha)
         // пустые настройки (первая установка) и испорченное значение — значения по умолчанию
