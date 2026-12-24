@@ -15,7 +15,7 @@
 
 [Site kartı](https://episode-lab.github.io/etv.html) · [Episode Lab](https://episode-lab.github.io) projesinin bir parçası
 
-> **Sorumluluk reddi.** Bu bir deneydir; bilgi amacıyla ve kişisel, ticari olmayan kullanım için yayımlanmıştır. Olduğu gibi, garanti olmadan sunulur. Oynattığınız içerikten ve sağlayıcınızın ile ülkenizin kurallarına uymaktan tamamen siz sorumlusunuz. [DISCLAIMER.md](DISCLAIMER.md) dosyasını okuyun.
+> **Sorumluluk reddi.** Bu bir deneydir; bilgi amacıyla ve kişisel, ticari olmayan kullanım için yayımlanmıştır. Olduğu gibi, garanti olmadan sunulur. Oynattığınız içerikten ve sağlayıcınızın ile ülkenizin kurallarına uymaktan tamamen siz sorumlusunuz. [DISCLAIMER.md](DISCLAIMER.tr.md) dosyasını okuyun.
 
 ## İndirme
 

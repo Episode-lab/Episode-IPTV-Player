@@ -15,7 +15,7 @@
 
 [Ficha del sitio](https://episode-lab.github.io/etv.html) · Parte de [Episode Lab](https://episode-lab.github.io)
 
-> **Descargo de responsabilidad.** Esto es un experimento, publicado con fines informativos y para uso personal y no comercial. Se ofrece tal cual, sin garantía. Usted es el único responsable del contenido que reproduce y de cumplir las normas de su proveedor y de su país. Lea [DISCLAIMER.md](DISCLAIMER.md).
+> **Descargo de responsabilidad.** Esto es un experimento, publicado con fines informativos y para uso personal y no comercial. Se ofrece tal cual, sin garantía. Usted es el único responsable del contenido que reproduce y de cumplir las normas de su proveedor y de su país. Lea [DISCLAIMER.md](DISCLAIMER.es.md).
 
 ## Descarga
 

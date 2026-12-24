@@ -15,7 +15,7 @@
 
 [Fiche du site](https://episode-lab.github.io/etv.html) · Fait partie d'[Episode Lab](https://episode-lab.github.io)
 
-> **Avertissement.** Ceci est une expérience, publiée à titre d'information et pour un usage personnel et non commercial. Elle est fournie en l'état, sans garantie. Vous êtes entièrement responsable du contenu que vous lisez et du respect des règles de votre opérateur et de votre pays. Lisez [DISCLAIMER.md](DISCLAIMER.md).
+> **Avertissement.** Ceci est une expérience, publiée à titre d'information et pour un usage personnel et non commercial. Elle est fournie en l'état, sans garantie. Vous êtes entièrement responsable du contenu que vous lisez et du respect des règles de votre opérateur et de votre pays. Lisez [DISCLAIMER.md](DISCLAIMER.fr.md).
 
 ## Téléchargement
 

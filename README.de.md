@@ -15,7 +15,7 @@
 
 [Seitenkarte](https://episode-lab.github.io/etv.html) · Teil von [Episode Lab](https://episode-lab.github.io)
 
-> **Haftungsausschluss.** Dies ist ein Experiment, veröffentlicht zur Information und zur persönlichen, nicht kommerziellen Nutzung. Es wird ohne Gewähr bereitgestellt, wie es ist. Sie sind allein verantwortlich für die Inhalte, die Sie abspielen, und für die Einhaltung der Regeln Ihres Anbieters und Ihres Landes. Lesen Sie [DISCLAIMER.md](DISCLAIMER.md).
+> **Haftungsausschluss.** Dies ist ein Experiment, veröffentlicht zur Information und zur persönlichen, nicht kommerziellen Nutzung. Es wird ohne Gewähr bereitgestellt, wie es ist. Sie sind allein verantwortlich für die Inhalte, die Sie abspielen, und für die Einhaltung der Regeln Ihres Anbieters und Ihres Landes. Lesen Sie [DISCLAIMER.md](DISCLAIMER.de.md).
 
 ## Download
 
