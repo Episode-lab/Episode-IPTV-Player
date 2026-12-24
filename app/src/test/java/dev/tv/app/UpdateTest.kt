@@ -55,6 +55,10 @@ class UpdateTest {
         assertEquals(0, UpdateLogic.pickAsset(v11, cam = true))
         assertEquals(-1, UpdateLogic.pickAsset(listOf("ETV-for-Mac-1.1.0.dmg"), cam = false))
         assertEquals(-1, UpdateLogic.pickAsset(emptyList(), cam = true))
+        // после 1.3: новое имя файла единого приложения находится по шаблону; пробные сборки и файлы для Mac/Windows — нет
+        val v14 = listOf("episode-iptv-1.4.0-x64.msi", "episode-iptv-test-1.4.0.apk", "episode-iptv-1.4.0.apk")
+        assertEquals(2, UpdateLogic.pickAsset(v14, cam = true))
+        assertEquals(-1, UpdateLogic.pickAsset(v14, cam = false))
     }
 
     @Test fun digest() {

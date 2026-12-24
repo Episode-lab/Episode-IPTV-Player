@@ -60,8 +60,12 @@ object UpdateLogic {
         if (cam) listOf("Episode-IPTV-cam.apk", "ETV-cam.apk") else listOf("Episode-IPTV.apk", "ETV.apk")
 
     /** Индекс подходящего файла в списке имён или -1. Порядок предпочтения — как в assetNames. */
+    private val NEW_NAME = Regex("(?i)episode[-_. ]?iptv[-_.a-z0-9]*\\.apk")
+
     fun pickAsset(names: List<String>, cam: Boolean): Int {
         for (want in assetNames(cam)) { val i = names.indexOfFirst { it.equals(want, ignoreCase = true) }; if (i >= 0) return i }
+        // с 1.3 приложение одно (с камерой): после смены имени файла берём любой APK «episode-iptv…», кроме пробных
+        if (cam) { val i = names.indexOfFirst { NEW_NAME.matches(it) && !it.contains("test", ignoreCase = true) }; if (i >= 0) return i }
         return -1
     }
 

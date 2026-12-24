@@ -180,7 +180,7 @@ private fun Controls(app: AppState, home: Boolean, playBtn: FocusRequester, open
             }
             // три группы: навигация — управление — сервис. Середина стоит по центру, поэтому края делят место поровну.
             // На узком экране кнопки сужаются, чтобы поместились все
-            val side = maxOf(5, 2 + (if (app.cam.enabled) 1 else 0) + (if (!home) 1 else 0))
+            val side = maxOf(5, 2 + (if (app.cam.enabled && app.settings.camOn) 1 else 0) + (if (!home) 1 else 0))
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val w = ((maxWidth - 66.dp) / (4 + 2 * side)).coerceAtMost(70.dp)
                 CompositionLocalProvider(LocalCtlWidth provides w) { Buttons(app, home, playBtn, open) }
@@ -214,7 +214,7 @@ private fun Buttons(app: AppState, home: Boolean, playBtn: FocusRequester, open:
       Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
         val fav = ch != null && ch.id in app.favorites
         Ctl(if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline, L.favShort(), if (fav) LocalAccent.current else TextMain) { ch?.let { app.toggleFav(it) } }
-        if (app.cam.enabled) Ctl(Icons.Rounded.Videocam, L.camera(), if (app.cam.shown) LocalAccent.current else TextMain, onLong = { if (app.cam.shown) app.cam.swap() else app.cam.toggle(app) }) { app.cam.toggle(app) }
+        if (app.cam.enabled && app.settings.camOn) Ctl(Icons.Rounded.Videocam, L.camera(), if (app.cam.shown) LocalAccent.current else TextMain, onLong = { if (app.cam.shown) app.cam.swap() else app.cam.toggle(app) }) { app.cam.toggle(app) }
         // настройки — отдельное меню, с просмотром не смешиваем
         Ctl(Icons.Rounded.Settings, L.settings()) { open(Sheet.MENU) }
         if (!home) Ctl(Icons.Rounded.Stop, L.stop()) { pl.stop() }

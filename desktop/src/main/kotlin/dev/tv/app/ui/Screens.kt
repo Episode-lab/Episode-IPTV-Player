@@ -349,7 +349,10 @@ fun SettingsScreen(app: AppState) {
                         item { Switch(L.autoStartTitleDesk(), L.autoStartDesk(), s.autoStart) { app.update { it.copy(autoStart = !it.autoStart) }; AutoStart.set(app.settings.autoStart) } }
                     }
                     UPD_SEC -> updateItems(app)
-                    else -> app.cam.settings(this)
+                    else -> {
+                        item { Switch(L.camOn(), L.camOnSub(), s.camOn) { if (s.camOn && app.cam.shown) app.cam.toggle(app); app.update { it.copy(camOn = !it.camOn) } } }
+                        if (s.camOn) app.cam.settings(this)
+                    }
                 }
             }
             Scroller(ls)
