@@ -13,6 +13,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -70,12 +72,20 @@ fun Modifier.clipTo(r: Int) = this.clip(RoundedCornerShape(r.dp))
 
 @Composable fun BackLayer(enabled: Boolean, f: () -> Unit) = BackHandler(enabled, f)
 
-/** Поле ввода: щелчок курсором открывает клавиатуру, стрелки пульта уходят на соседние кнопки. */
+/**
+ * Поле ввода: щелчок курсором открывает клавиатуру, стрелки пульта уходят на соседние кнопки.
+ * Когда клавиатура открылась, список с полем прокручивается так, чтобы поле было видно над ней.
+ */
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun Field(value: String, hint: String, modifier: Modifier = Modifier, url: Boolean = false, secret: Boolean = false, focus: FocusRequester? = null, onDone: () -> Unit = {}, onChange: (String) -> Unit) {
     var on by remember { mutableStateOf(false) }
     val fm = LocalFocusManager.current
-    BasicTextField(value, onChange, modifier.height(52.dp).let { if (focus != null) it.focusRequester(focus) else it }.onFocusChanged { on = it.isFocused }
+    val bring = remember { BringIntoViewRequester() }
+    val ime = WindowInsets.isImeVisible
+    // ждём, пока клавиатура доедет и экран станет ниже
+    LaunchedEffect(on, ime) { if (on && ime) { delay(300); bring.bringIntoView() } }
+    BasicTextField(value, onChange, modifier.height(52.dp).bringIntoViewRequester(bring).let { if (focus != null) it.focusRequester(focus) else it }.onFocusChanged { on = it.isFocused }
         .onPreviewKeyEvent { e -> if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionDown) fm.moveFocus(FocusDirection.Down) else if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp) fm.moveFocus(FocusDirection.Up) else false }
         .clipTo(12).background(Surface2).border(2.dp, if (on) LocalAccent.current else Color.Transparent, RoundedCornerShape(12.dp)),
         singleLine = true, textStyle = TextStyle(TextMain, 16.sp, fontFamily = Manrope), cursorBrush = SolidColor(LocalAccent.current),
@@ -158,7 +168,8 @@ private fun typeHelp(t: SourceType) = when (t) { SourceType.FILE -> L.fileHelp()
 fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
     Press(onClick, modifier.height(40.dp), idle = if (on) LocalAccent.current else Surface2, activeBg = if (on) Color.White else null, shape = CircleShape) { _ -> Box(Modifier.fillMaxHeight().padding(horizontal = 16.dp), Alignment.Center) { Txt(text, 14.sp, if (on) Ink else TextMain, FontWeight.SemiBold) } }
 
-/** Добавление плейлиста. Внизу всегда инструкция для выбранного способа. */
+/** Добавление плейлиста. Внизу инструкция для выбранного способа; при открытой клавиатуре она прячется, чтобы поле было видно. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AddScreen(app: AppState, type: SourceType) {
     val scope = rememberCoroutineScope()
@@ -180,7 +191,7 @@ fun AddScreen(app: AppState, type: SourceType) {
             }
         }
         error?.let { Row(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 6.dp).clipTo(12).background(Color(0xFF4A1F1F)).padding(12.dp)) { Icon(Icons.Rounded.ErrorOutline, null, tint = TextMain); Spacer(Modifier.width(10.dp)); Txt(it, 15.sp, lines = 2) } }
-        Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 6.dp, bottom = 18.dp).clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 12.dp)) {
+        if (!WindowInsets.isImeVisible) Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 6.dp, bottom = 18.dp).clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.HelpOutline, null, Modifier.size(20.dp), LocalAccent.current); Spacer(Modifier.width(8.dp)); Txt(L.howTo(), 15.sp, weight = FontWeight.Bold) }
             Txt(typeHelp(type), 13.5.sp, Color(0xFFC6CFDA), lines = 8, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp))
         }

@@ -37,7 +37,8 @@ fun Root(app: AppState, exit: () -> Unit) {
             if (bare) app.cam.Layer()
             // экраны меню лежат поверх видео на тёмной подложке
             if (!bare && !preview) Box(Modifier.fillMaxSize().background(appBackground(), alpha = 0.97f))
-            when {
+            // экранная клавиатура поднимает низ экрана: поле ввода остаётся над ней
+            Box(Modifier.fillMaxSize().imePadding()) { when {
                 !app.ready -> CircularProgressIndicator(Modifier.align(Alignment.Center), LocalAccent.current)
                 noList && scr !is Screen.Add && scr != Screen.Settings -> SourcesScreen(app)
                 else -> key(scr) { when (scr) {
@@ -49,7 +50,7 @@ fun Root(app: AppState, exit: () -> Unit) {
                     is Screen.Add -> AddScreen(app, scr.type)
                     Screen.Settings -> SettingsScreen(app)
                 } }
-            }
+            } }
             app.toast?.let { Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp).clipTo(14).background(TextMain).padding(horizontal = 22.dp, vertical = 12.dp)) { Txt(it, 15.sp, Ink, FontWeight.SemiBold, lines = 2) } }
             app.idleLeft?.let { IdleWarning(it) }
         }

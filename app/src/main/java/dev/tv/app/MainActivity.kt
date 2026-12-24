@@ -10,6 +10,7 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.LaunchedEffect
+import androidx.core.view.WindowCompat
 import dev.tv.app.ui.Root
 import kotlin.math.abs
 
@@ -22,6 +23,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        // окно на весь экран, отступы считаем сами: так экраны с полями ввода знают высоту клавиатуры (см. Root)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
             // экран не гаснет, только пока идёт просмотр
             val watching = app.player.channel != null && !app.player.paused
@@ -36,7 +39,8 @@ class MainActivity : ComponentActivity() {
             Root(app) { app.player.stop(); finish() }
         }
         @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
     }
 
     // первое нажатие при предупреждении «Вы ещё смотрите?» только закрывает его
