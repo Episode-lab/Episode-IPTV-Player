@@ -38,7 +38,6 @@ import dev.tv.app.ui.L
 import dev.tv.app.ui.Lang
 import dev.tv.app.ui.lang
 import java.io.File
-import java.util.Locale
 
 class App : Application() {
     lateinit var state: AppState
@@ -196,7 +195,7 @@ class AppState(private val ctx: Context) {
 
     init {
         lang = Lang.entries.firstOrNull { it.code == prefs.getString("lang", null) }
-            ?: when (Locale.getDefault().language) { "ru" -> Lang.RU; "uk" -> Lang.UK; else -> Lang.EN }
+            ?: Lang.EN   // first launch is always English
         scope.launch {
             withContext(Dispatchers.IO) { epg.openExisting() }
             epgVersion++

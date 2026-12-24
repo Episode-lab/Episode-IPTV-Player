@@ -38,41 +38,53 @@ import org.videolan.libvlc.MediaPlayer
 import org.videolan.libvlc.interfaces.IVLCVout
 
 private object C {
-    val name = T("Камера", "Камера", "Camera")
+    val name = T("Камера", "Камера", "Camera", "Kamera", "Caméra", "Kamera", "Cámara")
     val help = T("Кнопка «Камера» в панели просмотра открывает окно камеры поверх канала. Нажатие на окно (или долгое нажатие кнопки «Камера») меняет камеру и канал местами. Кнопка «Назад» возвращает канал на весь экран.",
         "Кнопка «Камера» в панелі перегляду відкриває вікно камери поверх каналу. Натискання на вікно (або довге натискання кнопки «Камера») міняє камеру й канал місцями. Кнопка «Назад» повертає канал на весь екран.",
-        "The Camera button in the player bar opens a camera window over the channel. Click the window (or long-press the Camera button) to swap the camera and the channel. Back returns the channel to full screen.")
-    val kind = T("Что подключаем", "Що підключаємо", "Device")
-    val own = T("Своя ссылка", "Власне посилання", "Own link")
-    val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10")
-    val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera")
-    val user = T("Логин", "Логін", "Login")
-    val pass = T("Пароль", "Пароль", "Password")
-    val list = T("Камеры: 1-4 или 1,2,5", "Камери: 1-4 або 1,2,5", "Cameras: 1-4 or 1,2,5")
-    val setup = T("Сначала укажите камеру в настройках", "Спочатку вкажіть камеру в налаштуваннях", "Set up the camera in Settings first")
-    val wait = T("подключение…", "з’єднання…", "connecting…")
-    val fail = T("нет связи, пробую снова…", "немає зв’язку, пробую знову…", "no connection, retrying…")
-    val saved = T("Сохранено", "Збережено", "Saved")
-    val test = T("Проверить", "Перевірити", "Test")
-    val testOff = T("Закрыть проверку", "Закрити перевірку", "Close test")
-    val pc = T("Ввести с компьютера или телефона", "Ввести з комп’ютера чи телефона", "Enter from a computer or phone")
+        "The Camera button in the player bar opens a camera window over the channel. Click the window (or long-press the Camera button) to swap the camera and the channel. Back returns the channel to full screen.",
+        "Die Taste „Kamera“ in der Player-Leiste öffnet ein Kamerafenster über dem Kanal. Klicken Sie auf das Fenster (oder halten Sie die Taste „Kamera“ gedrückt), um Kamera und Kanal zu tauschen. „Zurück“ zeigt den Kanal wieder im Vollbild.",
+        "Le bouton « Caméra » de la barre du lecteur ouvre une fenêtre de la caméra par-dessus la chaîne. Cliquez sur la fenêtre (ou maintenez le bouton « Caméra ») pour échanger la caméra et la chaîne. « Retour » remet la chaîne en plein écran.",
+        "Oynatıcı çubuğundaki “Kamera” düğmesi kanalın üzerinde bir kamera penceresi açar. Kamera ile kanalın yerini değiştirmek için pencereye tıklayın (veya “Kamera” düğmesini basılı tutun). “Geri” kanalı yeniden tam ekran yapar.",
+        "El botón «Cámara» de la barra del reproductor abre una ventana de la cámara sobre el canal. Haz clic en la ventana (o mantén presionado el botón «Cámara») para intercambiar la cámara y el canal. «Atrás» devuelve el canal a pantalla completa.")
+    val kind = T("Что подключаем", "Що підключаємо", "Device", "Gerät", "Appareil", "Cihaz", "Dispositivo")
+    val own = T("Своя ссылка", "Власне посилання", "Own link", "Eigener Link", "Lien personnalisé", "Özel bağlantı", "Enlace propio")
+    val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10", "Rekorder-Adresse, z. B. 192.0.2.10", "Adresse de l’enregistreur, par exemple 192.0.2.10", "Kayıt cihazı adresi, örneğin 192.0.2.10", "Dirección del grabador, por ejemplo 192.0.2.10")
+    val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera", "rtsp://…-Links, durch Leerzeichen getrennt, einer pro Kamera", "Liens rtsp://… séparés par des espaces, un par caméra", "Boşlukla ayrılmış rtsp://… bağlantıları, kamera başına bir tane", "Enlaces rtsp://… separados por espacios, uno por cámara")
+    val user = T("Логин", "Логін", "Login", "Benutzername", "Identifiant", "Kullanıcı adı", "Usuario")
+    val pass = T("Пароль", "Пароль", "Password", "Passwort", "Mot de passe", "Şifre", "Contraseña")
+    val list = T("Камеры: 1-4 или 1,2,5", "Камери: 1-4 або 1,2,5", "Cameras: 1-4 or 1,2,5", "Kameras: 1-4 oder 1,2,5", "Caméras : 1-4 ou 1,2,5", "Kameralar: 1-4 veya 1,2,5", "Cámaras: 1-4 o 1,2,5")
+    val setup = T("Сначала укажите камеру в настройках", "Спочатку вкажіть камеру в налаштуваннях", "Set up the camera in Settings first", "Richten Sie zuerst die Kamera in den Einstellungen ein", "Configurez d’abord la caméra dans les paramètres", "Önce kamerayı ayarlarda tanımlayın", "Configura primero la cámara en Ajustes")
+    val wait = T("подключение…", "з’єднання…", "connecting…", "Verbindung…", "connexion…", "bağlanıyor…", "conectando…")
+    val fail = T("нет связи, пробую снова…", "немає зв’язку, пробую знову…", "no connection, retrying…", "keine Verbindung, neuer Versuch…", "pas de connexion, nouvel essai…", "ulaşılamıyor, yeniden deneniyor…", "sin conexión, reintentando…")
+    val saved = T("Сохранено", "Збережено", "Saved", "Gespeichert", "Enregistré", "Kaydedildi", "Guardado")
+    val test = T("Проверить", "Перевірити", "Test", "Testen", "Tester", "Test et", "Probar")
+    val testOff = T("Закрыть проверку", "Закрити перевірку", "Close test", "Test beenden", "Fermer le test", "Testi kapat", "Cerrar prueba")
+    val pc = T("Ввести с компьютера или телефона", "Ввести з комп’ютера чи телефона", "Enter from a computer or phone", "Am Computer oder Handy eingeben", "Saisir depuis un ordinateur ou un téléphone", "Bilgisayardan veya telefondan girin", "Escribir desde una computadora o un teléfono")
     val pcSub = T("Приставка покажет адрес страницы. Откройте его в браузере компьютера в той же сети и заполните поля там",
         "Приставка покаже адресу сторінки. Відкрийте її в браузері комп’ютера в тій самій мережі й заповніть поля там",
-        "The box shows a page address. Open it in a browser on a computer in the same network and fill in the fields there")
-    val pcOpen = T("Откройте в браузере:", "Відкрийте в браузері:", "Open in a browser:")
-    val pcGot = T("Настройки камер получены", "Налаштування камер отримано", "Camera settings received")
-    val pcShow = T("Показать адрес", "Показати адресу", "Show address")
-    val pcHide = T("Закрыть", "Закрити", "Close")
-    val pcKeep = T("Пароль (пусто — не менять)", "Пароль (порожньо — не міняти)", "Password (empty: keep)")
-    val noNet = T("Нет сети", "Немає мережі", "No network")
-    val size = T("Размер окна", "Розмір вікна", "Window size")
-    val sizes = listOf(T("Маленькое", "Мале", "Small"), T("Среднее", "Середнє", "Medium"), T("Большое", "Велике", "Large"))
-    val place = T("Место окна", "Місце вікна", "Window position")
-    val places = listOf(T("Слева сверху", "Зліва вгорі", "Top left"), T("Справа сверху", "Справа вгорі", "Top right"), T("Слева снизу", "Зліва внизу", "Bottom left"), T("Справа снизу", "Справа внизу", "Bottom right"))
-    val hd = T("Чёткая картинка на весь экран", "Чітке зображення на весь екран", "Sharp picture in full screen")
+        "The box shows a page address. Open it in a browser on a computer in the same network and fill in the fields there",
+        "Die TV-Box zeigt eine Seitenadresse. Öffnen Sie sie im Browser eines Computers im selben Netzwerk und füllen Sie dort die Felder aus",
+        "Le boîtier affiche l’adresse d’une page. Ouvrez-la dans le navigateur d’un ordinateur du même réseau et remplissez-y les champs",
+        "TV kutusu bir sayfa adresi gösterir. Bunu aynı ağdaki bir bilgisayarın tarayıcısında açın ve alanları orada doldurun",
+        "El TV box muestra la dirección de una página. Ábrela en el navegador de una computadora de la misma red y rellena allí los campos")
+    val pcOpen = T("Откройте в браузере:", "Відкрийте в браузері:", "Open in a browser:", "Im Browser öffnen:", "Ouvrez dans un navigateur :", "Tarayıcıda açın:", "Abre en un navegador:")
+    val pcGot = T("Настройки камер получены", "Налаштування камер отримано", "Camera settings received", "Kameraeinstellungen empfangen", "Paramètres des caméras reçus", "Kamera ayarları alındı", "Ajustes de cámara recibidos")
+    val pcShow = T("Показать адрес", "Показати адресу", "Show address", "Adresse anzeigen", "Afficher l’adresse", "Adresi göster", "Mostrar dirección")
+    val pcHide = T("Закрыть", "Закрити", "Close", "Schließen", "Fermer", "Kapat", "Cerrar")
+    val pcKeep = T("Пароль (пусто — не менять)", "Пароль (порожньо — не міняти)", "Password (empty: keep)", "Passwort (leer: beibehalten)", "Mot de passe (vide : inchangé)", "Şifre (boş: değişmez)", "Contraseña (vacío: sin cambios)")
+    val noNet = T("Нет сети", "Немає мережі", "No network", "Kein Netzwerk", "Pas de réseau", "Ağ yok", "Sin red")
+    val size = T("Размер окна", "Розмір вікна", "Window size", "Fenstergröße", "Taille de la fenêtre", "Pencere boyutu", "Tamaño de la ventana")
+    val sizes = listOf(T("Маленькое", "Мале", "Small", "Klein", "Petite", "Küçük", "Pequeña"), T("Среднее", "Середнє", "Medium", "Mittel", "Moyenne", "Orta", "Mediana"), T("Большое", "Велике", "Large", "Groß", "Grande", "Büyük", "Grande"))
+    val place = T("Место окна", "Місце вікна", "Window position", "Fensterposition", "Position de la fenêtre", "Pencere konumu", "Posición de la ventana")
+    val places = listOf(T("Слева сверху", "Зліва вгорі", "Top left", "Oben links", "En haut à gauche", "Sol üst", "Arriba a la izquierda"), T("Справа сверху", "Справа вгорі", "Top right", "Oben rechts", "En haut à droite", "Sağ üst", "Arriba a la derecha"), T("Слева снизу", "Зліва внизу", "Bottom left", "Unten links", "En bas à gauche", "Sol alt", "Abajo a la izquierda"), T("Справа снизу", "Справа внизу", "Bottom right", "Unten rechts", "En bas à droite", "Sağ alt", "Abajo a la derecha"))
+    val hd = T("Чёткая картинка на весь экран", "Чітке зображення на весь екран", "Sharp picture in full screen", "Scharfes Bild im Vollbild", "Image nette en plein écran", "Tam ekranda net görüntü", "Imagen nítida en pantalla completa")
     val hdSub = T("Когда камера на весь экран, брать основной поток вместо лёгкого. Если картинка дёргается или не идёт — выключите",
         "Коли камера на весь екран, брати основний потік замість легкого. Якщо зображення смикається чи не йде — вимкніть",
-        "Use the main stream instead of the light one when the camera is full screen. Turn off if the picture stutters or does not start")
+        "Use the main stream instead of the light one when the camera is full screen. Turn off if the picture stutters or does not start",
+        "Im Vollbild den Hauptstream statt des leichten Streams nutzen. Schalten Sie es aus, wenn das Bild ruckelt oder nicht startet",
+        "Utiliser le flux principal au lieu du flux léger quand la caméra est en plein écran. Désactivez si l’image saccade ou ne démarre pas",
+        "Kamera tam ekrandayken hafif akış yerine ana akışı kullan. Görüntü takılırsa veya başlamazsa kapatın",
+        "Usar la transmisión principal en lugar de la ligera cuando la cámara está en pantalla completa. Desactívalo si la imagen se entrecorta o no inicia")
 }
 
 /**

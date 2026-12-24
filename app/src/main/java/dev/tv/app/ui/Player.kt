@@ -293,8 +293,8 @@ private fun Options(app: AppState, s: Sheet, open: (Sheet) -> Unit, close: () ->
             Opt(L.subs(), false, cur(TrackKind.TEXT, L.off())) { open(Sheet.SUBS) },
             Opt(L.bufferName(), false, "${st.bufferSec} ${L.sec()}") { open(Sheet.BUFFER) },
             Opt(L.timer(), false, if (st.idleOn) "${st.idleMin} ${L.min()}" else L.off()) { open(Sheet.TIMER) },
-            Opt(L.engine(), false, engineTitle(st.engine)) { open(Sheet.ENGINE) },
             Opt(L.allSettings(), false) { close(); app.go(Screen.Settings) })
+            .let { if (ENGINE_CHOICE) it.toMutableList().apply { add(size - 1, Opt(L.engine(), false, engineTitle(st.engine)) { open(Sheet.ENGINE) }) } else it }
         Sheet.AUDIO -> pl.tracks(TrackKind.AUDIO).map { Opt(it.label, it.selected) { pl.select(TrackKind.AUDIO, it.id) } }
         Sheet.SUBS -> pl.tracks(TrackKind.TEXT).let { t -> if (t.isEmpty()) emptyList() else listOf(Opt(L.off(), t.none { it.selected }) { pl.select(TrackKind.TEXT, null) }) + t.map { Opt(it.label, it.selected) { pl.select(TrackKind.TEXT, it.id) } } }
         Sheet.QUALITY -> pl.tracks(TrackKind.VIDEO).let { t -> if (t.isEmpty()) emptyList() else listOf(Opt(L.auto(), t.none { it.selected }) { pl.select(TrackKind.VIDEO, null) }) + t.map { Opt(it.label, it.selected) { pl.select(TrackKind.VIDEO, it.id) } } }
