@@ -100,7 +100,9 @@ class Cam(private val ctx: Context) {
     private val work = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val lib by lazy { LibVLC(ctx, arrayListOf("--no-audio", "--rtsp-tcp", "--no-stats", "--quiet")) }
     private var player: MediaPlayer? = null
-    private val tex by lazy { android.view.TextureView(ctx) }
+    // у каждого плеера своя TextureView: новая камера не ждёт, пока прежний поток закроет соединение
+    private var tex = android.view.TextureView(ctx)
+    private var texAlpha = 1f
     private val view by lazy {
         android.widget.FrameLayout(ctx).apply {
             addView(tex, android.widget.FrameLayout.LayoutParams(-1, -1, android.view.Gravity.CENTER))
@@ -125,6 +127,8 @@ class Cam(private val ctx: Context) {
 
     var shown by mutableStateOf(false); private set
     var swapped by mutableStateOf(false); private set
+    /** Окно закрыто, но VLC ещё останавливается: картинка невидима, а TextureView остаётся на месте до конца остановки. */
+    private var closing by mutableStateOf(false)
     private var index by mutableIntStateOf(0)
     private var state by mutableStateOf("")
     private var corner by mutableIntStateOf(prefs.getInt("corner", 1).coerceIn(0, 3))
@@ -193,17 +197,33 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
     }
 
     fun toggle(app: AppState) {
-        if (shown) { shown = false; swapped = false }
+        if (closing) { closing = false; again = true; if (stopping == 0) { again = false; start() } }
+        else if (shown) close()
         else if (!ready) { app.say(C.setup()); app.settingsCam = true; app.go(Screen.Settings) }
         else shown = true
     }
-    fun swap() { if (!shown) return; swapped = !swapped; if (hd && kind != 2 && attached) start() }
+    private fun close() {
+        swapped = false
+        closing = true
+        stop()
+        if (stopping == 0) { closing = false; shown = false }
+    }
+    fun swap() { if (!shown || closing) return; swapped = !swapped; if (hd && kind != 2 && attached) start() }
     fun suspend() { stop(); pcClose() }
     fun wake() { if (attached) start() }
     private fun step(d: Int) { val n = count(); index = (index + d + n) % n; if (attached) start() }
 
     private fun start() {
         stop()
+        if (stopping > 0) {
+            // окно закрывается: новый поток не нужен
+            if (closing) { again = true; return }
+            // прежний плеер ещё держит свою поверхность: новому даём новую, старая уйдёт после его остановки
+            val old = tex
+            tex = android.view.TextureView(ctx).also { it.alpha = texAlpha }
+            view.addView(tex, android.widget.FrameLayout.LayoutParams(old.layoutParams.width, old.layoutParams.height, android.view.Gravity.CENTER))
+            old.alpha = 0f
+        }
         index = index.coerceIn(0, count() - 1)
         val full = swapped && shown && hd && kind != 2
         val u = url(full) ?: run { state = C.setup(); return }
@@ -235,19 +255,40 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         work.execute { runCatching { mp.media = m; m.release(); mp.play() } }
     }
 
+    /**
+     * Порядок остановки важен. Сначала VLC закрывает поток и вывод картинки, и только потом отпускает TextureView.
+     * Если отпустить TextureView раньше (detachViews до stop), VLC не узнаёт, что окно камеры убрали, и рисует
+     * в уничтоженную поверхность. А при обмене новый плеер подключался к поверхности, которую держал старый.
+     * На приставках с Mali (Allwinner H618) это давало чёрную камеру на весь экран, мерцание и прыжки картинки
+     * после закрытия окна.
+     */
+    private var stopping = 0
+    private var again = false
     private fun stop() {
         main.removeCallbacks(retry)
         val p = player ?: return
         player = null
         p.setEventListener(null)
-        runCatching { p.vlcVout.detachViews() }
-        work.execute { runCatching { p.stop(); p.release() } }
+        stopping++
+        val t = tex
+        work.execute {
+            runCatching { p.stop() }
+            main.post {
+                runCatching { p.vlcVout.detachViews() }
+                if (t !== tex) view.removeView(t)
+                work.execute { runCatching { p.release() } }
+                if (--stopping == 0) {
+                    if (closing) { closing = false; shown = false; again = false }
+                    else if (again) { again = false; if (attached) start() }
+                }
+            }
+        }
     }
 
     /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. alpha < 1 — полупрозрачное окно (TextureView это умеет). */
     @Composable private fun Picture(modifier: Modifier, alpha: Float = 1f) {
-        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { tex.alpha = alpha })
-        DisposableEffect(Unit) { attached = true; start(); onDispose { attached = false; stop(); state = "" } }
+        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { texAlpha = alpha; tex.alpha = alpha })
+        DisposableEffect(Unit) { attached = true; if (!closing) start(); onDispose { attached = false; stop(); state = "" } }
     }
 
     @Composable private fun Label(modifier: Modifier) =
@@ -266,16 +307,16 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
      */
     @Composable fun Layer() {
         if (!shown) return
-        val a = if (swapped) 1f else LocalPanelAlpha.current
+        val a = if (closing) 0f else if (swapped) 1f else LocalPanelAlpha.current
         Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.background(Color.Black) else it }) {
             Picture(Modifier.fillMaxSize(), a)
-            Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
+            if (!closing) Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
         }
     }
 
     /** Кнопки на маленьком окне. Нажатие на само окно меняет камеру и канал местами. */
     @Composable fun Controls(bar: Boolean) {
-        if (!shown) return
+        if (!shown || closing) return
         Box(mini()) {
             Box(Modifier.fillMaxSize().tap { swap() })
             if (bar) Row(Modifier.align(if (bottom) Alignment.TopCenter else Alignment.BottomCenter).padding(4.dp).clipTo(21).background(panelColor(Color(0xFF0A0D12))).padding(4.dp), Arrangement.spacedBy(4.dp)) {
@@ -284,7 +325,7 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
                 RoundBtn(Icons.Rounded.SwapHoriz, size = 34.dp) { swap() }
                 RoundBtn(Icons.Rounded.OpenInFull, size = 34.dp) { size = (size + 1) % 3; prefs.edit().putInt("size", size).apply() }
                 RoundBtn(Icons.Rounded.PictureInPicture, size = 34.dp) { corner = (corner + 1) % 4; prefs.edit().putInt("corner", corner).apply() }
-                RoundBtn(Icons.Rounded.Close, size = 34.dp) { shown = false; swapped = false }
+                RoundBtn(Icons.Rounded.Close, size = 34.dp) { close() }
             }
         }
     }
