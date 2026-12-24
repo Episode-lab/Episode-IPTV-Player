@@ -26,6 +26,14 @@ android {
             // Ключ не менять: обновление ставится поверх v1.0/v1.1 и сохраняет данные только с той же подписью.
             signingConfig = signingConfigs.getByName("debug")
         }
+        // пробная сборка: свой идентификатор и название, ставится рядом с основной программой и не трогает её данные
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+            matchingFallbacks += "release"
+            resValue("string", "app_name", "Episode IPTV test")
+        }
     }
     // v1 — основная; v1c — то же самое плюс камера видеонаблюдения
     flavorDimensions += "kind"
