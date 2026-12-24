@@ -213,6 +213,7 @@ final class Cam: NSObject, ObservableObject {
         player = mp
         view = v
         mp.play()
+        watchVideo(mp, tries: 60)
         // VLC не всегда сообщает о недоступном адресе: нет картинки 20 секунд — пробуем снова
         watchTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 20_000_000_000)
@@ -267,8 +268,21 @@ final class Cam: NSObject, ObservableObject {
         guard player === mp else { return }
         switch mp.state {
         case .error, .ended, .stopped: lost(mp)
-        case .playing: if mp.hasVideoOut { state = "" }
+        case .playing: if Cam.hasPicture(mp) { state = "" } else { watchVideo(mp, tries: 40) }
         default: break
+        }
+    }
+
+    /// Картинка пошла: вывод создан, известен размер кадра или декодирован хотя бы один кадр.
+    private static func hasPicture(_ mp: VLCMediaPlayer) -> Bool {
+        mp.hasVideoOut || mp.videoSize.width > 0 || (mp.media?.numberOfDisplayedPictures ?? 0) > 0
+    }
+
+    /// Живой RTSP: при «playing» вывода картинки ещё нет, а время не идёт. Подпись «подключение…» снимаем, когда кадр появился.
+    private func watchVideo(_ mp: VLCMediaPlayer, tries: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self, self.player === mp, !self.state.isEmpty else { return }
+            if Cam.hasPicture(mp) { self.state = "" } else if tries > 0 { self.watchVideo(mp, tries: tries - 1) }
         }
     }
 
