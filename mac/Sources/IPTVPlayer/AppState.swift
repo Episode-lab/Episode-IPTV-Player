@@ -33,7 +33,7 @@ struct Settings: Equatable {
     var gridCols = 8
     var level = true
     var autoUpdate = true
-    var lang = Lang.system
+    var lang = Lang.en
 
     static func load(_ d: UserDefaults) -> Settings {
         var s = Settings()
@@ -54,7 +54,7 @@ struct Settings: Equatable {
         s.gridCols = int("gridCols", s.gridCols)
         s.level = bool("level", s.level)
         s.autoUpdate = bool(UpdateCheck.autoKey, s.autoUpdate)
-        s.lang = Lang(rawValue: d.string(forKey: "lang") ?? "") ?? .system
+        s.lang = Lang(stored: d.string(forKey: "lang"))
         return s
     }
 

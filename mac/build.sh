@@ -36,7 +36,8 @@ if [ "${TEST:-}" = 1 ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier local.iptvplayer.app.test" \
         -c "Set :CFBundleName Episode IPTV test" -c "Set :CFBundleDisplayName Episode IPTV for Mac test" "$APP/Contents/Info.plist"
 fi
-cp -R Resources/en.lproj "$APP/Contents/Resources/"
+# Переводы интерфейса: все Resources/<код>.lproj (en, uk, de, fr, tr, es); ru.lproj пустой — русский текст в коде
+for l in Resources/*.lproj; do cp -R "$l" "$APP/Contents/Resources/"; done
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/Manrope.ttf "$APP/Contents/Resources/Manrope.ttf"
 cp Vendor/VLCKit-LICENSE.txt "$APP/Contents/Resources/VLCKit-LICENSE.txt"

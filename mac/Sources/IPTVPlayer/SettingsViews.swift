@@ -326,7 +326,7 @@ struct SettingsScreen: View {
                     Line(tr("Формат")) { ForEach(Aspect.allCases, id: \.self) { a in Chip(a.title, s.aspect == a) { state.update { $0.aspect = a } } } }
                 case 3:
                     Line(tr("Предпочитаемый язык звука")) {
-                        ForEach([("", tr("Как в потоке")), ("ru", "Русский"), ("uk", "Українська"), ("en", "English")], id: \.0) { c, t in
+                        ForEach([("", tr("Как в потоке"))] + Lang.allCases.map { ($0.rawValue, $0.title) }, id: \.0) { c, t in
                             Chip(t, s.audioLang == c) { state.update { $0.audioLang = c } }
                         }
                     }

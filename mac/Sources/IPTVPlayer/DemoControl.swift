@@ -57,7 +57,7 @@ enum DemoControl {
             }
         case "section": state.openSettings(section: Int(arg))
         case "layout": if let l = HomeLayout(rawValue: arg.uppercased()) { state.update { $0.layout = l } }
-        case "lang": if let l = Lang(rawValue: arg == "system" ? "" : arg) { state.update { $0.lang = l } }
+        case "lang": if let l = Lang(rawValue: arg) { state.update { $0.lang = l } }
         case "accent": if let i = Int(arg) { state.update { $0.accent = i } }
         case "play": if let n = Int(arg) { state.byNumber(n) }
         case "group": state.selectGroup(arg)
