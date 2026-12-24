@@ -204,7 +204,7 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         })
         mp.setEventListener { e ->
             if (player === mp) when (e.type) {
-                MediaPlayer.Event.Vout -> if (e.voutCount > 0) { state = ""; Dlog.i("camera ${label()} picture ok") }
+                MediaPlayer.Event.Vout -> if (e.voutCount > 0) { state = ""; Dlog.i("camera ${label()} picture ok") } else Dlog.i("camera ${label()} picture lost")
                 MediaPlayer.Event.EncounteredError, MediaPlayer.Event.EndReached -> {
                     Dlog.i("camera ${label()} no connection")
                     state = C.fail(); main.removeCallbacks(retry); main.postDelayed(retry, 5000)
