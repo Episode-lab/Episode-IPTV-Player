@@ -11,7 +11,9 @@
 
 **Episode IPTV Player is a free, open-source IPTV player for Android TV boxes and for Mac.** It plays your own M3U and M3U8 playlists, with a TV guide and a catch-up archive (watch past programmes). The cam build adds a camera window: it shows CCTV cameras and recorders over RTSP next to the channel. It is made for a TV remote and an air mouse. The app contains **no channels and no playlists**: you add your own playlist from your provider.
 
-[Русская версия](README.ru.md) · [Site card](https://episode-lab.github.io/etv.html) · Part of [Episode Lab](https://episode-lab.github.io)
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
+
+[Site card](https://episode-lab.github.io/etv.html) · Part of [Episode Lab](https://episode-lab.github.io)
 
 > **Disclaimer.** This is an experiment, published for information and for personal, non-commercial use. It is provided as is, without warranty. You are fully responsible for the content that you play and for following the rules of your provider and your country. Read [DISCLAIMER.md](DISCLAIMER.md).
 
