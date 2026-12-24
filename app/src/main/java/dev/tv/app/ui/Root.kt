@@ -23,7 +23,7 @@ import dev.tv.app.*
 
 @Composable
 fun Root(app: AppState, exit: () -> Unit) {
-    CompositionLocalProvider(LocalAccent provides Accents[app.settings.accent.coerceIn(Accents.indices)]) {
+    CompositionLocalProvider(LocalAccent provides Accents[app.settings.accent.coerceIn(Accents.indices)], LocalPanelAlpha provides panelAlpha(app.settings.panelAlpha)) {
         BackHandler { if (!app.back()) exit() }
         val scr = app.screen
         val layout = app.settings.layout

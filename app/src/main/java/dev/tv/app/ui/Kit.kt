@@ -233,6 +233,15 @@ fun Bar(part: Float, modifier: Modifier, color: Color = LocalAccent.current, bac
 @Composable
 fun FocusRequester.grab(key: Any? = Unit) = LaunchedEffect(key) { withFrameNanos { }; runCatching { requestFocus() } }
 
+/** Непрозрачность фона панелей плеера по шагам настройки «Прозрачность». */
+private val panelAlphas = floatArrayOf(1f, 0.9f, 0.75f, 0.55f)
+fun panelAlpha(step: Int) = panelAlphas[step.coerceIn(panelAlphas.indices)]
+val LocalPanelAlpha = compositionLocalOf { panelAlphas[1] }
+
+/** Цвет фона панели плеера с выбранной прозрачностью. */
+@Composable
+fun panelColor(c: Color = Color(0xFF0B1018)) = c.copy(alpha = LocalPanelAlpha.current)
+
 private val menuScales = floatArrayOf(1f, 0.85f, 0.72f)
 
 /** Боковые панели плеера в выбранном размере: меняется плотность, поэтому отступы, значки и текст уменьшаются вместе. */

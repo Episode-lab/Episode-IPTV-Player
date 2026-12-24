@@ -232,14 +232,14 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         work.execute { runCatching { p.stop(); p.release() } }
     }
 
-    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. */
-    @Composable private fun Picture(modifier: Modifier) {
-        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier)
+    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. alpha < 1 — полупрозрачное окно (TextureView это умеет). */
+    @Composable private fun Picture(modifier: Modifier, alpha: Float = 1f) {
+        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { tex.alpha = alpha })
         DisposableEffect(Unit) { attached = true; start(); onDispose { attached = false; stop(); state = "" } }
     }
 
     @Composable private fun Label(modifier: Modifier) =
-        Box(modifier.padding(6.dp).clipTo(8).background(Color(0xB00A0D12)).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt("${C.name()} ${label()}${if (state.isEmpty()) "" else " · $state"}", 11.sp, weight = FontWeight.SemiBold) }
+        Box(modifier.padding(6.dp).clipTo(8).background(panelColor(Color(0xFF0A0D12))).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt("${C.name()} ${label()}${if (state.isEmpty()) "" else " · $state"}", 11.sp, weight = FontWeight.SemiBold) }
 
     private val bottom get() = corner >= 2
 
@@ -248,11 +248,15 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         .wrapContentSize(listOf(Alignment.TopStart, Alignment.TopEnd, Alignment.BottomStart, Alignment.BottomEnd)[corner])
         .width(listOf(260, 360, 480)[size].dp).aspectRatio(16f / 9)
 
-    /** Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место. */
+    /**
+     * Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место.
+     * Маленькое окно прозрачно так же, как панели плеера; чёрная подложка — только у непрозрачного.
+     */
     @Composable fun Layer() {
         if (!shown) return
-        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).background(Color.Black)) {
-            Picture(Modifier.fillMaxSize())
+        val a = if (swapped) 1f else LocalPanelAlpha.current
+        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.background(Color.Black) else it }) {
+            Picture(Modifier.fillMaxSize(), a)
             Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
         }
     }
@@ -262,7 +266,7 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         if (!shown) return
         Box(mini()) {
             Box(Modifier.fillMaxSize().tap { swap() })
-            if (bar) Row(Modifier.align(if (bottom) Alignment.TopCenter else Alignment.BottomCenter).padding(4.dp).clipTo(21).background(Color(0xD00A0D12)).padding(4.dp), Arrangement.spacedBy(4.dp)) {
+            if (bar) Row(Modifier.align(if (bottom) Alignment.TopCenter else Alignment.BottomCenter).padding(4.dp).clipTo(21).background(panelColor(Color(0xFF0A0D12))).padding(4.dp), Arrangement.spacedBy(4.dp)) {
                 RoundBtn(Icons.Rounded.ChevronLeft, size = 34.dp) { step(-1) }
                 RoundBtn(Icons.Rounded.ChevronRight, size = 34.dp) { step(1) }
                 RoundBtn(Icons.Rounded.SwapHoriz, size = 34.dp) { swap() }

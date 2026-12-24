@@ -139,7 +139,7 @@ fun PlayerScreen(app: AppState, home: Boolean) {
 }
 
 @Composable
-private fun Pill(t: String) = Box(Modifier.clip2(18).background(Color(0xE60B1018)).padding(horizontal = 24.dp, vertical = 14.dp)) { Txt(t, 20.sp, weight = FontWeight.SemiBold, lines = 3) }
+private fun Pill(t: String) = Box(Modifier.clip2(18).background(panelColor()).padding(horizontal = 24.dp, vertical = 14.dp)) { Txt(t, 20.sp, weight = FontWeight.SemiBold, lines = 3) }
 private fun Modifier.clip2(r: Int) = this.then(Modifier.clipTo(r))
 
 @Composable
@@ -149,8 +149,8 @@ private fun Controls(app: AppState, home: Boolean, playBtn: FocusRequester, open
     val p = pl.program
     val shape = RoundedCornerShape(24.dp)
     Box(Modifier.fillMaxSize()) {
-        if (!home) RoundBtn(Icons.AutoMirrored.Rounded.ArrowBack, Modifier.align(Alignment.TopStart).padding(18.dp), idle = Color(0xCC0B1018)) { app.back() }
-        Column(Modifier.align(Alignment.BottomCenter).padding(start = 24.dp, end = 24.dp, bottom = 18.dp).fillMaxWidth().clip(shape).background(Color(0xEB0B1018)).border(1.dp, Line, shape).padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp)) {
+        if (!home) RoundBtn(Icons.AutoMirrored.Rounded.ArrowBack, Modifier.align(Alignment.TopStart).padding(18.dp), idle = panelColor()) { app.back() }
+        Column(Modifier.align(Alignment.BottomCenter).padding(start = 24.dp, end = 24.dp, bottom = 18.dp).fillMaxWidth().clip(shape).background(panelColor()).border(1.dp, Line, shape).padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp)) {
             if (ch != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Logo(ch.name, app.logo(ch), Modifier.size(58.dp, 44.dp), 16.sp)
@@ -306,7 +306,7 @@ private fun Options(app: AppState, s: Sheet, open: (Sheet) -> Unit, close: () ->
     val f = remember { FocusRequester() }
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxHeight().tap(close))
-        Column(Modifier.padding(14.dp).width(372.dp).fillMaxHeight().clip(RoundedCornerShape(22.dp)).background(Panel).border(1.dp, Line, RoundedCornerShape(22.dp)).padding(16.dp)) {
+        Column(Modifier.padding(14.dp).width(372.dp).fillMaxHeight().clip(RoundedCornerShape(22.dp)).background(panelColor(Panel)).border(1.dp, Line, RoundedCornerShape(22.dp)).padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (s != Sheet.MENU) { RoundBtn(Icons.AutoMirrored.Rounded.ArrowBack) { open(Sheet.MENU) }; Spacer(Modifier.width(10.dp)) }
                 Txt(title, 20.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)

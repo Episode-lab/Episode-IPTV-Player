@@ -125,6 +125,8 @@ class UpdateTest {
         assertTrue(s.autoStart); assertEquals(AutoScreen.FULL, s.autoScreen); assertFalse(s.pcm); assertTrue(s.softVideo); assertEquals(10, s.gridCols); assertFalse(s.level)
         assertTrue("new key defaults to on", s.autoUpdate)
         assertFalse(loadSettings(FakePrefs(mapOf("autoUpdate" to false))).autoUpdate)
+        assertEquals("v1.3: panels keep the v1.2 look", 1, s.panelAlpha)
+        assertEquals(3, loadSettings(FakePrefs(mapOf("panelAlpha" to 3))).panelAlpha)
         // пустые настройки (первая установка) и испорченное значение — значения по умолчанию
         assertEquals(Settings(), loadSettings(FakePrefs(emptyMap())))
         assertEquals(HomeLayout.MENU, loadSettings(FakePrefs(mapOf("layout" to "BROKEN"))).layout)
