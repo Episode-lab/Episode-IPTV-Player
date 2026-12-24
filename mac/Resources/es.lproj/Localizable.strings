@@ -160,8 +160,7 @@
 "Mac сам откроет Episode IPTV после включения и входа" = "El Mac abre Episode IPTV al encenderlo e iniciar sesión";
 "Установлена версия" = "Versión instalada";
 "Проверить обновления" = "Buscar actualizaciones";
-"Проверять при запуске" = "Comprobar al iniciar";
-"Не чаще раза в сутки. Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Como mucho una vez al día. Una nueva versión se abre en la página de la versión; la app no descarga nada por sí sola";
+"Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Una nueva versión se abre en la página de la versión; la app no descarga nada por sí sola";
 "Доступна новая версия" = "Nueva versión disponible";
 "Открыть страницу релиза" = "Abrir página de la versión";
 "Проверка обращается к api.github.com и передаёт только номер версии. Новая версия открывается на странице релиза." = "La comprobación contacta con api.github.com y solo envía el número de versión. Una nueva versión se abre en la página de la versión.";
@@ -211,3 +210,24 @@
 "японский" = "japonés";
 "польский" = "polaco";
 "оригинал" = "original";
+
+/* 1.3: side panels, transparency, previous channel, per-channel format, update frequency */
+"Возврат" = "Canal ant.";
+"Предыдущего канала нет" = "No hay canal anterior";
+"Размер боковых панелей" = "Tamaño de los paneles laterales";
+"Каналы и настройки поверх видео" = "Canales y ajustes sobre el video";
+"Большой" = "Grande";
+"Стандартный" = "Estándar";
+"Малый" = "Pequeño";
+"Прозрачность панелей" = "Transparencia de paneles";
+"Панели и меню поверх видео" = "Paneles y menús sobre el video";
+"Как в настройках" = "Como en Ajustes";
+"Для всех каналов. Формат, выбранный в плеере, запоминается для канала" = "Para todos los canales. El formato elegido en el reproductor se guarda para ese canal";
+"Автопроверка" = "Búsqueda automática";
+"При запуске" = "Al iniciar";
+"Раз в день" = "A diario";
+"Раз в неделю" = "Cada semana";
+"Непрозрачный" = "Opaco";
+"25%" = "25%";
+"50%" = "50%";
+"Прозрачный" = "Transparente";

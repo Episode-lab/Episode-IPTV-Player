@@ -16,7 +16,7 @@ enum HomeLayout: String, CaseIterable {
     }
 }
 
-/// Настройки. Ключи версии 1.2 (autoplayLast, epgURL, updateAutoCheck) читаются как раньше.
+/// Настройки. Ключи версии 1.2 (autoplayLast, epgURL, updateAutoCheck) читаются как раньше; новые ключи v1.3 (updFreq, menuSize, panelAlpha) имеют значение по умолчанию.
 struct Settings: Equatable {
     var layout = HomeLayout.menu
     var accent = 0
@@ -32,7 +32,12 @@ struct Settings: Equatable {
     var softVideo = false
     var gridCols = 8
     var level = true
-    var autoUpdate = true
+    /// Автопроверка обновлений. Без ключа «updFreq» берётся ключ v1.2 «updateAutoCheck»: вкл — раз в сутки, выкл — выкл.
+    var updFreq = UpdFreq.daily
+    /// Размер боковых панелей: 0 — большой, 1 — стандартный, 2 — малый.
+    var menuSize = 0
+    /// Прозрачность панелей: 0 — непрозрачные, 1 — 25 %, 2 — 50 %, 3 — прозрачные.
+    var panelAlpha = 0
     var lang = Lang.en
 
     static func load(_ d: UserDefaults) -> Settings {
@@ -53,7 +58,9 @@ struct Settings: Equatable {
         s.softVideo = bool("softVideo", s.softVideo)
         s.gridCols = int("gridCols", s.gridCols)
         s.level = bool("level", s.level)
-        s.autoUpdate = bool(UpdateCheck.autoKey, s.autoUpdate)
+        s.updFreq = UpdFreq(rawValue: d.string(forKey: "updFreq") ?? "") ?? (bool(UpdateCheck.autoKey, true) ? .daily : .off)
+        s.menuSize = min(2, max(0, int("menuSize", s.menuSize)))
+        s.panelAlpha = min(3, max(0, int("panelAlpha", s.panelAlpha)))
         s.lang = Lang(stored: d.string(forKey: "lang"))
         return s
     }
@@ -73,9 +80,17 @@ struct Settings: Equatable {
         d.set(softVideo, forKey: "softVideo")
         d.set(gridCols, forKey: "gridCols")
         d.set(level, forKey: "level")
-        d.set(autoUpdate, forKey: UpdateCheck.autoKey)
+        d.set(updFreq.rawValue, forKey: "updFreq")
+        d.set(updFreq != .off, forKey: UpdateCheck.autoKey)
+        d.set(menuSize, forKey: "menuSize")
+        d.set(panelAlpha, forKey: "panelAlpha")
         d.set(lang.rawValue, forKey: "lang")
     }
+
+    /// Масштаб боковых панелей и меню плеера (как menuScales в Android).
+    var menuScale: CGFloat { [1, 0.85, 0.72][min(2, max(0, menuSize))] }
+    /// Непрозрачность фона панелей плеера (как panelAlphas в Android).
+    var panelOpacity: Double { [1, 0.75, 0.5, 0.25][min(3, max(0, panelAlpha))] }
 
     var engineConfig: PlayerEngine.Config {
         PlayerEngine.Config(bufferSec: bufferSec, audioLang: audioLang, aspect: aspect, softVideo: softVideo, level: level)
@@ -88,6 +103,39 @@ enum Screen: Hashable {
 
 /// Меню настроек справа в плеере.
 enum Sheet { case menu, audio, subs, quality, format, engine, timer, buffer }
+
+/// Предыдущий канал по списку недавних (первым в нём стоит текущий); каналы не из открытого плейлиста пропускаем.
+func previousChannel(_ recent: [String], current: String?, exists: (String) -> Bool) -> String? {
+    recent.first { $0 != current && exists($0) }
+}
+
+/// Формат по каналам: строки «FIT\t<id канала>», не больше 500 (как ChannelAspects в Android).
+enum ChannelAspects {
+    static let max = 500
+
+    static func read(_ text: String?) -> [String: Aspect] {
+        var m: [String: Aspect] = [:]
+        for line in (text ?? "").split(separator: "\n", omittingEmptySubsequences: true) {
+            let parts = line.split(separator: "\t", maxSplits: 1, omittingEmptySubsequences: false)
+            guard parts.count == 2, let a = Aspect(rawValue: String(parts[0])), !parts[1].isEmpty else { continue }
+            m[String(parts[1])] = a
+        }
+        return m
+    }
+
+    /// Порядок записи не важен для чтения; при переполнении убираем лишние.
+    static func write(_ m: [String: Aspect]) -> String {
+        m.map { "\($0.value.rawValue)\t\($0.key)" }.sorted().joined(separator: "\n")
+    }
+
+    static func with(_ m: [String: Aspect], _ id: String, _ a: Aspect?) -> [String: Aspect] {
+        var out = m
+        out[id] = nil
+        if let a, !id.contains("\n") { out[id] = a }
+        while out.count > max, let k = out.keys.first(where: { $0 != id }) { out[k] = nil }
+        return out
+    }
+}
 
 /// Группа каналов на экране; key не зависит от языка.
 struct ChannelGroup: Identifiable {
@@ -151,6 +199,8 @@ final class AppState: ObservableObject {
     /// Подсвеченный канал на главном экране (стрелки ↑/↓).
     @Published var cursor: String?
 
+    /// Формат картинки по каналам, выбранный в плеере.
+    @Published private(set) var aspects: [String: Aspect]
     private var byID: [String: Channel] = [:]
     private let defaults = AppPaths.defaults
     private var started = false
@@ -167,9 +217,15 @@ final class AppState: ObservableObject {
         settings = Settings.load(AppPaths.defaults)
         favorites = Self.readList(AppPaths.defaults, "fav")
         recent = Self.readList(AppPaths.defaults, "recent")
+        aspects = ChannelAspects.read(AppPaths.defaults.string(forKey: "aspectBy"))
         groupKey = AppPaths.defaults.string(forKey: "group") ?? ChannelGroup.all
         Lang.current = settings.lang
-        engine.config = { [weak self] in self?.settings.engineConfig ?? Settings().engineConfig }
+        engine.config = { [weak self] in
+            guard let self else { return Settings().engineConfig }
+            var c = self.settings.engineConfig
+            c.aspect = self.aspectOf(self.engine.channel)
+            return c
+        }
         sources = readSources()
         activeID = defaults.string(forKey: "active")
         let center = NotificationCenter.default
@@ -180,6 +236,10 @@ final class AppState: ObservableObject {
         center.addObserver(forName: NSWindow.didExitFullScreenNotification, object: nil, queue: .main) { [weak self] _ in
             guard let self else { return }
             Task { @MainActor in self.isFullscreen = false }
+        }
+        center.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            Task { @MainActor in if self.started { UpdateCheck.auto(self.settings.updFreq, cold: false) } }
         }
         epgWatch = epg.$data.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
             guard let self, let ch = self.engine.channel else { return }
@@ -198,6 +258,16 @@ final class AppState: ObservableObject {
     func nowOn(_ ch: Channel) -> Programme? { epg.programme(for: ch, at: now) }
     func logo(_ ch: Channel) -> URL? { epg.logo(for: ch) }
     func isFavorite(_ ch: Channel) -> Bool { favorites.contains(ch.id) }
+
+    /// Формат для канала: выбранный для него в плеере, иначе общий из настроек.
+    func aspectOf(_ ch: Channel?) -> Aspect { ch.flatMap { aspects[$0.id] } ?? settings.aspect }
+    func ownAspect(_ ch: Channel?) -> Aspect? { ch.flatMap { aspects[$0.id] } }
+    /// a = nil — канал снова берёт общий формат.
+    func setAspect(_ ch: Channel, _ a: Aspect?) {
+        aspects = ChannelAspects.with(aspects, ch.id, a)
+        defaults.set(ChannelAspects.write(aspects), forKey: "aspectBy")
+        if engine.channel?.id == ch.id { engine.applyAspect() }
+    }
 
     // MARK: - Запуск
 
@@ -347,6 +417,15 @@ final class AppState: ObservableObject {
 
     func byNumber(_ n: Int) {
         if let ch = visible.first(where: { $0.num == n }) { play(ch) }
+    }
+
+    /// Кнопка «Возврат»: канал, который смотрели перед текущим. Повторное нажатие возвращает обратно.
+    func previous() {
+        guard let ch = channel(previousChannel(recent, current: current?.id) { self.byID[$0] != nil }) else {
+            say(tr("Предыдущего канала нет"))
+            return
+        }
+        play(ch)
     }
 
     func toggleFavorite(_ ch: Channel) {
@@ -666,7 +745,7 @@ final class AppState: ObservableObject {
     }
 
     /// Клавиши без ⌘. Сочетания с ⌘ — в меню (App.swift). Пока курсор в поле ввода, клавиши не перехватываются.
-    private func handleKey(_ e: NSEvent) -> Bool {
+    func handleKey(_ e: NSEvent) -> Bool {
         let mods = e.modifierFlags.intersection([.command, .control, .option])
         if e.window?.firstResponder is NSText || e.window?.isSheet == true || mods.contains(.command) || mods.contains(.control) {
             return false
@@ -683,7 +762,8 @@ final class AppState: ObservableObject {
             digitsTask = Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 1_500_000_000)
                 guard let self, !Task.isCancelled else { return }
-                if let n = Int(self.digits) { self.byNumber(n) }
+                // одиночный «0» — возврат к прошлому каналу: номера каналов начинаются с 1
+                if self.digits == "0" { self.previous() } else if let n = Int(self.digits) { self.byNumber(n) }
                 self.digits = ""
             }
             return true
@@ -711,6 +791,7 @@ final class AppState: ObservableObject {
         case 124: engine.seekBy(seek); showBar()
         case 123: engine.seekBy(-seek); showBar()
         case 36, 76: if bar { return false } else { showBar() }
+        case 51: previous()  // Backspace, как Keys.remote на компьютерах (KEYCODE_LAST_CHANNEL)
         default: return false
         }
         return true

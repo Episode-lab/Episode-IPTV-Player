@@ -41,6 +41,18 @@ extension EnvironmentValues {
     }
 }
 
+private struct MenuScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    /// Размер боковых панелей плеера (настройка «Размер боковых панелей»): текст, значки и отступы уменьшаются вместе.
+    var menuScale: CGFloat {
+        get { self[MenuScaleKey.self] }
+        set { self[MenuScaleKey.self] = newValue }
+    }
+}
+
 /// Тёмный фон с лёгким оттенком цвета оформления.
 struct AppBackground: View {
     @Environment(\.accent) private var accent
@@ -85,6 +97,7 @@ enum AppFont {
 
 /// Текст в одну или несколько строк с многоточием, как Txt в Android.
 struct Txt: View {
+    @Environment(\.menuScale) private var k
     let text: String
     var size: CGFloat = 15
     var color: Color = .textMain
@@ -101,7 +114,7 @@ struct Txt: View {
 
     var body: some View {
         Text(verbatim: text)
-            .font(AppFont.font(size, weight))
+            .font(AppFont.font(size * k, weight))
             .foregroundColor(color)
             .lineLimit(lines)
             .truncationMode(.tail)
@@ -203,6 +216,7 @@ struct Btn: View {
 
 /// Круглая кнопка со значком.
 struct RoundBtn: View {
+    @Environment(\.menuScale) private var k
     let icon: String
     var size: CGFloat = 48
     var idle: Color = .surface2
@@ -213,11 +227,11 @@ struct RoundBtn: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: size * 0.4, weight: .semibold))
+                .font(.system(size: size * k * 0.4, weight: .semibold))
                 .modifier(OnPress(normal: tint))
         }
         .buttonStyle(PressStyle(idle: idle, circle: true))
-        .frame(width: size, height: size)
+        .frame(width: size * k, height: size * k)
         .help(help ?? "")
     }
 }

@@ -13,7 +13,7 @@ struct IPTVApp: App {
     }
 
     var body: some Scene {
-        Window("Episode IPTV for Mac", id: "main") {
+        Window("Episode IPTV", id: "main") {
             ContentView()
                 .environmentObject(state)
                 .environmentObject(state.epg)
@@ -22,7 +22,7 @@ struct IPTVApp: App {
                 .task {
                     state.start()
                     if AppPaths.demo { DemoControl.install(state) }
-                    if state.settings.autoUpdate { UpdateCheck.atLaunch() }
+                    UpdateCheck.auto(state.settings.updFreq, cold: true)
                 }
         }
         .defaultSize(width: 1280, height: 760)
@@ -82,6 +82,7 @@ struct AppCommands: Commands {
                 .keyboardShortcut(.upArrow, modifiers: .command)
             Button(tr("Предыдущий канал")) { state.step(-1) }
                 .keyboardShortcut(.downArrow, modifiers: .command)
+            Button(tr("Возврат") + "   (⌫)") { state.previous() }
             Button(tr("Список каналов   (L)")) { state.list() }
             Divider()
             Button((state.current.map { state.isFavorite($0) } ?? false) ? tr("Убрать из избранного") : tr("Добавить в избранное")) {

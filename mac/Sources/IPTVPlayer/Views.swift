@@ -310,6 +310,7 @@ struct HomeMenu: View {
 struct GroupList: View {
     @EnvironmentObject var state: AppState
     @Environment(\.accent) private var accent
+    @Environment(\.menuScale) private var k
     var service = true
 
     var body: some View {
@@ -325,14 +326,14 @@ struct GroupList: View {
                                 Spacer(minLength: 4)
                                 Txt("\(g.channels.count)", 11, on ? accent : .textDim, .semibold)
                             }
-                            .padding(.horizontal, 10)
+                            .padding(.horizontal, 10 * k)
                         }
-                        .buttonStyle(PressStyle(selected: on, radius: 11))
-                        .frame(height: 40)
+                        .buttonStyle(PressStyle(selected: on, radius: 11 * k))
+                        .frame(height: 40 * k)
                         .id(g.key)
                     }
                 }
-                .padding(6)
+                .padding(6 * k)
             }
             .onAppear { proxy.scrollTo(state.groupKey, anchor: .center) }
         }
@@ -341,6 +342,7 @@ struct GroupList: View {
 
 struct ChannelList: View {
     @EnvironmentObject var state: AppState
+    @Environment(\.menuScale) private var k
     /// Что делать при выборе канала; по умолчанию — включить, повторно — на всё окно.
     var onOpen: ((Channel) -> Void)?
 
@@ -357,7 +359,7 @@ struct ChannelList: View {
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
-                        LazyVStack(spacing: 3) {
+                        LazyVStack(spacing: 3 * k) {
                             ForEach(list) { ch in
                                 ChannelRow(channel: ch, playing: ch.id == cur, highlighted: ch.id == state.cursor && ch.id != cur) {
                                     if let onOpen { onOpen(ch) } else { state.open(ch) }
@@ -365,7 +367,7 @@ struct ChannelList: View {
                                 .id(ch.id)
                             }
                         }
-                        .padding(.trailing, 8)
+                        .padding(.trailing, 8 * k)
                     }
                     .onAppear { proxy.scrollTo(state.cursor ?? cur, anchor: .center) }
                     .onChange(of: state.cursor) { id in withAnimation { proxy.scrollTo(id, anchor: .center) } }
@@ -373,13 +375,14 @@ struct ChannelList: View {
                 }
             }
         }
-        .padding(.leading, 8)
+        .padding(.leading, 8 * k)
     }
 }
 
 struct ChannelRow: View {
     @EnvironmentObject var state: AppState
     @Environment(\.accent) private var accent
+    @Environment(\.menuScale) private var k
     let channel: Channel
     let playing: Bool
     var highlighted = false
@@ -391,16 +394,16 @@ struct ChannelRow: View {
         HStack(spacing: 0) {
             Button(action: onOpen) {
                 HStack(spacing: 0) {
-                    Txt("\(channel.num)", 12, playing ? accent : .textDim, .semibold).frame(width: 36)
-                    Logo(name: channel.name, url: state.logo(channel), width: 48, height: 36, radius: 8)
-                    Spacer().frame(width: 11)
+                    Txt("\(channel.num)", 12, playing ? accent : .textDim, .semibold).frame(width: 36 * k)
+                    Logo(name: channel.name, url: state.logo(channel), width: 48 * k, height: 36 * k, radius: 8 * k)
+                    Spacer().frame(width: 11 * k)
                     VStack(alignment: .leading, spacing: 0) {
                         Txt(channel.name, 15, .textMain, .semibold)
                         if let p {
                             Txt(p.title, 12, .textDim)
                             Bar(part: state.now.timeIntervalSince(p.start) / p.stop.timeIntervalSince(p.start), height: 3, back: Color(hex: 0x1FFFFFFF))
-                                .frame(maxWidth: 200)
-                                .padding(.top, 3)
+                                .frame(maxWidth: 200 * k)
+                                .padding(.top, 3 * k)
                         }
                     }
                     Spacer(minLength: 6)
@@ -417,14 +420,14 @@ struct ChannelRow: View {
                         }
                     }
                 }
-                .padding(.leading, 4).padding(.trailing, 10)
+                .padding(.leading, 4 * k).padding(.trailing, 10 * k)
             }
-            .buttonStyle(PressStyle(selected: playing || highlighted, radius: 13))
+            .buttonStyle(PressStyle(selected: playing || highlighted, radius: 13 * k))
             .contextMenu { ChannelMenu(channel: channel) }
             RoundBtn(icon: fav ? "star.fill" : "star", size: 36, idle: .clear, tint: fav ? accent : .starOff,
                      help: fav ? tr("Убрать из избранного") : tr("В избранное")) { state.toggleFavorite(channel) }
         }
-        .frame(height: 54)
+        .frame(height: 54 * k)
     }
 }
 
@@ -783,33 +786,37 @@ private struct Tile: View {
 
 struct SidePanel: View {
     @EnvironmentObject var state: AppState
+    @Environment(\.menuScale) private var k
     let onClose: () -> Void
 
     var body: some View {
+        // край панели мягко уходит в видео; непрозрачная панель — без перехода
+        let a = state.settings.panelOpacity
+        let c = Color(hex: 0xFF080C12)
+        let fill = a >= 1 ? LinearGradient(colors: [c], startPoint: .leading, endPoint: .trailing)
+            : LinearGradient(stops: [.init(color: c.opacity(a), location: 0), .init(color: c.opacity(a * 0.96), location: 0.85),
+                                     .init(color: c.opacity(a * 0.75), location: 1)], startPoint: .leading, endPoint: .trailing)
         HStack(spacing: 0) {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 8 * k) {
                         RoundBtn(icon: "xmark", help: tr("Закрыть") + " (Esc)", action: onClose)
                         RoundBtn(icon: "magnifyingglass", help: tr("Поиск")) { state.go(.search) }
                         RoundBtn(icon: "text.badge.plus", help: tr("Плейлисты")) { state.go(.sources) }
                         RoundBtn(icon: "gearshape.fill", help: tr("Настройки")) { state.openSettings() }
                     }
-                    .padding(.leading, 12).padding(.top, 12)
+                    .padding(.leading, 12 * k).padding(.top, 12 * k)
                     GroupList()
                 }
-                .frame(width: 230)
+                .frame(width: 230 * k)
                 ChannelList { ch in
                     if state.current?.id != ch.id { state.play(ch) }
                     onClose()
                 }
-                .padding(.vertical, 12)
+                .padding(.vertical, 12 * k)
             }
-            .frame(width: 700)
-            .background(LinearGradient(stops: [.init(color: Color(hex: 0xF7080C12), location: 0),
-                                               .init(color: Color(hex: 0xEE080C12), location: 0.85),
-                                               .init(color: Color(hex: 0xB3080C12), location: 1)],
-                                       startPoint: .leading, endPoint: .trailing))
+            .frame(width: 700 * k)
+            .background(fill)
             Color.black.opacity(0.001).onTapGesture(perform: onClose)
         }
     }

@@ -4,7 +4,7 @@ import AppKit
 
 /// Только в демо-режиме (IPTV_DEMO=1): управление по сценарию для скриншотов, без мыши и фокуса окна.
 /// Команда — строка в уведомлении local.iptvplayer.demo.command, например:
-/// `go settings`, `section 3`, `layout grid`, `play 2`, `group Кино`, `sheet menu`, `link <url> <name>`, `shot 01-home`, `frame 01-video`.
+/// `go settings`, `section 3`, `layout grid`, `play 2`, `prev`, `key 51`, `aspect zoom`, `menusize 2`, `alpha 3`, `updfreq weekly`, `group Кино`, `sheet menu`, `link <url> <name>`, `shot 01-home`, `frame 01-video`.
 /// Снимок окна не содержит видео: его кадр сохраняет команда `frame`. Файлы сохраняются в IPTV_SHOT_DIR (по умолчанию — «Рабочий стол»).
 @MainActor
 enum DemoControl {
@@ -60,6 +60,18 @@ enum DemoControl {
         case "lang": if let l = Lang(rawValue: arg) { state.update { $0.lang = l } }
         case "accent": if let i = Int(arg) { state.update { $0.accent = i } }
         case "play": if let n = Int(arg) { state.byNumber(n) }
+        case "prev": state.previous()
+        case "menusize": if let i = Int(arg) { state.update { $0.menuSize = i } }
+        case "alpha": if let i = Int(arg) { state.update { $0.panelAlpha = i } }
+        case "updfreq": if let f = UpdFreq(rawValue: arg.uppercased()) { state.update { $0.updFreq = f } }
+        case "aspect": if let ch = state.current { state.setAspect(ch, Aspect(rawValue: arg.uppercased())) }
+        case "key":
+            // клавиша по коду, как нажатие на клавиатуре: `key 51` — Backspace
+            if let code = UInt16(arg), let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0,
+                                                              windowNumber: 0, context: nil, characters: "\u{7f}", charactersIgnoringModifiers: "\u{7f}",
+                                                              isARepeat: false, keyCode: code) {
+                _ = state.handleKey(e)
+            }
         case "group": state.selectGroup(arg)
         case "fav": if let ch = state.current { state.toggleFavorite(ch) }
         case "step": state.step(Int(arg) ?? 1)

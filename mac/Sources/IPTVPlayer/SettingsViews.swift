@@ -248,7 +248,7 @@ struct SettingsScreen: View {
         VStack(spacing: 0) {
             Header(title: sec < 0 ? tr("Настройки") : tr("Настройки") + "  ›  " + secs[sec].title,
                    onBack: { if sec >= 0 { sec = -1 } else { state.back() } }) {
-                Txt("Episode IPTV for Mac \(UpdateCheck.current)", 13, .textDim)
+                Txt("Episode IPTV \(UpdateCheck.current)", 13, .textDim)
             }
             if sec < 0 { tiles } else { section }
         }
@@ -297,6 +297,16 @@ struct SettingsScreen: View {
                     if s.layout == .grid {
                         Line(tr("Каналов в ряду (сетка)")) { ForEach([6, 7, 8, 9, 10], id: \.self) { n in Chip("\(n)", s.gridCols == n) { state.update { $0.gridCols = n } } } }
                     }
+                    Line(tr("Размер боковых панелей"), tr("Каналы и настройки поверх видео")) {
+                        ForEach(Array([tr("Большой"), tr("Стандартный"), tr("Малый")].enumerated()), id: \.offset) { i, t in
+                            Chip(t, s.menuSize == i) { state.update { $0.menuSize = i } }
+                        }
+                    }
+                    Line(tr("Прозрачность панелей"), tr("Панели и меню поверх видео")) {
+                        ForEach(Array([tr("Непрозрачный"), tr("25%"), tr("50%"), tr("Прозрачный")].enumerated()), id: \.offset) { i, t in
+                            Chip(t, s.panelAlpha == i) { state.update { $0.panelAlpha = i } }
+                        }
+                    }
                     Line(tr("Цвет оформления")) {
                         ForEach(accents.indices, id: \.self) { i in
                             Button { state.update { $0.accent = i } } label: {
@@ -323,7 +333,7 @@ struct SettingsScreen: View {
                         Chip(tr("Аппаратный"), !s.softVideo) { state.update { $0.softVideo = false } }
                         Chip(tr("Программный"), s.softVideo) { state.update { $0.softVideo = true } }
                     }
-                    Line(tr("Формат")) { ForEach(Aspect.allCases, id: \.self) { a in Chip(a.title, s.aspect == a) { state.update { $0.aspect = a } } } }
+                    Line(tr("Формат"), tr("Для всех каналов. Формат, выбранный в плеере, запоминается для канала")) { ForEach(Aspect.allCases, id: \.self) { a in Chip(a.title, s.aspect == a) { state.update { $0.aspect = a } } } }
                 case 3:
                     Line(tr("Предпочитаемый язык звука")) {
                         ForEach([("", tr("Как в потоке"))] + Lang.allCases.map { ($0.rawValue, $0.title) }, id: \.0) { c, t in
@@ -367,12 +377,12 @@ struct SettingsScreen: View {
                         state.openAtLogin.toggle()
                     }
                 default:
-                    Line(tr("Установлена версия"), "Episode IPTV for Mac \(UpdateCheck.current)") {
+                    Line(tr("Установлена версия"), "Episode IPTV \(UpdateCheck.current)") {
                         if upd.checking { ProgressView().controlSize(.small).tint(accent) }
                         Btn(tr("Проверить обновления"), icon: "arrow.clockwise", primary: true) { Task { await UpdateCheck.run(manual: true) } }
                     }
-                    SwitchLine(title: tr("Проверять при запуске"), sub: tr("Не чаще раза в сутки. Новая версия открывается на странице релиза, приложение ничего не скачивает само"), on: s.autoUpdate) {
-                        state.update { $0.autoUpdate.toggle() }
+                    Line(tr("Автопроверка"), tr("Новая версия открывается на странице релиза, приложение ничего не скачивает само")) {
+                        ForEach(UpdFreq.allCases, id: \.self) { f in Chip(f.title, s.updFreq == f) { state.update { $0.updFreq = f } } }
                     }
                     if let t = upd.text {
                         Line(upd.newer ? tr("Доступна новая версия") : t, upd.newer ? t : nil) {
@@ -402,15 +412,14 @@ struct Line<Content: View>: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        // ширина делится как в Android (weight 0.8 : 1.4), поэтому кнопки идут в ряд и переносятся, а не встают по одной
+        SplitRow(weights: [0.8, 1.4], spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
                 Txt(title, 15, .textMain, .semibold, lines: 2)
                 if let sub { Txt(sub, 12, .textDim, lines: 3) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .layoutPriority(1)
-            FlowRow(spacing: 8) { content }
-                .frame(maxWidth: .infinity, alignment: .trailing)
+            FlowRow(spacing: 8, lineSpacing: 6) { content }
         }
         .padding(.horizontal, 18).padding(.vertical, 11)
         .background(RoundedRectangle(cornerRadius: 16).fill(Color.surface1))
@@ -447,13 +456,48 @@ struct SwitchLine: View {
     }
 }
 
+/// Строка из частей с долями ширины (как Modifier.weight в Compose); части выровнены по центру по высоте.
+struct SplitRow: Layout {
+    var weights: [CGFloat]
+    var spacing: CGFloat = 12
+
+    private func widths(_ total: CGFloat, _ n: Int) -> [CGFloat] {
+        let w = (0..<n).map { $0 < weights.count ? weights[$0] : 1 }
+        let sum = max(0.001, w.reduce(0, +))
+        let free = max(0, total - spacing * CGFloat(max(0, n - 1)))
+        return w.map { free * $0 / sum }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let total = proposal.width, total.isFinite else {
+            let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+            return CGSize(width: sizes.map(\.width).reduce(0, +) + spacing * CGFloat(max(0, sizes.count - 1)),
+                          height: sizes.map(\.height).max() ?? 0)
+        }
+        let ws = widths(total, subviews.count)
+        let h = subviews.indices.map { subviews[$0].sizeThatFits(ProposedViewSize(width: ws[$0], height: nil)).height }.max() ?? 0
+        return CGSize(width: total, height: h)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let ws = widths(bounds.width, subviews.count)
+        var x = bounds.minX
+        for i in subviews.indices {
+            let h = subviews[i].sizeThatFits(ProposedViewSize(width: ws[i], height: nil)).height
+            subviews[i].place(at: CGPoint(x: x, y: bounds.midY - h / 2), proposal: ProposedViewSize(width: ws[i], height: h))
+            x += ws[i] + spacing
+        }
+    }
+}
+
 /// Кнопки в строку с переносом, выровненные по правому краю.
 struct FlowRow: Layout {
     var spacing: CGFloat = 8
+    var lineSpacing: CGFloat = 8
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
-        let height = rows.reduce(0) { $0 + $1.height } + spacing * CGFloat(max(0, rows.count - 1))
+        let height = rows.reduce(0) { $0 + $1.height } + lineSpacing * CGFloat(max(0, rows.count - 1))
         let width = rows.map(\.width).max() ?? 0
         return CGSize(width: proposal.width ?? width, height: height)
     }
@@ -467,7 +511,7 @@ struct FlowRow: Layout {
                 subviews[i].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: ProposedViewSize(size))
                 x += size.width + spacing
             }
-            y += row.height + spacing
+            y += row.height + lineSpacing
         }
     }
 

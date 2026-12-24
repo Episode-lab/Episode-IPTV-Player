@@ -160,8 +160,7 @@
 "Mac сам откроет Episode IPTV после включения и входа" = "Der Mac öffnet Episode IPTV nach dem Einschalten und Anmelden";
 "Установлена версия" = "Installierte Version";
 "Проверить обновления" = "Nach Updates suchen";
-"Проверять при запуске" = "Beim Start prüfen";
-"Не чаще раза в сутки. Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Höchstens einmal am Tag. Eine neue Version öffnet sich auf der Release-Seite; die App lädt selbst nichts herunter";
+"Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Eine neue Version öffnet sich auf der Release-Seite; die App lädt selbst nichts herunter";
 "Доступна новая версия" = "Neue Version verfügbar";
 "Открыть страницу релиза" = "Release-Seite öffnen";
 "Проверка обращается к api.github.com и передаёт только номер версии. Новая версия открывается на странице релиза." = "Die Prüfung kontaktiert api.github.com und sendet nur die Versionsnummer. Eine neue Version öffnet sich auf der Release-Seite.";
@@ -211,3 +210,24 @@
 "японский" = "Japanisch";
 "польский" = "Polnisch";
 "оригинал" = "Original";
+
+/* 1.3: side panels, transparency, previous channel, per-channel format, update frequency */
+"Возврат" = "Letzter K.";
+"Предыдущего канала нет" = "Kein vorheriger Kanal";
+"Размер боковых панелей" = "Größe der Seitenpanels";
+"Каналы и настройки поверх видео" = "Kanäle und Einstellungen über dem Video";
+"Большой" = "Groß";
+"Стандартный" = "Standard";
+"Малый" = "Klein";
+"Прозрачность панелей" = "Panel-Transparenz";
+"Панели и меню поверх видео" = "Panels und Menüs über dem Video";
+"Как в настройках" = "Wie in Einstellungen";
+"Для всех каналов. Формат, выбранный в плеере, запоминается для канала" = "Für alle Kanäle. Ein im Player gewähltes Format bleibt für diesen Kanal gespeichert";
+"Автопроверка" = "Auto-Suche";
+"При запуске" = "Beim Start";
+"Раз в день" = "Täglich";
+"Раз в неделю" = "Wöchentlich";
+"Непрозрачный" = "Deckend";
+"25%" = "25%";
+"50%" = "50%";
+"Прозрачный" = "Transparent";

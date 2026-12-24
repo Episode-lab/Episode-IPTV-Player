@@ -160,8 +160,7 @@
 "Mac сам откроет Episode IPTV после включения и входа" = "Le Mac ouvre Episode IPTV après le démarrage et la connexion";
 "Установлена версия" = "Version installée";
 "Проверить обновления" = "Rechercher des mises à jour";
-"Проверять при запуске" = "Vérifier au démarrage";
-"Не чаще раза в сутки. Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Au plus une fois par jour. Une nouvelle version s’ouvre sur la page de la version ; l’application ne télécharge rien elle-même";
+"Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Une nouvelle version s’ouvre sur la page de la version ; l’application ne télécharge rien elle-même";
 "Доступна новая версия" = "Nouvelle version disponible";
 "Открыть страницу релиза" = "Ouvrir la page de la version";
 "Проверка обращается к api.github.com и передаёт только номер версии. Новая версия открывается на странице релиза." = "La vérification contacte api.github.com et n’envoie que le numéro de version. Une nouvelle version s’ouvre sur la page de la version.";
@@ -211,3 +210,24 @@
 "японский" = "japonais";
 "польский" = "polonais";
 "оригинал" = "original";
+
+/* 1.3: side panels, transparency, previous channel, per-channel format, update frequency */
+"Возврат" = "Chaîne préc.";
+"Предыдущего канала нет" = "Pas de chaîne précédente";
+"Размер боковых панелей" = "Taille des panneaux latéraux";
+"Каналы и настройки поверх видео" = "Chaînes et paramètres par-dessus la vidéo";
+"Большой" = "Grand";
+"Стандартный" = "Standard";
+"Малый" = "Petit";
+"Прозрачность панелей" = "Transparence des panneaux";
+"Панели и меню поверх видео" = "Panneaux et menus par-dessus la vidéo";
+"Как в настройках" = "Comme dans Paramètres";
+"Для всех каналов. Формат, выбранный в плеере, запоминается для канала" = "Pour toutes les chaînes. Le format choisi dans le lecteur est gardé pour cette chaîne";
+"Автопроверка" = "Recherche auto";
+"При запуске" = "Au démarrage";
+"Раз в день" = "Chaque jour";
+"Раз в неделю" = "Chaque semaine";
+"Непрозрачный" = "Opaque";
+"25%" = "25%";
+"50%" = "50%";
+"Прозрачный" = "Transparent";

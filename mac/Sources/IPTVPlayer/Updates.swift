@@ -11,6 +11,20 @@ final class UpdateStatus: ObservableObject {
     @Published var newer = false
 }
 
+/// Частота автопроверки (как UpdFreq в Android). Ключ «updFreq»; без него берётся ключ v1.2 «updateAutoCheck»: вкл — раз в сутки.
+enum UpdFreq: String, CaseIterable {
+    case start = "START", daily = "DAILY", weekly = "WEEKLY", off = "OFF"
+
+    var title: String {
+        switch self {
+        case .start: return tr("При запуске")
+        case .daily: return tr("Раз в день")
+        case .weekly: return tr("Раз в неделю")
+        case .off: return tr("Выкл")
+        }
+    }
+}
+
 /// Проверка новой версии на GitHub. Ничего не скачивает и не ставит: при новой версии открывает страницу релиза в браузере.
 /// Запрос передаёт только заголовок User-Agent с номером версии.
 enum UpdateCheck {
@@ -47,13 +61,25 @@ enum UpdateCheck {
         return false
     }
 
-    /// Проверка при запуске: включена по умолчанию, не чаще раза в сутки, ошибки не показываются.
-    @MainActor static func atLaunch() {
+    /// Повторная автопроверка: не чаще, чем раз в period, и не раньше, чем кончится «напомнить позже» (как UpdateLogic.dueAuto в Android).
+    static func dueAuto(now: TimeInterval, last: TimeInterval, snooze: TimeInterval, period: TimeInterval = day) -> Bool {
+        now >= snooze && (now - last >= period || now < last)
+    }
+
+    /// Пора ли автопроверке. cold — приложение только что запустилось; иначе его снова сделали активным.
+    static func dueAuto(_ f: UpdFreq, cold: Bool, now: TimeInterval, last: TimeInterval, snooze: TimeInterval) -> Bool {
+        switch f {
+        case .off: return false
+        case .start: return cold && dueAuto(now: now, last: last, snooze: snooze, period: 0)
+        case .daily: return dueAuto(now: now, last: last, snooze: snooze, period: day)
+        case .weekly: return dueAuto(now: now, last: last, snooze: snooze, period: 7 * day)
+        }
+    }
+
+    /// Автопроверка по расписанию из настроек; ошибки не показываются.
+    @MainActor static func auto(_ f: UpdFreq, cold: Bool) {
         let d = AppPaths.defaults
-        d.register(defaults: [autoKey: true])
-        let now = Date().timeIntervalSince1970
-        guard d.bool(forKey: autoKey), now >= d.double(forKey: snoozeKey),
-              now - d.double(forKey: lastKey) >= day || now < d.double(forKey: lastKey) else { return }
+        guard dueAuto(f, cold: cold, now: Date().timeIntervalSince1970, last: d.double(forKey: lastKey), snooze: d.double(forKey: snoozeKey)) else { return }
         Task { await run(manual: false) }
     }
 

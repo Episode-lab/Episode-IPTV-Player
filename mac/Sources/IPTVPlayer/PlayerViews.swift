@@ -27,10 +27,10 @@ struct PlayerScreen: View {
                 PlayerControls(home: home).transition(.opacity)
             }
             if let s = state.sheet {
-                OptionsSheet(sheet: s).id(s)
+                OptionsSheet(sheet: s).id(s).environment(\.menuScale, state.settings.menuScale)
             }
             if state.panelOpen {
-                SidePanel { state.panelOpen = false }
+                SidePanel { state.panelOpen = false }.environment(\.menuScale, state.settings.menuScale)
             }
         }
         .animation(.easeInOut(duration: 0.2), value: state.bar)
@@ -54,13 +54,13 @@ struct PlayerScreen: View {
             if engine.pendingSeek != 0 {
                 let d = engine.pendingSeek
                 let target = min(engine.contentSec + d, Date().timeIntervalSince1970)
-                Pill(text: (d > 0 ? "+" : "−") + dur(abs(d)) + (engine.isVod ? "" : "   →   " + hm(target)))
+                Pill(alpha: state.settings.panelOpacity, text: (d > 0 ? "+" : "−") + dur(abs(d)) + (engine.isVod ? "" : "   →   " + hm(target)))
             } else if let m = engine.message {
-                Pill(text: m)
+                Pill(alpha: state.settings.panelOpacity, text: m)
             } else if engine.buffering && engine.channel != nil {
                 ProgressView().controlSize(.large).tint(accent)
             } else if engine.channel == nil {
-                Pill(text: tr("Выберите канал"))
+                Pill(alpha: state.settings.panelOpacity, text: tr("Выберите канал"))
             }
         }
         .allowsHitTesting(false)
@@ -68,13 +68,14 @@ struct PlayerScreen: View {
 }
 
 private struct Pill: View {
+    let alpha: Double
     let text: String
 
     var body: some View {
         Txt(text, 20, .textMain, .semibold, lines: 3)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 24).padding(.vertical, 14)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0xE60B1018)))
+            .background(RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0xFF0B1018).opacity(alpha)))
             .frame(maxWidth: 640)
     }
 }
@@ -90,7 +91,7 @@ private struct PlayerControls: View {
         VStack {
             if !home {
                 HStack {
-                    RoundBtn(icon: "arrow.left", idle: Color(hex: 0xCC0B1018), help: tr("Назад") + " (Esc)") { state.back() }
+                    RoundBtn(icon: "arrow.left", idle: Color(hex: 0xFF0B1018).opacity(state.settings.panelOpacity), help: tr("Назад") + " (Esc)") { state.back() }
                     Spacer()
                 }
                 .padding(18)
@@ -105,7 +106,7 @@ private struct PlayerControls: View {
                 buttons
             }
             .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 8)
-            .background(RoundedRectangle(cornerRadius: 24).fill(Color(hex: 0xEB0B1018)))
+            .background(RoundedRectangle(cornerRadius: 24).fill(Color(hex: 0xFF0B1018).opacity(state.settings.panelOpacity)))
             .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.line))
             .padding(.horizontal, 24).padding(.bottom, 18)
         }
@@ -150,6 +151,7 @@ private struct PlayerControls: View {
         return HStack(spacing: 0) {
             HStack(spacing: 0) {
                 Ctl(icon: "list.bullet", label: tr("Список"), help: "L") { state.list() }
+                Ctl(icon: "arrow.uturn.backward", label: tr("Возврат"), help: "⌫") { state.previous() }
                 Ctl(icon: "dot.radiowaves.left.and.right", label: tr("Эфир"), help: "⌘⇧L") { engine.goLive() }
                 Ctl(icon: "gobackward", label: tr("Архив"), help: "⌘⇧G") { state.go(.guide(archiveOnly: true, channelID: ch?.id)) }
                 Ctl(icon: "calendar", label: tr("Программа"), help: "G") { state.go(.guide(archiveOnly: false, channelID: ch?.id)) }
@@ -307,6 +309,7 @@ private struct OptionsSheet: View {
     @EnvironmentObject var state: AppState
     @EnvironmentObject var engine: PlayerEngine
     @Environment(\.accent) private var accent
+    @Environment(\.menuScale) private var k
     let sheet: Sheet
 
     var body: some View {
@@ -314,45 +317,45 @@ private struct OptionsSheet: View {
         HStack(spacing: 0) {
             Color.black.opacity(0.001).onTapGesture { close() }
             VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 10) {
+                HStack(spacing: 10 * k) {
                     if sheet != .menu { RoundBtn(icon: "arrow.left", help: tr("Назад")) { state.sheet = .menu } }
                     Txt(title, 20, .textMain, .bold, lines: 2)
                     Spacer()
                     RoundBtn(icon: "xmark", help: tr("Закрыть") + " (Esc)") { close() }
                 }
-                Spacer().frame(height: 12)
+                Spacer().frame(height: 12 * k)
                 if sheet == .buffer { Txt(tr("Медленный интернет — выбирайте 40–60 сек: канал включается дольше, но реже замирает"), 13, .textDim, lines: 4).padding(.bottom, 10) }
                 if sheet == .timer { Txt(tr("Если не трогать клавиатуру и мышку, просмотр прервётся и откроется выбор канала"), 13, .textDim, lines: 4).padding(.bottom, 10) }
                 if sheet == .engine { Txt(tr("На Mac каналы играет VLC: он понимает HEVC и 4K в MPEG-TS, UDP, RTSP и несколько звуковых дорожек"), 13, .textDim, lines: 4).padding(.bottom, 10) }
                 if opts.isEmpty { Txt(tr("В этом канале выбирать не из чего"), 15, .textDim, lines: 3) }
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: 4 * k) {
                         ForEach(opts) { o in
                             Button(action: o.run) {
                                 HStack {
                                     Txt(o.text, 15, .textMain, .semibold)
                                     Spacer(minLength: 8)
-                                    if let v = o.value { Txt(v, 13, .textDim).modifier(OnPress(normal: .textDim)).frame(maxWidth: 170, alignment: .trailing) }
+                                    if let v = o.value { Txt(v, 13, .textDim).modifier(OnPress(normal: .textDim)).frame(maxWidth: 170 * k, alignment: .trailing) }
                                     if o.on {
-                                        Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundColor(accent)
+                                        Image(systemName: "checkmark").font(.system(size: 15 * k, weight: .bold)).foregroundColor(accent)
                                     } else if sheet == .menu {
-                                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).modifier(OnPress(normal: .textDim))
+                                        Image(systemName: "chevron.right").font(.system(size: 13 * k, weight: .semibold)).modifier(OnPress(normal: .textDim))
                                     }
                                 }
-                                .padding(.horizontal, 14)
+                                .padding(.horizontal, 14 * k)
                             }
                             .buttonStyle(PressStyle(selected: o.on, idle: .surface1))
-                            .frame(height: 50)
+                            .frame(height: 50 * k)
                         }
                     }
                 }
             }
-            .padding(16)
-            .frame(width: 372)
+            .padding(16 * k)
+            .frame(width: 372 * k)
             .frame(maxHeight: .infinity, alignment: .top)
-            .background(RoundedRectangle(cornerRadius: 22).fill(Color.panel))
-            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Color.line))
-            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 22 * k).fill(Color(hex: 0xFF0D131B).opacity(state.settings.panelOpacity)))
+            .overlay(RoundedRectangle(cornerRadius: 22 * k).strokeBorder(Color.line))
+            .padding(14 * k)
             .padding(.top, state.isFullscreen ? 0 : 22)
         }
     }
@@ -383,7 +386,7 @@ private struct OptionsSheet: View {
         case .menu:
             return [
                 Opt(text: tr("Разрешение"), on: false, value: cur(.video, tr("Авто"))) { state.sheet = .quality },
-                Opt(text: tr("Формат"), on: false, value: s.aspect.title) { state.sheet = .format },
+                Opt(text: tr("Формат"), on: false, value: state.aspectOf(engine.channel).title) { state.sheet = .format },
                 Opt(text: tr("Аудио"), on: false, value: cur(.audio, "—")) { state.sheet = .audio },
                 Opt(text: tr("Субтитры"), on: false, value: cur(.text, tr("Выкл"))) { state.sheet = .subs },
                 Opt(text: tr("Запас буфера"), on: false, value: "\(s.bufferSec) \(tr("сек"))") { state.sheet = .buffer },
@@ -403,7 +406,11 @@ private struct OptionsSheet: View {
             guard t.count > 1 else { return [] }
             return t.map { x in Opt(text: x.label, on: x.selected) { engine.select(.video, x.id) } }
         case .format:
-            return Aspect.allCases.map { a in Opt(text: a.title, on: s.aspect == a) { state.update { $0.aspect = a } } }
+            // выбор запоминается для этого канала; первый пункт возвращает общий формат из настроек
+            guard let ch = engine.channel else { return [] }
+            let own = state.ownAspect(ch)
+            return [Opt(text: tr("Как в настройках"), on: own == nil, value: s.aspect.title) { state.setAspect(ch, nil) }]
+                + Aspect.allCases.map { a in Opt(text: a.title, on: own == a) { state.setAspect(ch, a) } }
         case .engine:
             return [Opt(text: engine.engineName, on: true) {}]
         case .buffer:

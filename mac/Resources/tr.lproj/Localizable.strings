@@ -160,8 +160,7 @@
 "Mac сам откроет Episode IPTV после включения и входа" = "Mac açılıp oturum açtığınızda Episode IPTV’yi kendisi açar";
 "Установлена версия" = "Kurulu sürüm";
 "Проверить обновления" = "Güncellemeleri denetle";
-"Проверять при запуске" = "Açılışta denetle";
-"Не чаще раза в сутки. Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Günde en fazla bir kez. Yeni sürüm, sürüm sayfasında açılır; uygulama kendisi hiçbir şey indirmez";
+"Новая версия открывается на странице релиза, приложение ничего не скачивает само" = "Yeni sürüm, sürüm sayfasında açılır; uygulama kendisi hiçbir şey indirmez";
 "Доступна новая версия" = "Yeni sürüm var";
 "Открыть страницу релиза" = "Sürüm sayfasını aç";
 "Проверка обращается к api.github.com и передаёт только номер версии. Новая версия открывается на странице релиза." = "Denetim api.github.com adresine bağlanır ve yalnızca sürüm numarasını gönderir. Yeni sürüm, sürüm sayfasında açılır.";
@@ -211,3 +210,24 @@
 "японский" = "Japonca";
 "польский" = "Lehçe";
 "оригинал" = "Orijinal";
+
+/* 1.3: side panels, transparency, previous channel, per-channel format, update frequency */
+"Возврат" = "Son kanal";
+"Предыдущего канала нет" = "Önceki kanal yok";
+"Размер боковых панелей" = "Yan panel boyutu";
+"Каналы и настройки поверх видео" = "Video üzerinde kanallar ve ayarlar";
+"Большой" = "Büyük";
+"Стандартный" = "Standart";
+"Малый" = "Küçük";
+"Прозрачность панелей" = "Panel saydamlığı";
+"Панели и меню поверх видео" = "Video üzerindeki paneller ve menüler";
+"Как в настройках" = "Ayarlardaki gibi";
+"Для всех каналов. Формат, выбранный в плеере, запоминается для канала" = "Tüm kanallar için. Oynatıcıda seçilen oran o kanal için saklanır";
+"Автопроверка" = "Otomatik denetim";
+"При запуске" = "Açılışta";
+"Раз в день" = "Her gün";
+"Раз в неделю" = "Her hafta";
+"Непрозрачный" = "Opak";
+"25%" = "%25";
+"50%" = "%50";
+"Прозрачный" = "Saydam";
