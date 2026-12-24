@@ -1,43 +1,64 @@
 <img src="docs/icon.png" width="128" height="128" alt="Episode IPTV simgesi">
 
-# Episode IPTV Player: Android TV box ve Mac için IPTV oynatıcı
+# Episode IPTV Player: Android, Mac, Windows ve Linux için IPTV oynatıcı
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
 ![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android_7.0%2B-3DDC84)
 ![Platform: macOS 13+](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
-![CPU: ARM 32 and 64-bit](https://img.shields.io/badge/CPU-armeabi--v7a_%7C_arm64--v8a-blue)
-![Version: v1.2](https://img.shields.io/badge/Version-v1.2-orange)
+![Platform: Windows 10/11 x64](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6)
+![Platform: Linux x86-64](https://img.shields.io/badge/Platform-Linux_x86--64-FCC624)
+![Version: v1.3](https://img.shields.io/badge/Version-v1.3-orange)
 ![Status: experimental](https://img.shields.io/badge/Status-experimental-yellow)
 
-**Episode IPTV Player, Android TV box cihazları ve Mac için ücretsiz, açık kaynaklı bir IPTV oynatıcıdır.** Kendi M3U ve M3U8 oynatma listelerinizi, TV rehberi ve geriye dönük izleme arşiviyle (geçmiş programları izleme) birlikte oynatır. Cam sürümü bir kamera penceresi ekler: kanalın yanında RTSP üzerinden güvenlik kameralarını ve kayıt cihazlarını gösterir. Bir TV kumandası ve hava faresi için yapılmıştır. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**: sağlayıcınızdan aldığınız kendi oynatma listenizi eklersiniz.
+**Episode IPTV Player; Android TV box cihazları, telefonlar ve tabletler, Mac, Windows ve Linux için ücretsiz, açık kaynaklı bir IPTV oynatıcıdır.** Kendi M3U ve M3U8 oynatma listelerinizi, TV rehberi ve geriye dönük izleme arşiviyle (geçmiş programları izleme) birlikte oynatır. Bir kamera penceresi, kanalın yanında RTSP üzerinden güvenlik kameralarını ve kayıt cihazlarını gösterir. Uygulama dört platformda da Episode IPTV'dir. Arayüz yedi dillidir. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**: sağlayıcınızdan aldığınız kendi oynatma listenizi eklersiniz.
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Türkçe** · [Español](README.es.md)
 
 [Site kartı](https://episode-lab.github.io/etv.html) · [Episode Lab](https://episode-lab.github.io) projesinin bir parçası
 
-> **Sorumluluk reddi.** Bu bir deneydir; bilgi amacıyla ve kişisel, ticari olmayan kullanım için yayımlanmıştır. Olduğu gibi, garanti olmadan sunulur. Oynattığınız içerikten ve sağlayıcınızın ile ülkenizin kurallarına uymaktan tamamen siz sorumlusunuz. [DISCLAIMER.md](DISCLAIMER.tr.md) dosyasını okuyun.
+> **Sorumluluk reddi.** Bu bir deneydir; bilgi amacıyla ve kişisel, ticari olmayan kullanım için yayımlanmıştır. Olduğu gibi, garanti olmadan sunulur. Oynattığınız içerikten ve sağlayıcınızın ile ülkenizin kurallarına uymaktan tamamen siz sorumlusunuz. [DISCLAIMER.tr.md](DISCLAIMER.tr.md) dosyasını okuyun. Gizlilik: [PRIVACY.tr.md](PRIVACY.tr.md).
 
-## İndirme
+## Dosyaları indirme
 
 | Dosya | Hangi cihaz için | Nedir |
 |---|---|---|
-| `Episode-IPTV.apk` | Android 7.0 veya daha yeni | Oynatıcı. |
-| `Episode-IPTV-cam.apk` | Android 7.0 veya daha yeni | Aynı oynatıcı ve IP kameralar ile kayıt cihazları için bir pencere. |
-| `Episode-IPTV-for-Mac-1.2.0.dmg` | macOS 13 veya daha yeni | Mac için oynatıcı (Intel ve Apple Silicon). Bkz. [`mac/README.md`](mac/README.md). |
+| `Episode-IPTV-cam.apk` | Android 7.0 veya daha yeni, ARM 32/64 bit | Android TV box cihazları, telefonlar ve tabletler için Episode IPTV, kamera penceresiyle birlikte. Kameralı 1.2 sürümü kendini güncelleyebilsin diye dosya eski adını korur. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 veya daha yeni, Intel ve Apple Silicon | Episode IPTV for Mac. Finder'da uygulama hâlâ "Episode IPTV for Mac" olarak görünür. Bkz. [`mac/README.tr.md`](mac/README.tr.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 ve 11, 64 bit | Windows için Episode IPTV. Ayrıca kurulan VLC 3.0 (64 bit) gerekir. |
+| `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Linux için Episode IPTV. apt, libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar. |
 
-Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) sayfasındadır. v1.0 ve v1.1 sürümleri `ETV.apk`, `ETV-cam.apk` ve `ETV-for-Mac-…` eski adlarını kullanıyordu.
+Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) sayfasındadır.
+
+> **Kamerasız Android uygulaması artık güncellenmiyor.** `Episode-IPTV.apk` dosyasının 1.2 sürümünden (paket `dev.tv.app`) sonra yeni sürüm gelmez. Episode IPTV 1.3'ü (`Episode-IPTV-cam.apk`) kurun ve oynatma listenizi yeniden ekleyin. Kamerasız uygulamadaki oynatma listeleri taşınmaz. İki uygulama cihazda birlikte durabilir.
+
+> **Kurulum dosyaları kod imzalı değildir.** Windows SmartScreen ve macOS, tanımlanmamış bir geliştirici hakkında uyarı gösterir. Dosyaları yalnızca bu projenin Releases sayfasından indirin. Adımlar [Kurulum](#kurulum) bölümündedir.
 
 <p align="center">
-  <img src="docs/screenshots/etv-settings.png" alt="Bir Android TV box üzerinde Episode IPTV Player ayarları: Look, Player, Picture, Sound, Playlists and guide, Timer and start-up, Cameras" width="760">
+  <img src="docs/screenshots/etv13-mac-player.jpg" alt="Mac'te Episode IPTV: bir kanal oynatılıyor, kontrol çubuğu açık" width="760">
 </p>
+
+## 1.3 sürümündeki yenilikler
+
+- Windows ve Linux (Ubuntu) sürümleri: Android'deki oynatıcının aynısı, fare ve klavye ile.
+- 7 arayüz dili: İngilizce, Rusça, Ukraynaca, Almanca, Fransızca, Türkçe, İspanyolca. İlk açılış her zaman İngilizcedir; dili Ayarlar'dan değiştirin.
+- Tercih edilen ses dili: orijinal ya da 7 dilden biri. Yayında bu dilde bir ses parçası varsa oynatıcı onu seçer.
+- Tüm platformlarda kamera penceresi: bir IP kamerayı (Hikvision, Dahua veya kendi `rtsp://` bağlantınız) kanalın üzerinde küçük bir pencerede izleyin ya da yerlerini değiştirin. Kamera Ayarlar'dan kapatılabilir.
+- Android: TV box cihazları ve telefonlar için tek uygulama, kamera dahil.
+- Yan panel boyutu ve panel saydamlığı.
+- Önceki kanala dönüş.
+- Her kanal için görüntü formatı.
+- Güncelleme denetim sıklığı: açılışta, günlük, haftalık veya kapalı. Varsayılan günlüktür.
+- Düzeltmeler (Android): kamera ve kanal yer değiştirmişken kamera penceresi kapatıldığında oluşan ekran titremesi giderildi; kameralar arasında geçiş daha hızlı.
 
 ## Hangi cihazlar desteklenir
 
-| Cihaz | Uygulama | Notlar |
+| Cihaz | Dosya | Notlar |
 |---|---|---|
-| Android TV box veya Android TV, Android 7.0 veya daha yeni | Episode IPTV, Episode IPTV cam | Kumanda veya hava faresi için yapılmıştır. Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) ve Allwinner H6 (Android 9) üzerinde test edilmiştir. |
-| Android telefon veya tablet, Android 7.0 veya daha yeni | Episode IPTV, Episode IPTV cam | Ekranlar bir TV için düzenlenmiştir. Dokunmatik ile de çalışırlar. Uygulama her zaman yatay yönde çalışır. |
-| Intel veya Apple Silicon işlemcili Mac, macOS 13 Ventura veya daha yeni | Episode IPTV for Mac | Evrensel sürüm. macOS 12 ve daha eski sürümler **desteklenmez**. |
+| Android TV box veya Android TV, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Kumanda veya hava faresi için yapılmıştır. Önceki sürümler Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) ve Allwinner H6 (Android 9) üzerinde denenmiştir. 1.3 sürümü H618 box üzerinde denenmiştir. |
+| Android telefon veya tablet, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Ekranlar bir TV için düzenlenmiştir. Dokunmatik ile de çalışırlar. Uygulama her zaman yatay yönde çalışır. |
+| Intel veya Apple Silicon işlemcili Mac, macOS 13 Ventura veya daha yeni | `Episode-IPTV-for-Mac-1.3.0.dmg` | Evrensel sürüm. macOS 12 ve daha eski sürümler **desteklenmez**. |
+| Windows 10 veya 11 yüklü, 64 bit PC | `episode-iptv-1.3.0-x64.msi` | VLC 3.0 (64 bit) gerekir. ARM üzerinde Windows için sürüm yoktur. |
+| Linux x86-64 yüklü PC | `episode-iptv_1.3.0-1_amd64.deb` | Yalnızca Ubuntu 26.04 üzerinde denenmiştir. ARM64 sürümü yoktur. |
 
 ## Neler yapar
 
@@ -45,26 +66,26 @@ Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/r
 
 | Özellik | Ayrıntılar |
 |---|---|
-| Eklemenin üç yolu | **From a file** (USB bellek veya depolama), **From a link** veya **From a phone**: TV'deki QR kodunu tarayın, sonra telefon tarayıcısından bir bağlantı yapıştırın veya bir dosya gönderin. |
+| Ekleme yolları | Tüm platformlarda **Dosyadan** ve **Bağlantıdan**. **Telefondan** yalnızca Android'de: TV'deki QR kodunu tarayın, sonra telefon tarayıcısından bir bağlantı yapıştırın veya bir dosya gönderin. Mac, Windows ve Linux'ta bir dosyayı pencerenin üzerine de bırakabilirsiniz. |
 | Bağlantılar | Kısa bağlantılar (örneğin bit.ly) çalışır. Uygulama yönlendirmeleri ve basit ara sayfaları izler. Google Drive, GitHub, Dropbox ve Pastebin sayfa bağlantıları doğrudan dosya bağlantılarına çevrilir. `http://` yazmayabilirsiniz. |
 | Biçimler | M3U ve M3U8, gzip ile sıkıştırılmış olanlar da. Windows-1251 kodlamalı eski oynatma listeleri doğru okunur. 80 MB'a kadar dosyalar. |
-| Birden çok oynatma listesi | Birden çok oynatma listesi tutun ve aralarında geçiş yapın. Bağlantıdan alınan oynatma listesi günde bir kez arka planda veya **Refresh** düğmesiyle yenilenir. |
-| Android 11 ve üzerinde dosyalar | Yerleşik dosya listesi USB belleklerini ve depolamayı gösterir. Android orada bir dosyayı gizlerse **System file picker** düğmesine basın. Bazı TV box cihazlarında sistem dosya seçici yoktur; o zaman **From a link** veya **From a phone** kullanın. |
+| Birden çok oynatma listesi | Birden çok oynatma listesi tutun ve aralarında geçiş yapın. Bağlantıdan alınan oynatma listesi 24 saatten eskiyse uygulama açılışında veya **Yenile** düğmesiyle yenilenir. |
+| Android 11 ve üzerinde dosyalar | Yerleşik dosya listesi USB belleklerini ve depolamayı gösterir. Android orada bir dosyayı gizlerse **Sistem dosya seçici** düğmesine basın. Bazı TV box cihazlarında sistem dosya seçici yoktur; o zaman **Bağlantıdan** veya **Telefondan** kullanın. |
 
 ### Kanallar
 
 | Özellik | Ayrıntılar |
 |---|---|
-| Gruplar ve listeler | Oynatma listesindeki gruplar, **All channels**, **Favourites** (bir kanalda OK tuşunu basılı tutun) ve **Recent** (son 40 kanal). |
-| Arama | Kanalları ada göre ve TV rehberindeki programları arayın (8 gün geriye, 2 gün ileriye). |
-| Geçiş | Yukarı ve Aşağı, Channel +/− ve kumandanın rakam tuşları. |
+| Gruplar ve listeler | Oynatma listesindeki gruplar, **Tüm kanallar**, **Favoriler** ve **Son izlenenler**. |
+| Arama | Kanalları ada göre ve TV rehberindeki programları arayın. |
+| Geçiş | Yukarı ve Aşağı, Channel +/− ve rakam tuşları. **Önceki kanal**, daha önce izlediğiniz kanala döner (Android: oynatıcı çubuğundaki düğme, LAST tuşu veya tek bir 0; Mac, Windows ve Linux: Backspace). |
 | 18+ grupları | Varsayılan olarak gizlidir. Ayarlarda gösterebilirsiniz. |
 
 ### TV rehberi ve arşiv
 
 | Özellik | Ayrıntılar |
 |---|---|
-| TV rehberi | Oynatma listesi bağlantısından veya kendi bağlantınızdan XMLTV rehberi (`.xml.gz` de olur). Her 12 saatte bir yenilenir. |
+| TV rehberi | Oynatma listesi bağlantısından veya kendi bağlantınızdan XMLTV rehberi (`.xml.gz` de olur). |
 | Arşiv (catch-up) | Sağlayıcı sunduğunda geçmiş programları izleyin. Desteklenen catch-up türleri: `default`, `append`, `shift`, `flussonic`, `xc` (Xtream Codes). |
 | İkiz kanalın arşivi | Bir kanalın arşivi yoksa ama aynı ada sahip bir kanalın arşivi varsa uygulama o arşivi önerir. |
 
@@ -72,97 +93,130 @@ Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/r
 
 | Özellik | Ayrıntılar |
 |---|---|
-| İki motor | Media3 (ExoPlayer) ve VLC. Media3 bir biçimi oynatamadığında **Auto** VLC'ye geçer. |
-| Parçalar | Ses parçası, tercih edilen ses dili, altyazılar, çözünürlük. **Auto** çözünürlük bağlantı hızını izler. |
-| Kontroller | Duraklatma, 10 sn, 30 sn, 1 dk veya 5 dk atlama adımıyla geri ve ileri sarma, "Live" düğmesi. Çubuk gizliyken Sol ve Sağ sesi değiştirir. |
-| Tampon | Yavaş internet için daha büyük bir tampon: kanal daha yavaş başlar ama daha seyrek donar. |
-| Durdurma zamanlayıcısı | Kumanda veya fare etkinliği olmadan belirlenen süreden sonra oynatmayı durdurur. Bir dakika önce "Are you still watching?" diye sorar. |
-
-### Görüntü ve ses
-
-| Özellik | Ayrıntılar |
-|---|---|
-| TV modu | Box, 4K kanallar için TV'yi 4K'ya geçirebilir ve kare hızını da eşleştirebilir. Bu yalnızca box birden çok ekran modu bildirdiğinde çalışır. |
-| Video kod çözücü | Donanım (varsayılan) veya yazılım; bloklu veya siyah görüntülü kanallar için. |
-| Görüntü biçimi | Fit, Stretch, Zoom and crop, 16:9, 4:3. |
-| Ses çıkışı | **Standard**: box sesi çözer ve 5.1 ile 7.1'i stereoya indirger. **Direct**: Dolby ve DTS olduğu gibi alıcıya gider. |
+| Motorlar | Android: Media3 (ExoPlayer) ve VLC; Media3 bir biçimi oynatamadığında **Otomatik** VLC'ye geçer. Mac, Windows ve Linux: VLC. |
+| Parçalar | Ses parçası, altyazılar. Android ve Mac'te çözünürlük seçimi (bkz. [Bilinen sınırlamalar](#bilinen-sınırlamalar)). |
+| Tercih edilen ses dili | **Akıştaki gibi** veya 7 dilden biri. Yayında bu dilde bir ses parçası varsa oynatıcı onu seçer. Ses çevrilmez. |
+| Görüntü biçimi | Sığdır, Uzat, Yakınlaştır ve kırp, 16:9, 4:3. Biçim her kanal için ayrı saklanır. |
+| Kontroller | Duraklatma, geri ve ileri sarma, "Canlı" düğmesi. |
 | Ses seviyesi dengeleme | İsteğe bağlı. Ses yüksekliği tüm kanallarda aynı kalır. |
+| Durdurma zamanlayıcısı | Belirlenen süre etkinlik olmadığında oynatmayı durdurur (varsayılan olarak açık, 180 dakika). Bir dakika önce "Hâlâ izliyor musunuz?" diye sorar. |
 
-### Görünüm ve başlangıç
+### Görünüm ve diller
 
 | Özellik | Ayrıntılar |
 |---|---|
-| Ana ekran | Dört düzen: önizlemeli menü, ızgara (satır başına 6 ila 10 kanal), karolar, önce video. |
-| Renkler ve diller | Beş vurgu rengi. İngilizce, Rusça ve Ukraynaca. |
-| Başlangıç | Başlangıçta son kanalı oynat. **Start with the box**: uygulama box açıldıktan sonra açılır. Bunun için Android 10 ve üzeri "Display over other apps" izni ister. |
+| Ana ekran | Dört düzen: önizlemeli menü, ızgara, karolar, önce video. |
+| Paneller | **Yan panel boyutu**: Büyük, Standart veya Küçük. **Panel saydamlığı**: Opak, %25, %50 veya Saydam (varsayılan Opak). |
+| Diller | İngilizce, Rusça, Ukraynaca, Almanca, Fransızca, Türkçe ve İspanyolca; dört platformun hepsinde. İlk açılış her zaman İngilizcedir; dili **Ayarlar → Görünüm** bölümünden değiştirin. Çevirilerin bir kısmı bir yapay zekâ modeliyle yapılmıştır ve ana dili konuşanlar tarafından denetlenmemiştir. |
+| Renkler | Beş vurgu rengi. |
 
 ### Güncellemeler
 
 | Özellik | Ayrıntılar |
 |---|---|
-| Güncelleme denetimi | **Updates** ayar bölümü: kurulu sürüm, **Check for updates** düğmesi, **Check at start** anahtarı. |
-| Başlangıçta denetim | Varsayılan olarak açık. Uygulama başlangıçta GitHub'ı, günde en fazla bir kez denetler. Kapatabilirsiniz. |
-| Yeni sürüm | Tüm ekranların üzerinde bir pencere yeni sürümü, kısa sürüm notlarını ve dosya boyutunu gösterir. **Download update** dosyayı Android indirme yöneticisine verir. Dosya, indirme bildirimiyle birlikte **Downloads** klasörüne gider (Android 7–9: cihaz depolamasındaki uygulama klasörü). Sonra uygulama dosyayı denetler: boyut, sürümdeki SHA-256, paket adı, sürüm ve imzalama anahtarı. Denetim başarısız olursa uygulama dosyayı siler ve hatayı gösterir. **Remind later** pencereyi 24 saat gizler. **Open release page** sürümü tarayıcıda açar. |
-| Kurulum | Uygulama dosyayı indirir; kurmak için dosyaya dokunursunuz. İndirme bildirimini veya **Downloads** uygulamasını açın ve dosyaya dokunun. Uygulama hiçbir şey kurmaz ve yükleyiciyi kendisi açmaz. Android, dosyayı açan uygulamadan (örneğin Files veya Downloads) kuruluma izin vermenizi bir kez isteyebilir. Downloads uygulaması olmayan bir TV box üzerinde dosyayı bir dosya yöneticisinde açın. |
-| Verileriniz | Oynatma listeleri, favoriler, son kanallar, ayarlar ve kamera ayarları korunur. Bu, paket adı ve imzalama anahtarı aynı kaldığı için çalışır. |
+| Güncelleme denetimi | **Ayarlar → Güncellemeler**: kurulu sürüm, **Güncellemeleri denetle** düğmesi, denetim sıklığı: **Açılışta**, **Her gün**, **Her hafta** veya **Kapalı**. Varsayılan **Her gün**. |
+| Android | Bir pencere yeni sürümü, kısa sürüm notlarını ve dosya boyutunu gösterir. **Güncellemeyi indir** dosyayı Android indirme yöneticisine verir; dosya **Downloads** klasörüne gider. Sonra uygulama dosyayı denetler: boyut, sürümdeki SHA-256, paket adı, sürüm ve imzalama anahtarı. Kurmak için dosyaya siz dokunursunuz; uygulama hiçbir şey kurmaz. Oynatma listeleri, favoriler ve ayarlar korunur. |
+| Mac, Windows, Linux | Windows ve Linux: bir pencere **Sürüm sayfasını aç** veya **Daha sonra hatırlat** seçeneklerini sunar. Mac: **Sürüm sayfasını aç** veya **Daha sonra**. Yeni dosyayı kendiniz indirir ve kurarsınız. |
 
-### Kameralar (Episode IPTV cam)
+## Kamera penceresi
 
-Aşağıdaki [Kamera penceresi](#kamera-penceresi-episode-iptv-cam) bölümüne bakın.
+Kamera penceresi dört platformda da uygulamanın içindedir. Varsayılan olarak **açıktır**. Kapatmak için **Ayarlar → Kameralar** bölümündeki **Güvenlik kamerası** anahtarını kullanın. Kapalıyken oynatıcı çubuğundaki **Kamera** düğmesi gizlenir.
 
-### Mac
-
-Episode IPTV for Mac daha basit bir oynatıcıdır: dosyadan veya bağlantıdan oynatma listeleri, gruplar, arama, favoriler, XMLTV rehberi, ses parçaları, tam ekran ve klavye kontrolü. Arşivi ve kamera penceresi yoktur. Ayrıntılar: [`mac/README.md`](mac/README.md).
-
-## Kamera penceresi (Episode IPTV cam)
-
-`Episode IPTV cam` sürümü IP kameralar ve video kayıt cihazları için bir pencere ekler. Normal `Episode IPTV` sürümünde kamera kodu yoktur.
+<p align="center">
+  <img src="docs/screenshots/etv13-mac-camera.png" alt="Mac'te Episode IPTV: kanalın üzerinde kamera penceresi (test görüntüsü)" width="760">
+</p>
 
 | Özellik | Ayrıntılar |
 |---|---|
-| Kamera penceresi | Oynatıcı çubuğundaki **Camera** düğmesi, kanalın üzerinde küçük bir pencere açar. Kanal oynatılmaya devam eder. |
-| Yer değiştirme | Pencereye tıklayın veya **Camera** düğmesini basılı tutun: kamera tam ekrana, kanal küçük pencereye geçer. **Back** kanalı tam ekrana döndürür. |
-| Pencere düğmeleri | Önceki / sonraki kamera, yer değiştirme, pencere boyutu (küçük, orta, büyük), pencere konumu (dört köşe), kapat. |
-| Cihazlar | **Hikvision** ve **Dahua** kayıt cihazları ve kameraları veya **Own link**. |
+| Kamera penceresi | Oynatıcı çubuğundaki **Kamera** düğmesi, kanalın üzerinde küçük bir pencere açar. Kanal oynatılmaya devam eder. |
+| Yer değiştirme | Kamera ile kanalın yerini değiştirin: kamera tam ekrana, kanal küçük pencereye geçer. |
+| Pencere düğmeleri | Önceki / sonraki kamera, yer değiştirme, pencere boyutu (üç boyut), pencere konumu (dört köşe), kapat. |
+| Cihazlar | **Hikvision** ve **Dahua** kayıt cihazları ve kameraları veya **Özel bağlantı** (`rtsp://…`). |
 | Kayıt cihazı adresi | Kayıt cihazının adresi ve portu, örneğin `192.0.2.10`. Port yoksa uygulama 554 kullanır. |
-| Kamera numaraları | Bir metin alanı, örneğin `1-4` veya `1,2,5`. Boş olması `1-4` demektir. 1 ile 64 arasındaki numaralar. |
-| Akış yolları | Hikvision: `/Streaming/Channels/N01` (ana akış) ve `/Streaming/Channels/N02` (alt akış). Dahua: `/cam/realmonitor?channel=N&subtype=0` (ana) ve `subtype=1` (alt). |
-| Kendi bağlantılarınız | `rtsp://…` bağlantıları, kamera başına bir tane; boşluk, yeni satır veya virgülle ayrılır. |
-| Giriş | Kayıt cihazının tüm kameraları için tek kullanıcı adı ve tek parola. Bunları kendiniz girersiniz. |
-| Ana akış / alt akış | Küçük pencere yazılımla kod çözülen hafif alt akışı kullanır; böylece donanım kod çözücü kanalda kalır. **Sharp picture in full screen** (varsayılan olarak kapalı), kamera tam ekrandayken ana akışı kullanır. |
-| Bağlantı | LibVLC üzerinden TCP üzerinde RTSP, sessiz. Kamera yanıt vermezse uygulama her 5 saniyede bir yeniden dener. Pencere kapandığında veya uygulama arka plana geçtiğinde akış durur. |
-| Test | **Settings → Cameras** içindeki **Test**, alanları kaydeder ve ilk kamerayı bir önizlemede gösterir. |
-| Bilgisayardan veya telefondan giriş | **Show address**, box üzerinde yalnızca yerel ağınızda küçük bir web sayfası başlatır. Adresi aynı ağdaki bir tarayıcıda açın ve alanları orada doldurun. Adreste rastgele bir kod vardır. Sayfa kayıtlı parolayı asla göstermez. **Close** düğmesine bastığınızda, 20 dakika sonra veya uygulama arka plana geçtiğinde durur. Sayfa, ağınızın içinde düz HTTP kullanır. |
-| Parola nerede | Box üzerindeki uygulamanın özel ayarlarında. **Şifrelenmemiştir**. Bu uygulama için Android yedeklemesi kapalıdır, bu nedenle parola bulut yedeğine gitmez. |
+| Ana akış / alt akış | Küçük pencere alt akışı kullanır. **Tam ekranda net görüntü** (varsayılan olarak kapalı), kamera tam ekrandayken ana akışı kullanır. |
+| Bağlantı | TCP üzerinden RTSP. **Ses yok**: kamera penceresi ses oynatmaz. |
+| Giriş | Kendiniz girdiğiniz tek bir kullanıcı adı ve tek bir parola. Bunlar cihazda saklanır ve **şifrelenmez**. |
+| Bilgisayardan veya telefondan giriş (yalnızca Android) | **Adresi göster**, box üzerinde yalnızca yerel ağınızda küçük bir web sayfası başlatır. Ağınızın içinde düz HTTP kullanır; kapattığınızda, 20 dakika sonra veya uygulama arka plana geçtiğinde durur. Mac, Windows ve Linux'ta alanları Ayarlar'da yazarsınız. |
 
-## APK'yı kurma
+## Kurulum
 
-1. `Episode-IPTV.apk` (veya `Episode-IPTV-cam.apk`) dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin.
+### Android
+
+1. `Episode-IPTV-cam.apk` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin.
 2. Dosyayı bir USB belleğe kopyalayın veya doğrudan cihazda indirin.
-3. Dosya yöneticiniz veya tarayıcınız için **unknown sources** kaynaklarından kurulumlara izin verin. Android 8 ve üzerinde dosyayı açtığınızda Android bunu ister. Bu anahtarın adı cihazdan cihaza değişir.
-4. Dosyayı bir dosya yöneticisiyle açın ve **Install** düğmesine basın.
-5. **Google Play Protect**, mağaza dışından kurulan uygulamalar için uyarı gösterebilir. Uyarıyı okuyun. Uyarı yine de çıkıyorsa ve dosya bu sürüm sayfasından aldığınız, güvendiğiniz kendi dosyanızsa **More details** düğmesine, sonra **Install anyway** düğmesine basın. Play Protect'i kapatmayın.
-6. **Episode IPTV** uygulamasını açın. İlk ekranda **Add playlist** seçeneğini seçin.
-7. Oynatma listenizi ekleyin: **From a file**, **From a link** veya **From a phone** (QR kodunu telefon kamerasıyla tarayın).
-8. Bir kanal seçin ve **OK** düğmesine basın. Tam ekran için tekrar **OK** düğmesine basın.
+3. Dosya yöneticiniz veya tarayıcınız için **bilinmeyen kaynaklardan** kurulumlara izin verin. Android 8 ve üzerinde dosyayı açtığınızda Android bunu ister.
+4. Dosyayı bir dosya yöneticisiyle açın ve **Yükle** düğmesine basın.
+5. **Google Play Protect**, mağaza dışından kurulan uygulamalar için uyarı gösterebilir. Uyarı bu sürüm sayfasından aldığınız kendi dosyanız için çıkarsa **Daha fazla ayrıntı** düğmesine, sonra **Yine de yükle** düğmesine basın. Play Protect'i kapatmayın.
+6. **Episode IPTV** uygulamasını açın. İlk ekranda **Oynatma listesi ekle** seçeneğini seçin: **Dosyadan**, **Bağlantıdan** veya **Telefondan** (QR kodunu tarayın).
+7. Bir kanal seçin ve **OK** düğmesine basın. Tam ekran için tekrar **OK** düğmesine basın.
 
-**Güncelleme.** Uygulamada **Settings → Updates** bölümünü kullanın veya yeni APK'yı eskisinin üzerine kurun. Aynı sürümü kurun: `Episode-IPTV.apk` dosyasını `Episode IPTV` (veya eski `ETV`) üzerine, `Episode-IPTV-cam.apk` dosyasını `Episode IPTV cam` (veya eski `ETV cam`) üzerine. Verileriniz korunur. İki sürüm, ayrı verileri olan ayrı uygulamalardır: oynatma listelerini veya ayarları paylaşmazlar.
+**1.2 sürümünden güncelleme.** Kameralı 1.2 sürümü (`Episode IPTV cam`, paket `dev.tv.app.cam`) yerinde güncellenir: **Ayarlar → Güncellemeler** bölümünü kullanın veya `Episode-IPTV-cam.apk` dosyasını eskisinin üzerine kurun. Verileriniz korunur. Güncellemeden sonra ekrandaki ad "Episode IPTV" olur. Kamerasız uygulama (`dev.tv.app`) ayrı bir uygulamadır: [Dosyaları indirme](#dosyaları-indirme) bölümündeki nota bakın.
 
-**İmzalama.** APK bir debug anahtarıyla imzalanmıştır; bu anahtar v1.0 ve v1.1 ile aynıdır. Bir uygulama mağazası için değil, kendi cihazınız için yapılmıştır. Anahtar aynı olduğundan yeni sürüm eskisinin üzerine kurulur ve verilerinizi korur.
+**İmzalama.** APK bir debug anahtarıyla imzalanmıştır; bu anahtar önceki sürümlerle aynıdır. Bir uygulama mağazası için değil, kendi cihazınız için yapılmıştır.
 
-### Bilgisayarla kurma (ADB)
+Bilgisayarla kurma (ADB):
 
 ```
 adb connect <box-address>:5555
-adb install -r Episode-IPTV.apk
+adb install -r Episode-IPTV-cam.apk
 ```
+
+### Mac
+
+1. `Episode-IPTV-for-Mac-1.3.0.dmg` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
+2. **Episode IPTV for Mac** uygulamasını **Applications** klasörüne sürükleyin.
+3. İlk açılışta macOS, tanımlanmamış bir geliştirici hakkında uyarır. Uygulamaya sağ tıklayıp **Aç** seçeneğini seçin veya **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açıp **Yine de Aç** seçeneğini seçin.
+4. Oynatma listenizi bir dosyadan veya bir bağlantıdan ekleyin.
+
+Daha fazlası: [`mac/README.tr.md`](mac/README.tr.md).
+
+### Windows
+
+1. [videolan.org](https://www.videolan.org/vlc/) adresinden VLC 3.0'ı (64 bit) kurun. Oynatıcının buna ihtiyacı vardır; `.msi` dosyasında yer almaz.
+2. `episode-iptv-1.3.0-x64.msi` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
+3. SmartScreen "Windows bilgisayarınızı korudu" iletisini gösterirse **Ek bilgi**, sonra **Yine de çalıştır** seçeneğini seçin.
+4. Episode IPTV'yi **Başlat → Episode Lab → Episode IPTV** yoluyla veya masaüstü kısayoluyla açın ve oynatma listenizi ekleyin.
+
+### Linux
+
+1. `episode-iptv_1.3.0-1_amd64.deb` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin.
+2. apt ile kurun: `sudo apt install ./episode-iptv_1.3.0-1_amd64.deb`. apt ayrıca libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar.
+3. Episode IPTV'yi uygulama menüsünden açın ve oynatma listenizi ekleyin.
 
 ## Gereksinimler
 
-- **Android 7.0 veya daha yeni** (API 24). Uygulama Android 15'i (API 35) hedefler.
-- **ARM işlemci**: 32 bit (`armeabi-v7a`) veya 64 bit (`arm64-v8a`). Tek APK ikisini de içerir. x86 cihazlara **kurulmaz**.
-- TV box cihazlarında test edildi: Amlogic S905W2 (Android 11), Allwinner H618 (Android 12), Allwinner H6 (Android 9).
-- Mac: macOS 13 Ventura veya daha yeni, bkz. [`mac/README.md`](mac/README.md).
+| Platform | Gereksinimler |
+|---|---|
+| Android | Android 7.0 veya daha yeni (API 24); uygulama Android 15'i (API 35) hedefler. ARM işlemci: 32 bit (`armeabi-v7a`) veya 64 bit (`arm64-v8a`), ikisi tek APK içinde. x86 cihazlara **kurulmaz**. |
+| Mac | macOS 13 Ventura veya daha yeni. Intel veya Apple Silicon. |
+| Windows | Windows 10 veya 11, 64 bit (x64). videolan.org adresinden VLC 3.0 (64 bit). |
+| Linux | x86-64, apt'li Debian tabanlı bir sistem (Ubuntu, Debian). libvlc5, vlc-plugin-base ve ffmpeg paketleri. Yalnızca Ubuntu 26.04 üzerinde denenmiştir. |
+
+## Platform farklılıkları
+
+Dört uygulama ekranları ve işlevlerin çoğunu paylaşır. Farklar şunlardır:
+
+| İşlev | Android | Mac | Windows | Linux |
+|---|---|---|---|---|
+| Motorlar | Media3 ve VLC | VLC | VLC | VLC |
+| Telefondan oynatma listesi (QR kodu) | var | yok | yok | yok |
+| Telefondan veya bilgisayardan kamera kurulumu (web sayfası) | var | yok | yok | yok |
+| Oynatıcıda çözünürlük seçimi | var | var | yok (bkz. Bilinen sınırlamalar) | yok (bkz. Bilinen sınırlamalar) |
+| Donanım / yazılım kod çözme seçimi | var | var | var | yok (yazılım kod çözme) |
+| Ses çıkışı (standart / doğrudan alıcıya), TV ekran modu | var | yok | yok | yok |
+| Güncelleme | APK'yı indirir; kurulumu siz yaparsınız | sürüm sayfasını açar | sürüm sayfasını açar | sürüm sayfasını açar |
+| Kontrol | kumanda, hava faresi, dokunmatik | klavye ve fare, menü çubuğu | klavye ve fare | klavye ve fare |
+
+## Bilinen sınırlamalar
+
+- Son MSI, deb ve DMG dosyaları çalıştırılmadı. Aynı koddan deneme derlemeleri çalıştırıldı.
+- Uygulama içinden 1.2 sürümünden güncelleme hiçbir platformda çalıştırılmadı.
+- Windows: ses, donanım kod çözme ve Windows ile başlatma denetlenmedi. Windows'ta yalnızca İngilizce arayüz denetlendi.
+- Windows ve Linux: oynatıcı menüsündeki (kontrol çubuğundaki dişli) **Çözünürlük** öğesi boş bir liste açar; çözünürlük seçimi henüz yoktur. Video oynatılmaya devam eder.
+- Linux: yalnızca Ubuntu 26.04 üzerinde denenmiştir.
+- Arşiv (catch-up), Mac, Windows ve Linux'ta gerçek kanallarla denetlenmedi.
+- Kamera penceresinde ses yoktur.
+- Arayüz çevirileri ekranda yalnızca kısmen denetlendi.
 
 ## Oynatma listesi mi lazım?
 
@@ -170,42 +224,54 @@ Uygulamanın kendi oynatma listesi yoktur. Ücretsiz deneme süresi sunan bir oy
 
 ## Ekran görüntüleri
 
-Uygulama kendi kanallarını göstermez. Ekran görüntüleri 1.1 sürümünü gösterir (eski ad ETV).
+Uygulama kendi kanallarını göstermez. Ekran görüntüleri herkese açık test yayınlarını kullanır.
+
+| Mac: Ayarlar, Görünüm | Linux (Ubuntu) | Windows 10 |
+|---|---|---|
+| ![Mac'te Episode IPTV: Ayarlar, Görünüm: dil, ana ekran, panel boyutu ve saydamlığı](docs/screenshots/etv13-mac-settings-language.jpg) | ![Linux'ta (Ubuntu) Episode IPTV: bir kanal oynatılıyor](docs/screenshots/etv13-linux-player.png) | ![Windows 10'da Episode IPTV: bir kanal oynatılıyor](docs/screenshots/etv13-windows-player.jpg) |
+
+Android ayar bölümleri (önceki sürüm):
 
 <p align="center">
-  <img src="docs/screenshots/etv-menu.png" alt="Episode IPTV Player ana menüsü: Channels, Favourites, Recent, TV guide, Archive, Search, Playlists, Settings" width="260">
+  <img src="docs/screenshots/etv-settings.png" alt="Bir Android TV box üzerinde Episode IPTV ayarları: Look, Player, Picture, Sound, Playlists and guide, Timer and start-up, Cameras" width="760">
 </p>
-<p align="center">
-  <img src="docs/screenshots/etv-player-bar.png" alt="Episode IPTV Player çubuğu: liste, canlı, arşiv, TV rehberi, önceki, geri sarma, duraklatma, ileri sarma, sonraki, favori, kamera, ayarlar, durdurma" width="760">
-</p>
+
+Ekran görüntülerindeki demo video: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.
 
 ## Kaynaktan derleme
 
-JDK 17 ve Android SDK (platform 35) gerekir.
+**Android.** JDK 17 ve Android SDK (platform 35) gerekir.
 
 ```
 ./gradlew test                  # unit tests
-./gradlew assembleV1Release     # Episode IPTV
-./gradlew assembleV1cRelease    # Episode IPTV cam
+./gradlew assembleV1cRelease    # Episode IPTV (Episode-IPTV-cam.apk)
 ```
 
-APK dosyaları `app/build/outputs/apk/` içinde oluşur. İndirmeden sonra `gradlew` çalıştırılabilir değilse önce `chmod +x gradlew` komutunu çalıştırın.
+APK dosyaları `app/build/outputs/apk/` içinde oluşur. İndirmeden sonra `gradlew` çalıştırılabilir değilse önce `chmod +x gradlew` komutunu çalıştırın. `v1` derlemesi (paket `dev.tv.app`, kamerasız) kodda hâlâ durur ama artık yayımlanmaz.
 
 | Derleme | Paket | Başlatıcıdaki ad |
 |---|---|---|
-| `v1` | `dev.tv.app` | Episode IPTV |
-| `v1c` | `dev.tv.app.cam` | Episode IPTV cam |
+| `v1c` | `dev.tv.app.cam` | Episode IPTV |
+| `v1` (yayımlanmaz) | `dev.tv.app` | Episode IPTV |
+
+**Windows ve Linux.** Kod `desktop/` içindedir (Kotlin, Compose Multiplatform, vlcj). JDK 17 gerekir. Hedef sistemde derleyin:
+
+```
+cd desktop
+./gradlew packageReleaseDeb     # Linux: .deb (needs dpkg-deb)
+gradlew.bat packageReleaseMsi   # Windows: .msi
+```
+
+**Mac.** Bkz. [`mac/README.tr.md`](mac/README.tr.md).
 
 ## Gizlilik
 
-- Hesap yok, analiz yok, geliştiricinin sunucusu yok.
-- Uygulama, eklediğiniz oynatma listesi, rehber ve logo adreslerine ve (cam sürümü) girdiğiniz kamera adreslerine bağlanır.
-- **Güncellemeler:** Uygulama güncellemeleri denetlerken `api.github.com` adresine bağlanır. Bu denetim başlangıçta **varsayılan olarak açıktır** (günde en fazla bir kez) ve **Settings → Updates** içinden kapatabilirsiniz. **Download update** düğmesine bastığınızda Android indirme yöneticisi dosyayı `github.com` ve dosya sunucusundan **Downloads** klasörüne kaydeder. Uygulama dosyayı yalnızca denetlemek için okur ve kurmaz. Uygulama hiçbir tanımlayıcı göndermez. Yalnızca uygulama sürümünü içeren `User-Agent` başlığını gönderir, örneğin `EpisodeIPTV/v1.2`. GitHub, her web sunucusu gibi IP adresinizi görür.
-- **From a phone** ve **Enter from a computer or phone**, bu ekran açıkken yalnızca yerel ağınızda küçük bir web sayfası başlatır.
-- Oynatma listeleri, favoriler ve ayarlar cihazınızda kalır.
+Hesap yok, analiz yok, geliştiricinin sunucusu yok. Uygulama, eklediğiniz oynatma listesi, rehber, logo ve kamera adreslerine ve güncelleme denetimi için `api.github.com` adresine bağlanır. Ayrıntılar: [PRIVACY.tr.md](PRIVACY.tr.md).
 
 ## Lisans
 
 [Mozilla Public License 2.0](LICENSE). Bu projenin dosyalarını değiştirirseniz değiştirilen dosyalar MPL 2.0 altında kalır ve telif hakkı bildirimlerini korursunuz. © 2026 Episode Lab.
 
 > **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
+>
+> Bu çeviri ile İngilizce metin arasında fark olursa İngilizce metin geçerlidir.
