@@ -38,6 +38,8 @@ import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -51,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.launch
+import dev.tv.app.AppState
 import dev.tv.app.R
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -229,3 +232,13 @@ fun Bar(part: Float, modifier: Modifier, color: Color = LocalAccent.current, bac
 
 @Composable
 fun FocusRequester.grab(key: Any? = Unit) = LaunchedEffect(key) { withFrameNanos { }; runCatching { requestFocus() } }
+
+private val menuScales = floatArrayOf(1f, 0.85f, 0.72f)
+
+/** Боковые панели плеера в выбранном размере: меняется плотность, поэтому отступы, значки и текст уменьшаются вместе. */
+@Composable
+fun MenuScale(app: AppState, content: @Composable () -> Unit) {
+    val d = LocalDensity.current
+    val k = menuScales[app.settings.menuSize.coerceIn(menuScales.indices)]
+    CompositionLocalProvider(LocalDensity provides Density(d.density * k, d.fontScale), content = content)
+}

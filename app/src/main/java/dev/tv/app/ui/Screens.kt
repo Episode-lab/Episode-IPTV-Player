@@ -409,6 +409,7 @@ fun SettingsScreen(app: AppState) {
                         item { Line(L.language()) { Lang.entries.forEach { l -> Chip(l.title, lang == l) { app.setLanguage(l) } } } }
                         item { Line(L.layoutName()) { for (l in HomeLayout.entries) Chip(layoutTitle(l), s.layout == l) { app.update { it.copy(layout = l) } } } }
                         if (s.layout == HomeLayout.GRID) item { Line(L.gridCols()) { for (n in listOf(6, 7, 8, 9, 10)) Chip("$n", s.gridCols == n) { app.update { it.copy(gridCols = n) } } } }
+                        item { Line(L.menuSize(), L.menuSizeSub()) { listOf(L.sizeNormal(), L.sizeSmaller(), L.sizeSmallest()).forEachIndexed { i, t -> Chip(t, s.menuSize.coerceIn(0, 2) == i) { app.update { it.copy(menuSize = i) } } } } }
                         item { Line(L.accentName()) { Accents.forEachIndexed { i, c -> Press({ app.update { it.copy(accent = i) } }, Modifier.size(42.dp), shape = CircleShape, idle = Surface2) { Box(Modifier.align(Alignment.Center).size(if (s.accent == i) 32.dp else 22.dp).background(c, CircleShape)) { if (s.accent == i) Icon(Icons.Rounded.Check, null, Modifier.align(Alignment.Center), Ink) } } } } }
                     }
                     1 -> {

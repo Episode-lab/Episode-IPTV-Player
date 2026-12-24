@@ -131,8 +131,8 @@ fun PlayerScreen(app: AppState, home: Boolean) {
 
         app.cam.Controls(bar && !app.panelOpen && sheet == null)
         AnimatedVisibility(bar && !app.panelOpen, enter = fadeIn(), exit = fadeOut()) { Controls(app, home, playBtn) { sheet = it; poke++ } }
-        sheet?.let { s -> key(s) { Options(app, s, { sheet = it }) { sheet = null; show() } } }
-        if (app.panelOpen) SidePanel(app) { app.panelOpen = false }
+        sheet?.let { s -> key(s) { MenuScale(app) { Options(app, s, { sheet = it }) { sheet = null; show() } } } }
+        if (app.panelOpen) MenuScale(app) { SidePanel(app) { app.panelOpen = false } }
     }
 }
 

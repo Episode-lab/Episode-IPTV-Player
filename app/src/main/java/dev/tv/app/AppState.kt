@@ -87,6 +87,8 @@ data class Settings(
     val level: Boolean = true,
     /** Проверять обновление на GitHub при запуске, не чаще раза в сутки. Новый ключ v1.2: у старых установок его нет, берётся true. */
     val autoUpdate: Boolean = true,
+    /** Размер боковых панелей плеера (каналы и настройки): 0 — обычный, 1 — меньше, 2 — ещё меньше. */
+    val menuSize: Int = 0,
 )
 
 /**
@@ -97,7 +99,7 @@ internal fun loadSettings(prefs: android.content.SharedPreferences): Settings {
     fun <E : Enum<E>> enum(key: String, def: E): E = runCatching { def.javaClass.enumConstants!!.first { it.name == prefs.getString(key, null) } }.getOrDefault(def)
     return Settings().let { d -> Settings(enum("layout", d.layout), prefs.getInt("accent", 0), prefs.getBoolean("startLast", false), prefs.getBoolean("hideAdult", true),
         enum("engine", d.engine), prefs.getInt("buffer", d.bufferSec), prefs.getString("audioLang", "")!!, enum("aspect", d.aspect),
-        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), prefs.getBoolean("autoUpdate", d.autoUpdate)) }
+        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), prefs.getBoolean("autoUpdate", d.autoUpdate), prefs.getInt("menuSize", 0)) }
 }
 
 sealed interface Screen {
@@ -389,7 +391,7 @@ class AppState(private val ctx: Context) {
         if (old.layout != s.layout) panelOpen = false
         prefs.edit().putString("layout", s.layout.name).putInt("accent", s.accent).putBoolean("startLast", s.startLast).putBoolean("hideAdult", s.hideAdult)
             .putString("engine", s.engine.name).putInt("buffer", s.bufferSec).putString("audioLang", s.audioLang).putString("aspect", s.aspect.name)
-            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).putBoolean("autoUpdate", s.autoUpdate).apply()
+            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).putBoolean("autoUpdate", s.autoUpdate).putInt("menuSize", s.menuSize).apply()
         if (old.engine != s.engine || old.bufferSec != s.bufferSec || old.audioLang != s.audioLang || old.pcm != s.pcm || old.softVideo != s.softVideo || old.level != s.level) player.rebuild()
         if (old.aspect != s.aspect) player.applyAspect()
         if (old.epgUrl != s.epgUrl) updateEpg(force = true)
