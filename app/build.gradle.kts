@@ -40,7 +40,7 @@ android {
     productFlavors {
         // Название для пользователя меняется, идентификатор пакета — нет (иначе обновление не встанет поверх старой версии).
         create("v1") { dimension = "kind"; resValue("string", "app_name", "Episode IPTV") }
-        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.3c"; resValue("string", "app_name", "Episode IPTV") }
+        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; resValue("string", "app_name", "Episode IPTV") }
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
