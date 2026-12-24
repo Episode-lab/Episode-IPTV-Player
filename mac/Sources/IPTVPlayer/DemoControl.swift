@@ -4,7 +4,7 @@ import AppKit
 
 /// Только в демо-режиме (IPTV_DEMO=1): управление по сценарию для скриншотов, без мыши и фокуса окна.
 /// Команда — строка в уведомлении local.iptvplayer.demo.command, например:
-/// `go settings`, `section 3`, `layout grid`, `play 2`, `prev`, `key 51`, `aspect zoom`, `menusize 2`, `alpha 3`, `updfreq weekly`, `group Кино`, `sheet menu`, `link <url> <name>`, `shot 01-home`, `frame 01-video`.
+/// `go settings`, `section 3`, `layout grid`, `play 2`, `prev`, `key 51`, `aspect zoom`, `menusize 2`, `alpha 3`, `updfreq weekly`, `group Кино`, `sheet menu`, `link <url> <name>`, `cam toggle|swap|next|prev|size|corner|close`, `camlinks <url> <url>…`, `camkind 0|1|2`, `camframe <имя>`, `camstate`, `screen <имя>`, `burst <имя> <кадров> <мс>`, `camon on|off`, `shot 01-home`, `frame 01-video`.
 /// Снимок окна не содержит видео: его кадр сохраняет команда `frame`. Файлы сохраняются в IPTV_SHOT_DIR (по умолчанию — «Рабочий стол»).
 @MainActor
 enum DemoControl {
@@ -40,6 +40,7 @@ enum DemoControl {
         guard let cmd = parts.first else { return }
         let arg = parts.count > 1 ? parts[1] : ""
         let engine = state.engine
+        NSLog("demo: %@", cmd)
         switch cmd {
         case "go":
             switch arg {
@@ -93,7 +94,41 @@ enum DemoControl {
         case "link":
             let a = arg.split(separator: " ", maxSplits: 1).map(String.init)
             state.addFromUI { await state.addLink(a.first ?? "", name: a.count > 1 ? a[1] : "") }
+        case "cam":
+            let cam = state.cam
+            switch arg {
+            case "toggle": cam.toggle(state)
+            case "swap": cam.swap()
+            case "next": cam.step(1)
+            case "prev": cam.step(-1)
+            case "size": cam.nextSize()
+            case "corner": cam.nextCorner()
+            case "close": cam.close()
+            default: break
+            }
+        case "camlinks":
+            // проверка без камеры: «свои ссылки» на тестовые потоки
+            state.cam.kind = Cam.own
+            state.cam.save(host: "", user: "", pass: "", cams: "", links: arg)
+        case "camframe": state.cam.saveFrame(to: folder.appendingPathComponent((arg.isEmpty ? "cam-frame" : arg) + ".png").path)
+        case "camstate":
+            // состояние окна камеры для проверки без экрана
+            let c = state.cam
+            NSLog("cam: shown=%d swapped=%d closing=%d label=%d state=%@ views=%d hidden=%d screen=%@",
+                  c.shown ? 1 : 0, c.swapped ? 1 : 0, c.closing ? 1 : 0, c.label, c.state, c.container.subviews.count,
+                  c.container.isHidden ? 1 : 0, String(describing: state.screen))
+            NSLog("cam: order %@", order(state.engine.videoView, c.container))
+        case "camkind": if let k = Int(arg) { state.cam.kind = min(2, max(0, k)) }
+        case "camon": state.update { $0.camOn = arg != "off" }
         case "shot": shot(arg.isEmpty ? "episode-iptv" : arg)
+        case "screen": screen(arg.isEmpty ? "episode-iptv" : arg)
+        case "burst":
+            // `burst <имя> <кадров> <мс>`: серия снимков окна с видео, например на обмен и закрытие камеры
+            let a = arg.split(separator: " ").map(String.init)
+            let name = a.first ?? "burst", n = a.count > 1 ? Int(a[1]) ?? 10 : 10, ms = a.count > 2 ? Int(a[2]) ?? 50 : 50
+            for i in 0..<n {
+                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(i * ms)) { screen(String(format: "%@-%02d", name, i)) }
+            }
         case "frame": engine.saveFrame(to: folder.appendingPathComponent((arg.isEmpty ? "frame" : arg) + ".png").path)
         default: break
         }
@@ -105,6 +140,32 @@ enum DemoControl {
               let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
         view.cacheDisplay(in: view.bounds, to: rep)
         guard let png = rep.representation(using: .png, properties: [:]) else { return }
+        try? png.write(to: folder.appendingPathComponent(name + ".png"))
+    }
+
+    /// Какой вид выше на экране и где они: «channel 0,0 1280x760 | camera … | camera above».
+    private static func order(_ a: NSView, _ b: NSView) -> String {
+        func chain(_ v: NSView) -> [NSView] { var out: [NSView] = []; var x: NSView? = v; while let y = x { out.append(y); x = y.superview }; return out }
+        let ca = chain(a), cb = chain(b)
+        func rect(_ v: NSView) -> String {
+            guard v.window != nil else { return "no window" }
+            let r = v.convert(v.bounds, to: nil)
+            return "\(Int(r.minX)),\(Int(r.minY)) \(Int(r.width))x\(Int(r.height))\(v.isHiddenOrHasHiddenAncestor ? " hidden" : "")"
+        }
+        var rel = "no common parent"
+        if let common = ca.first(where: { x in cb.contains { $0 === x } }),
+           let ia = ca.firstIndex(where: { $0 === common }), let ib = cb.firstIndex(where: { $0 === common }), ia > 0, ib > 0 {
+            let sa = common.subviews.firstIndex { $0 === ca[ia - 1] } ?? -1, sb = common.subviews.firstIndex { $0 === cb[ib - 1] } ?? -1
+            rel = sb > sa ? "camera above" : "channel above"
+        }
+        return "channel \(rect(a)) | camera \(rect(b)) | \(rel)"
+    }
+
+    /// Снимок окна вместе с видео (так его видит экран). Своё окно приложение снимает без разрешения на запись экрана.
+    private static func screen(_ name: String) {
+        guard let w = NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain }),
+              let img = CGWindowListCreateImage(.null, .optionIncludingWindow, CGWindowID(w.windowNumber), [.boundsIgnoreFraming, .bestResolution]) else { return }
+        guard let png = NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:]) else { return }
         try? png.write(to: folder.appendingPathComponent(name + ".png"))
     }
 

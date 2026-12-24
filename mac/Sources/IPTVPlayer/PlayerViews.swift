@@ -23,6 +23,9 @@ struct PlayerScreen: View {
                 VStack { HStack { Spacer(); Txt(state.digits, 54, .textMain, .bold).padding(30) }; Spacer() }
                     .allowsHitTesting(false)
             }
+            if state.settings.camOn {
+                CamControls(bar: state.bar && !state.panelOpen && state.sheet == nil, alpha: state.settings.panelOpacity)
+            }
             if state.bar && !state.panelOpen {
                 PlayerControls(home: home).transition(.opacity)
             }
@@ -84,6 +87,7 @@ private struct Pill: View {
 private struct PlayerControls: View {
     @EnvironmentObject var state: AppState
     @EnvironmentObject var engine: PlayerEngine
+    @EnvironmentObject var cam: Cam
     @Environment(\.accent) private var accent
     let home: Bool
 
@@ -172,6 +176,9 @@ private struct PlayerControls: View {
             HStack(spacing: 0) {
                 Spacer(minLength: 0)
                 VolumeControl()
+                if state.settings.camOn {
+                    Ctl(icon: "video.fill", label: tr("Камера"), tint: cam.shown && !cam.closing ? accent : .textMain) { cam.toggle(state) }
+                }
                 Ctl(icon: fav ? "star.fill" : "star", label: tr("В избр."), tint: fav ? accent : .textMain, help: "⌘D") {
                     if let ch { state.toggleFavorite(ch) }
                 }

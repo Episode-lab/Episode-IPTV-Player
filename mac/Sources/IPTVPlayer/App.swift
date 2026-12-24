@@ -18,6 +18,7 @@ struct IPTVApp: App {
                 .environmentObject(state)
                 .environmentObject(state.epg)
                 .environmentObject(state.engine)
+                .environmentObject(state.cam)
                 .frame(minWidth: 960, minHeight: 600)
                 .task {
                     state.start()

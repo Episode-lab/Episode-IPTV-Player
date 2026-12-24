@@ -5,15 +5,22 @@ import VLCKit
 /// Корень окна: видео одним слоем снизу, экраны поверх (как Root в Android).
 struct ContentView: View {
     @EnvironmentObject var state: AppState
+    @EnvironmentObject var cam: Cam
 
     var body: some View {
         let scr = state.screen
         let noList = state.ready && state.sources.isEmpty
         let preview = scr == .home && !noList && (state.settings.layout == .menu || state.settings.layout == .tiles)
         let bare = state.bare && !noList
+        // камера — только на экранах с видео на всё окно; после обмена канал уходит в маленькое окно
+        let camera = bare && cam.shown && state.settings.camOn
+        let swapped = camera && cam.swapped
         ZStack(alignment: .topLeading) {
             if bare { Color.black } else { AppBackground() }
-            if state.current != nil { VideoLayer(preview: preview) }
+            ZStack(alignment: .topLeading) {
+                if state.current != nil { VideoLayer(preview: preview, mini: swapped).zIndex(swapped ? 1 : 0) }
+                if camera { CamLayer(alpha: state.settings.panelOpacity, top: state.isFullscreen ? 12 : 30).zIndex(swapped ? 0 : 1) }
+            }
             if !bare && !preview { AppBackground().opacity(0.97) }
             Group {
                 if !state.ready {
@@ -101,11 +108,14 @@ struct PreviewRectKey: PreferenceKey {
 private struct VideoLayer: View {
     @EnvironmentObject var state: AppState
     @EnvironmentObject var engine: PlayerEngine
+    @EnvironmentObject var cam: Cam
     let preview: Bool
+    /// Камера на весь экран: канал в маленьком окне камеры.
+    var mini = false
 
     var body: some View {
         GeometryReader { g in
-            let r = preview ? state.previewRect : CGRect(origin: .zero, size: g.size)
+            let r = mini ? cam.miniRect(g.size) : preview ? state.previewRect : CGRect(origin: .zero, size: g.size)
             PlayerSurface(videoView: engine.videoView)
                 .frame(width: max(1, r.width), height: max(1, r.height))
                 .offset(x: r.minX, y: r.minY)

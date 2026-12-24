@@ -38,6 +38,8 @@ struct Settings: Equatable {
     var menuSize = 0
     /// Прозрачность панелей: 0 — непрозрачные, 1 — 25 %, 2 — 50 %, 3 — прозрачные.
     var panelAlpha = 0
+    /// Камера наблюдения: кнопка «Камера» в плеере и её раздел настроек. Выключено — кнопки нет.
+    var camOn = true
     var lang = Lang.en
 
     static func load(_ d: UserDefaults) -> Settings {
@@ -61,6 +63,7 @@ struct Settings: Equatable {
         s.updFreq = UpdFreq(rawValue: d.string(forKey: "updFreq") ?? "") ?? (bool(UpdateCheck.autoKey, true) ? .daily : .off)
         s.menuSize = min(2, max(0, int("menuSize", s.menuSize)))
         s.panelAlpha = min(3, max(0, int("panelAlpha", s.panelAlpha)))
+        s.camOn = bool("camOn", s.camOn)
         s.lang = Lang(stored: d.string(forKey: "lang"))
         return s
     }
@@ -84,6 +87,7 @@ struct Settings: Equatable {
         d.set(updFreq != .off, forKey: UpdateCheck.autoKey)
         d.set(menuSize, forKey: "menuSize")
         d.set(panelAlpha, forKey: "panelAlpha")
+        d.set(camOn, forKey: "camOn")
         d.set(lang.rawValue, forKey: "lang")
     }
 
@@ -164,6 +168,7 @@ let seekSteps = [10, 30, 60, 300]
 final class AppState: ObservableObject {
     @Published private(set) var settings: Settings
     let engine = PlayerEngine()
+    let cam = Cam()
     let epg = EPGStore()
     /// Программа приходит позже канала, запущенного при старте, поэтому плеер получает её при каждом обновлении.
     private var epgWatch: AnyCancellable?
@@ -661,6 +666,7 @@ final class AppState: ObservableObject {
         }
         if old.aspect != s.aspect { engine.applyAspect() }
         if old.epgURL != s.epgURL { updateEPG(force: true) }
+        if old.camOn && !s.camOn { cam.close() }
     }
 
     /// Открывать приложение при входе в систему (на Android — автозапуск приставки).
@@ -824,6 +830,8 @@ final class AppState: ObservableObject {
     private func escape() -> Bool {
         if sheet != nil { sheet = sheet == .menu ? nil : .menu; return true }
         if panelOpen { panelOpen = false; return true }
+        // камера на весь экран: Esc возвращает канал на весь экран
+        if bare && cam.shown && cam.swapped { cam.swap(); return true }
         if isFullscreen { toggleFullscreen(); return true }
         if bare && bar && screen == .home { hideBar(); return true }
         return back()
