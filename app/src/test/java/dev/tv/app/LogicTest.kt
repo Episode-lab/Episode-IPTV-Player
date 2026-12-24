@@ -5,6 +5,8 @@ package dev.tv.app
 import org.junit.Assert.*
 import org.junit.Test
 import dev.tv.app.data.*
+import dev.tv.app.player.Aspect as A
+import dev.tv.app.player.ChannelAspects
 
 class LogicTest {
     private val ch = Channel("a", 1, "A", "http://h/x/index.m3u8?t=1", "g", archiveDays = 3)
@@ -62,5 +64,23 @@ class LogicTest {
         assertEquals("a", previousChannel(listOf("a"), null) { it in all })
         assertNull(previousChannel(listOf("a"), "a") { it in all })
         assertNull(previousChannel(emptyList(), null) { it in all })
+    }
+
+    @Test fun channelAspects() {
+        val C = ChannelAspects
+        assertTrue(C.read(null).isEmpty()); assertTrue(C.read("").isEmpty())
+        var m = C.with(emptyMap(), "первый|эфир", A.ZOOM)
+        m = C.with(m, "b\tc|g", A.R4_3)
+        assertEquals(m, C.read(C.write(m)))
+        assertEquals(A.R4_3, C.read(C.write(m))["b\tc|g"])
+        // повторный выбор переносит канал в конец, null убирает его
+        m = C.with(m, "первый|эфир", A.FILL)
+        assertEquals(listOf("b\tc|g", "первый|эфир"), m.keys.toList())
+        assertEquals(listOf("b\tc|g"), C.with(m, "первый|эфир", null).keys.toList())
+        // испорченные строки пропускаются
+        assertEquals(mapOf("x" to A.FIT), C.read("BROKEN\ty\nFIT\tx\nZOOM\t\nnoTab"))
+        var big: Map<String, A> = emptyMap()
+        for (i in 0..C.MAX) big = C.with(big, "c$i", A.FILL)
+        assertEquals(C.MAX, big.size); assertFalse("c0" in big); assertTrue("c${C.MAX}" in big)
     }
 }

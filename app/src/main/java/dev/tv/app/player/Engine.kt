@@ -5,6 +5,37 @@ package dev.tv.app.player
 import android.view.View
 
 enum class Aspect { FIT, FILL, ZOOM, R16_9, R4_3 }
+
+/**
+ * Формат картинки, выбранный в плеере для отдельных каналов (общий формат — в настройках).
+ * Хранится строками «ФОРМАТ<tab>id канала»: id может содержать что угодно, кроме перевода строки.
+ * Последний выбор — в конце; самые старые записи сверх MAX вытесняются.
+ */
+object ChannelAspects {
+    const val MAX = 500
+
+    fun read(text: String?): Map<String, Aspect> {
+        val m = LinkedHashMap<String, Aspect>()
+        for (line in (text ?: "").split('\n')) {
+            val a = Aspect.entries.firstOrNull { it.name == line.substringBefore('\t') } ?: continue
+            val id = line.substringAfter('\t', "")
+            if (id.isNotEmpty()) { m.remove(id); m[id] = a }
+        }
+        return m
+    }
+
+    fun write(m: Map<String, Aspect>): String = m.entries.joinToString("\n") { "${it.value.name}\t${it.key}" }
+
+    /** a = null — канал снова берёт общий формат. */
+    fun with(m: Map<String, Aspect>, id: String, a: Aspect?): Map<String, Aspect> {
+        val out = LinkedHashMap(m)
+        out.remove(id)
+        if (a != null && '\n' !in id) out[id] = a
+        while (out.size > MAX) out.remove(out.keys.first())
+        return out
+    }
+}
+
 enum class TrackKind { AUDIO, TEXT, VIDEO }
 data class VideoMode(val w: Int, val h: Int, val fps: Float)
 data class Track(val id: String, val label: String, val selected: Boolean)

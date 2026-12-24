@@ -288,7 +288,7 @@ private fun Options(app: AppState, s: Sheet, open: (Sheet) -> Unit, close: () ->
     val opts: List<Opt> = when (s) {
         Sheet.MENU -> listOf(
             Opt(L.quality(), false, cur(TrackKind.VIDEO, L.auto())) { open(Sheet.QUALITY) },
-            Opt(L.format(), false, aspectTitle(st.aspect)) { open(Sheet.FORMAT) },
+            Opt(L.format(), false, aspectTitle(app.aspectOf(pl.channel))) { open(Sheet.FORMAT) },
             Opt(L.audio(), false, cur(TrackKind.AUDIO, "—")) { open(Sheet.AUDIO) },
             Opt(L.subs(), false, cur(TrackKind.TEXT, L.off())) { open(Sheet.SUBS) },
             Opt(L.bufferName(), false, "${st.bufferSec} ${L.sec()}") { open(Sheet.BUFFER) },
@@ -298,7 +298,12 @@ private fun Options(app: AppState, s: Sheet, open: (Sheet) -> Unit, close: () ->
         Sheet.AUDIO -> pl.tracks(TrackKind.AUDIO).map { Opt(it.label, it.selected) { pl.select(TrackKind.AUDIO, it.id) } }
         Sheet.SUBS -> pl.tracks(TrackKind.TEXT).let { t -> if (t.isEmpty()) emptyList() else listOf(Opt(L.off(), t.none { it.selected }) { pl.select(TrackKind.TEXT, null) }) + t.map { Opt(it.label, it.selected) { pl.select(TrackKind.TEXT, it.id) } } }
         Sheet.QUALITY -> pl.tracks(TrackKind.VIDEO).let { t -> if (t.isEmpty()) emptyList() else listOf(Opt(L.auto(), t.none { it.selected }) { pl.select(TrackKind.VIDEO, null) }) + t.map { Opt(it.label, it.selected) { pl.select(TrackKind.VIDEO, it.id) } } }
-        Sheet.FORMAT -> Aspect.entries.map { a -> Opt(aspectTitle(a), st.aspect == a) { app.update { it.copy(aspect = a) } } }
+        // выбор запоминается для этого канала; первый пункт возвращает общий формат из настроек
+        Sheet.FORMAT -> pl.channel?.let { ch ->
+            val own = app.ownAspect(ch)
+            listOf(Opt(L.aspDefault(), own == null, aspectTitle(st.aspect)) { app.setAspect(ch, null) }) +
+                Aspect.entries.map { a -> Opt(aspectTitle(a), own == a) { app.setAspect(ch, a) } }
+        } ?: emptyList()
         Sheet.ENGINE -> EngineMode.entries.map { m -> Opt(engineTitle(m), st.engine == m) { app.update { it.copy(engine = m) } } }
         Sheet.BUFFER -> bufferSizes.map { n -> Opt("$n ${L.sec()}", st.bufferSec == n) { app.update { it.copy(bufferSec = n) } } }
         Sheet.TIMER -> idleOptions(app)

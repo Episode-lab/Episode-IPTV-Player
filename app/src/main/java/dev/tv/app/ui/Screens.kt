@@ -434,7 +434,7 @@ fun SettingsScreen(app: AppState) {
                         if (canSwitch) item { Line(L.autoScreen(), L.autoScreenSub()) { for (m in AutoScreen.entries) Chip(when (m) { AutoScreen.OFF -> L.off(); AutoScreen.RES -> L.scrRes(); AutoScreen.FULL -> L.scrFull() }, s.autoScreen == m) { app.update { it.copy(autoScreen = m) } } } }
                         else item { Line(L.autoScreen(), L.autoScreenFixed()) { } }
                         item { Line(L.videoDec(), L.videoDecSub()) { Chip(L.decHard(), !s.softVideo) { app.update { it.copy(softVideo = false) } }; Chip(L.decSoft(), s.softVideo) { app.update { it.copy(softVideo = true) } } } }
-                        item { Line(L.format()) { for (a in dev.tv.app.player.Aspect.entries) Chip(aspectTitle(a), s.aspect == a) { app.update { it.copy(aspect = a) } } } }
+                        item { Line(L.format(), L.formatSub()) { for (a in dev.tv.app.player.Aspect.entries) Chip(aspectTitle(a), s.aspect == a) { app.update { it.copy(aspect = a) } } } }
                     }
                     3 -> {
                         item { Line(L.audioLang()) { for ((c, t) in listOf("" to L.original(), "ru" to "Русский", "uk" to "Українська", "en" to "English")) Chip(t, s.audioLang == c) { app.update { it.copy(audioLang = c) } } } }

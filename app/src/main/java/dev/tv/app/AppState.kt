@@ -30,6 +30,7 @@ import dev.tv.app.data.Prog
 import dev.tv.app.data.Source
 import dev.tv.app.data.SourceType
 import dev.tv.app.player.Aspect
+import dev.tv.app.player.ChannelAspects
 import dev.tv.app.player.EngineMode
 import dev.tv.app.player.PlayerController
 import dev.tv.app.ui.L
@@ -131,7 +132,19 @@ class AppState(private val ctx: Context) {
     val cam = dev.tv.app.cam.Cam(ctx)
 
     var settings by mutableStateOf(readSettings()); private set
-    val player = PlayerController(ctx) { PlayerController.Config(settings.engine, settings.bufferSec, settings.audioLang, settings.aspect, settings.pcm, settings.softVideo, settings.level) }
+    /** Формат картинки по каналам, выбранный в плеере. */
+    private var aspects by mutableStateOf(ChannelAspects.read(prefs.getString("aspectBy", null)))
+    val player = PlayerController(ctx) { ch -> PlayerController.Config(settings.engine, settings.bufferSec, settings.audioLang, aspectOf(ch), settings.pcm, settings.softVideo, settings.level) }
+
+    /** Формат для канала: выбранный для него в плеере, иначе общий из настроек. */
+    fun aspectOf(ch: Channel?): Aspect = ch?.let { aspects[it.id] } ?: settings.aspect
+    fun ownAspect(ch: Channel?): Aspect? = ch?.let { aspects[it.id] }
+    /** a = null — канал снова берёт общий формат. */
+    fun setAspect(ch: Channel, a: Aspect?) {
+        aspects = ChannelAspects.with(aspects, ch.id, a)
+        prefs.edit().putString("aspectBy", ChannelAspects.write(aspects)).apply()
+        if (player.channel?.id == ch.id) player.applyAspect()
+    }
 
     // ---------- навигация ----------
     val stack = mutableStateListOf<Screen>(Screen.Home)

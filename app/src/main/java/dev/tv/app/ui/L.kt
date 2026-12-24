@@ -59,6 +59,8 @@ object L {
     val onlyOne = T("В этом канале выбирать не из чего", "На цьому каналі немає вибору", "Nothing to choose on this channel")
     val aspFit = T("По размеру экрана", "За розміром екрана", "Fit")
     val aspFill = T("Растянуть", "Розтягнути", "Stretch")
+    val aspDefault = T("Как в настройках", "Як у налаштуваннях", "As in Settings")
+    val formatSub = T("Для всех каналов. Формат, выбранный в плеере, запоминается для канала", "Для всіх каналів. Формат, вибраний у плеєрі, запам’ятовується для каналу", "For all channels. A format chosen in the player is kept for that channel")
     val aspZoom = T("Увеличить с обрезкой", "Збільшити з обрізанням", "Zoom and crop")
     val buffering = T("Загрузка…", "Завантаження…", "Loading…")
     val noArchive = T("У канала нет архива на это время", "У каналу немає архіву на цей час", "No archive for this time")
