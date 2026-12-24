@@ -13,6 +13,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -70,12 +72,20 @@ fun Modifier.clipTo(r: Int) = this.clip(RoundedCornerShape(r.dp))
 
 @Composable fun BackLayer(enabled: Boolean, f: () -> Unit) = BackHandler(enabled, f)
 
-/** Поле ввода: щелчок курсором открывает клавиатуру, стрелки пульта уходят на соседние кнопки. */
+/**
+ * Поле ввода: щелчок курсором открывает клавиатуру, стрелки пульта уходят на соседние кнопки.
+ * Когда клавиатура открылась, список с полем прокручивается так, чтобы поле было видно над ней.
+ */
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun Field(value: String, hint: String, modifier: Modifier = Modifier, url: Boolean = false, secret: Boolean = false, focus: FocusRequester? = null, onDone: () -> Unit = {}, onChange: (String) -> Unit) {
     var on by remember { mutableStateOf(false) }
     val fm = LocalFocusManager.current
-    BasicTextField(value, onChange, modifier.height(52.dp).let { if (focus != null) it.focusRequester(focus) else it }.onFocusChanged { on = it.isFocused }
+    val bring = remember { BringIntoViewRequester() }
+    val ime = WindowInsets.isImeVisible
+    // ждём, пока клавиатура доедет и экран станет ниже
+    LaunchedEffect(on, ime) { if (on && ime) { delay(300); bring.bringIntoView() } }
+    BasicTextField(value, onChange, modifier.height(52.dp).bringIntoViewRequester(bring).let { if (focus != null) it.focusRequester(focus) else it }.onFocusChanged { on = it.isFocused }
         .onPreviewKeyEvent { e -> if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionDown) fm.moveFocus(FocusDirection.Down) else if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp) fm.moveFocus(FocusDirection.Up) else false }
         .clipTo(12).background(Surface2).border(2.dp, if (on) LocalAccent.current else Color.Transparent, RoundedCornerShape(12.dp)),
         singleLine = true, textStyle = TextStyle(TextMain, 16.sp, fontFamily = Manrope), cursorBrush = SolidColor(LocalAccent.current),
@@ -158,7 +168,8 @@ private fun typeHelp(t: SourceType) = when (t) { SourceType.FILE -> L.fileHelp()
 fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
     Press(onClick, modifier.height(40.dp), idle = if (on) LocalAccent.current else Surface2, activeBg = if (on) Color.White else null, shape = CircleShape) { _ -> Box(Modifier.fillMaxHeight().padding(horizontal = 16.dp), Alignment.Center) { Txt(text, 14.sp, if (on) Ink else TextMain, FontWeight.SemiBold) } }
 
-/** Добавление плейлиста. Внизу всегда инструкция для выбранного способа. */
+/** Добавление плейлиста. Внизу инструкция для выбранного способа; при открытой клавиатуре она прячется, чтобы поле было видно. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AddScreen(app: AppState, type: SourceType) {
     val scope = rememberCoroutineScope()
@@ -180,7 +191,7 @@ fun AddScreen(app: AppState, type: SourceType) {
             }
         }
         error?.let { Row(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 6.dp).clipTo(12).background(Color(0xFF4A1F1F)).padding(12.dp)) { Icon(Icons.Rounded.ErrorOutline, null, tint = TextMain); Spacer(Modifier.width(10.dp)); Txt(it, 15.sp, lines = 2) } }
-        Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 6.dp, bottom = 18.dp).clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 12.dp)) {
+        if (!WindowInsets.isImeVisible) Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 6.dp, bottom = 18.dp).clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.HelpOutline, null, Modifier.size(20.dp), LocalAccent.current); Spacer(Modifier.width(8.dp)); Txt(L.howTo(), 15.sp, weight = FontWeight.Bold) }
             Txt(typeHelp(type), 13.5.sp, Color(0xFFC6CFDA), lines = 8, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp))
         }
@@ -409,6 +420,8 @@ fun SettingsScreen(app: AppState) {
                         item { Line(L.language()) { Lang.entries.forEach { l -> Chip(l.title, lang == l) { app.setLanguage(l) } } } }
                         item { Line(L.layoutName()) { for (l in HomeLayout.entries) Chip(layoutTitle(l), s.layout == l) { app.update { it.copy(layout = l) } } } }
                         if (s.layout == HomeLayout.GRID) item { Line(L.gridCols()) { for (n in listOf(6, 7, 8, 9, 10)) Chip("$n", s.gridCols == n) { app.update { it.copy(gridCols = n) } } } }
+                        item { Line(L.menuSize(), L.menuSizeSub()) { listOf(L.sizeLarge(), L.sizeStandard(), L.sizeSmall()).forEachIndexed { i, t -> Chip(t, s.menuSize.coerceIn(0, 2) == i) { app.update { it.copy(menuSize = i) } } } } }
+                        item { Line(L.panelAlpha(), if (app.cam.enabled) L.panelAlphaSubCam() else L.panelAlphaSub()) { L.panelAlphas.forEachIndexed { i, t -> Chip(t(), s.panelAlpha.coerceIn(0, 3) == i) { app.update { it.copy(panelAlpha = i) } } } } }
                         item { Line(L.accentName()) { Accents.forEachIndexed { i, c -> Press({ app.update { it.copy(accent = i) } }, Modifier.size(42.dp), shape = CircleShape, idle = Surface2) { Box(Modifier.align(Alignment.Center).size(if (s.accent == i) 32.dp else 22.dp).background(c, CircleShape)) { if (s.accent == i) Icon(Icons.Rounded.Check, null, Modifier.align(Alignment.Center), Ink) } } } } }
                     }
                     1 -> {
@@ -421,10 +434,10 @@ fun SettingsScreen(app: AppState) {
                         if (canSwitch) item { Line(L.autoScreen(), L.autoScreenSub()) { for (m in AutoScreen.entries) Chip(when (m) { AutoScreen.OFF -> L.off(); AutoScreen.RES -> L.scrRes(); AutoScreen.FULL -> L.scrFull() }, s.autoScreen == m) { app.update { it.copy(autoScreen = m) } } } }
                         else item { Line(L.autoScreen(), L.autoScreenFixed()) { } }
                         item { Line(L.videoDec(), L.videoDecSub()) { Chip(L.decHard(), !s.softVideo) { app.update { it.copy(softVideo = false) } }; Chip(L.decSoft(), s.softVideo) { app.update { it.copy(softVideo = true) } } } }
-                        item { Line(L.format()) { for (a in dev.tv.app.player.Aspect.entries) Chip(aspectTitle(a), s.aspect == a) { app.update { it.copy(aspect = a) } } } }
+                        item { Line(L.format(), L.formatSub()) { for (a in dev.tv.app.player.Aspect.entries) Chip(aspectTitle(a), s.aspect == a) { app.update { it.copy(aspect = a) } } } }
                     }
                     3 -> {
-                        item { Line(L.audioLang()) { for ((c, t) in listOf("" to L.original(), "ru" to "Русский", "uk" to "Українська", "en" to "English")) Chip(t, s.audioLang == c) { app.update { it.copy(audioLang = c) } } } }
+                        item { Line(L.audioLang()) { for ((c, t) in listOf("" to L.original()) + Lang.entries.map { it.code to it.title }) Chip(t, s.audioLang == c) { app.update { it.copy(audioLang = c) } } } }
                         item { Line(L.audioOut(), L.audioOutSub()) { Chip(L.audioPcm(), s.pcm) { app.update { it.copy(pcm = true) } }; Chip(L.audioDirect(), !s.pcm) { app.update { it.copy(pcm = false) } } } }
                         item { Switch(L.level(), L.levelSub(), s.level) { app.update { it.copy(level = !it.level) } } }
                     }
@@ -456,7 +469,10 @@ fun SettingsScreen(app: AppState) {
                         }
                     }
                     UPD_SEC -> updateItems(app)
-                    else -> app.cam.settings(this)
+                    else -> {
+                        item { Switch(L.camOn(), L.camOnSub(), s.camOn) { if (s.camOn && app.cam.shown) app.cam.toggle(app); app.update { it.copy(camOn = !it.camOn) } } }
+                        if (s.camOn) app.cam.settings(this)
+                    }
                 }
             }
             Scroller(ls)

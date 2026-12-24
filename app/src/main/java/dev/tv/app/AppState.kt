@@ -29,14 +29,15 @@ import dev.tv.app.data.M3u
 import dev.tv.app.data.Prog
 import dev.tv.app.data.Source
 import dev.tv.app.data.SourceType
+import dev.tv.app.data.UpdFreq
 import dev.tv.app.player.Aspect
+import dev.tv.app.player.ChannelAspects
 import dev.tv.app.player.EngineMode
 import dev.tv.app.player.PlayerController
 import dev.tv.app.ui.L
 import dev.tv.app.ui.Lang
 import dev.tv.app.ui.lang
 import java.io.File
-import java.util.Locale
 
 class App : Application() {
     lateinit var state: AppState
@@ -85,20 +86,30 @@ data class Settings(
     val gridCols: Int = 8,
     /** Выравнивать громкость между каналами. */
     val level: Boolean = true,
-    /** Проверять обновление на GitHub при запуске, не чаще раза в сутки. Новый ключ v1.2: у старых установок его нет, берётся true. */
-    val autoUpdate: Boolean = true,
+    /** Автопроверка обновлений на GitHub. Ключ v1.3 «updFreq»; без него берётся ключ v1.2 «autoUpdate»: вкл — раз в сутки. */
+    val updFreq: UpdFreq = UpdFreq.DAILY,
+    /** Размер боковых панелей плеера (каналы и настройки): 0 — большой, 1 — стандартный, 2 — малый. */
+    val menuSize: Int = 0,
+    /** Прозрачность панелей плеера и окна камеры: 0 — непрозрачные, 3 — самые прозрачные. */
+    val panelAlpha: Int = 0,
+    /** Камера наблюдения включена: кнопка «Камера» в плеере и её настройки. Выключено — кнопки нет. */
+    val camOn: Boolean = true,
 )
 
 /**
- * Настройки из SharedPreferences «devtv». Ключи v1.0/v1.1 читаются как раньше; новые ключи (v1.2: autoUpdate) имеют значение по умолчанию.
+ * Настройки из SharedPreferences «devtv». Ключи v1.0/v1.1 читаются как раньше; новые ключи (v1.2: autoUpdate; v1.3: panelAlpha, updFreq) имеют значение по умолчанию.
  * При смене версии ничего не сбрасывается (проверка — UpdateTest.oldPrefsKept).
  */
 internal fun loadSettings(prefs: android.content.SharedPreferences): Settings {
     fun <E : Enum<E>> enum(key: String, def: E): E = runCatching { def.javaClass.enumConstants!!.first { it.name == prefs.getString(key, null) } }.getOrDefault(def)
     return Settings().let { d -> Settings(enum("layout", d.layout), prefs.getInt("accent", 0), prefs.getBoolean("startLast", false), prefs.getBoolean("hideAdult", true),
         enum("engine", d.engine), prefs.getInt("buffer", d.bufferSec), prefs.getString("audioLang", "")!!, enum("aspect", d.aspect),
-        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), prefs.getBoolean("autoUpdate", d.autoUpdate)) }
+        prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), enum("updFreq", if (prefs.getBoolean("autoUpdate", true)) UpdFreq.DAILY else UpdFreq.OFF), prefs.getInt("menuSize", 0), prefs.getInt("panelAlpha", d.panelAlpha), prefs.getBoolean("camOn", true)) }
 }
+
+/** Предыдущий канал по списку недавних (первым в нём стоит текущий); каналы не из открытого плейлиста пропускаем. */
+internal fun previousChannel(recent: List<String>, current: String?, exists: (String) -> Boolean): String? =
+    recent.firstOrNull { it != current && exists(it) }
 
 sealed interface Screen {
     data object Home : Screen
@@ -123,7 +134,19 @@ class AppState(private val ctx: Context) {
     val cam = dev.tv.app.cam.Cam(ctx)
 
     var settings by mutableStateOf(readSettings()); private set
-    val player = PlayerController(ctx) { PlayerController.Config(settings.engine, settings.bufferSec, settings.audioLang, settings.aspect, settings.pcm, settings.softVideo, settings.level) }
+    /** Формат картинки по каналам, выбранный в плеере. */
+    private var aspects by mutableStateOf(ChannelAspects.read(prefs.getString("aspectBy", null)))
+    val player = PlayerController(ctx) { ch -> PlayerController.Config(settings.engine, settings.bufferSec, settings.audioLang, aspectOf(ch), settings.pcm, settings.softVideo, settings.level) }
+
+    /** Формат для канала: выбранный для него в плеере, иначе общий из настроек. */
+    fun aspectOf(ch: Channel?): Aspect = ch?.let { aspects[it.id] } ?: settings.aspect
+    fun ownAspect(ch: Channel?): Aspect? = ch?.let { aspects[it.id] }
+    /** a = null — канал снова берёт общий формат. */
+    fun setAspect(ch: Channel, a: Aspect?) {
+        aspects = ChannelAspects.with(aspects, ch.id, a)
+        prefs.edit().putString("aspectBy", ChannelAspects.write(aspects)).apply()
+        if (player.channel?.id == ch.id) player.applyAspect()
+    }
 
     // ---------- навигация ----------
     val stack = mutableStateListOf<Screen>(Screen.Home)
@@ -174,13 +197,13 @@ class AppState(private val ctx: Context) {
 
     init {
         lang = Lang.entries.firstOrNull { it.code == prefs.getString("lang", null) }
-            ?: when (Locale.getDefault().language) { "ru" -> Lang.RU; "uk" -> Lang.UK; else -> Lang.EN }
+            ?: Lang.EN   // first launch is always English
         scope.launch {
             withContext(Dispatchers.IO) { epg.openExisting() }
             epgVersion++
             openActive(first = true)
             ready = true
-            upd.atStart(settings.autoUpdate)
+            upd.auto(settings.updFreq, cold = true)
         }
         scope.launch { while (true) { refreshNow(); delay(30_000) } }
         scope.launch { while (true) { checkIdle(); delay(1000) } }
@@ -219,6 +242,11 @@ class AppState(private val ctx: Context) {
         play(l[((if (i < 0) 0 else i + d) + l.size) % l.size], immediate = false)
     }
     fun byNumber(n: Int) { visible.firstOrNull { it.num == n }?.let { play(it) } }
+    /** Кнопка «Возврат»: канал, который смотрели перед текущим. Повторное нажатие возвращает обратно. */
+    fun previous() {
+        val ch = channel(previousChannel(recent, player.channel?.id) { byId[it] != null }) ?: run { say(L.noPrevious()); return }
+        play(ch)
+    }
     fun toggleFav(ch: Channel) {
         favorites = if (ch.id in favorites) favorites - ch.id else favorites + ch.id
         writeList("fav", favorites)
@@ -251,7 +279,7 @@ class AppState(private val ctx: Context) {
     private var uiShown = false
     private var startPending = false
     private fun startLast() { if (settings.startLast || settings.layout == HomeLayout.VIDEO) channel(recent.firstOrNull())?.let { play(it) } }
-    fun uiStarted() { uiShown = true; if (startPending) { startPending = false; startLast() } }
+    fun uiStarted() { uiShown = true; if (startPending) { startPending = false; startLast() }; if (ready) upd.auto(settings.updFreq, cold = false) }
     fun uiStopped() { uiShown = false }
 
     /** Громкость приставки: шаг вверх или вниз, с короткой подсказкой на экране. */
@@ -387,9 +415,10 @@ class AppState(private val ctx: Context) {
     fun update(f: (Settings) -> Settings) {
         val old = settings; val s = f(old); settings = s
         if (old.layout != s.layout) panelOpen = false
+        // ключ autoUpdate пишем и дальше: после отката на v1.2 автопроверка останется включённой или выключенной, как была
         prefs.edit().putString("layout", s.layout.name).putInt("accent", s.accent).putBoolean("startLast", s.startLast).putBoolean("hideAdult", s.hideAdult)
             .putString("engine", s.engine.name).putInt("buffer", s.bufferSec).putString("audioLang", s.audioLang).putString("aspect", s.aspect.name)
-            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).putBoolean("autoUpdate", s.autoUpdate).apply()
+            .putInt("seek", s.seekStep).putString("epgUrl", s.epgUrl).putBoolean("idleOn", s.idleOn).putInt("idleMin", s.idleMin).putBoolean("autoStart", s.autoStart).putString("autoScreen", s.autoScreen.name).putBoolean("pcmOut", s.pcm).putBoolean("softVideo", s.softVideo).putInt("gridCols", s.gridCols).putBoolean("level", s.level).putString("updFreq", s.updFreq.name).putBoolean("autoUpdate", s.updFreq != UpdFreq.OFF).putInt("menuSize", s.menuSize).putInt("panelAlpha", s.panelAlpha).putBoolean("camOn", s.camOn).apply()
         if (old.engine != s.engine || old.bufferSec != s.bufferSec || old.audioLang != s.audioLang || old.pcm != s.pcm || old.softVideo != s.softVideo || old.level != s.level) player.rebuild()
         if (old.aspect != s.aspect) player.applyAspect()
         if (old.epgUrl != s.epgUrl) updateEpg(force = true)

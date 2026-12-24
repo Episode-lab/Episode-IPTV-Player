@@ -2,7 +2,6 @@
 // © 2026 Episode Lab
 package dev.tv.app.ui
 
-import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -38,20 +37,18 @@ import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImagePainter
-import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.launch
-import dev.tv.app.R
+import dev.tv.app.AppState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -80,11 +77,6 @@ val TextMain = Color(0xFFF2F5F8)
 val TextDim = Color(0xFF98A4B3)
 val Accents = listOf(Color(0xFFFF6B3D), Color(0xFF2EC4A6), Color(0xFF4C9DFF), Color(0xFFE8B931), Color(0xFFE85D8F))
 val LocalAccent = compositionLocalOf { Accents[0] }
-
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-val Manrope = if (Build.VERSION.SDK_INT >= 26) FontFamily(
-    listOf(FontWeight.Normal to 450, FontWeight.SemiBold to 650, FontWeight.Bold to 780).map { (w, v) -> Font(R.font.manrope, w, variationSettings = FontVariation.Settings(FontVariation.weight(v))) }
-) else FontFamily.SansSerif
 
 @Composable
 fun Txt(s: String, size: TextUnit = 15.sp, color: Color = TextMain, weight: FontWeight = FontWeight.Normal, modifier: Modifier = Modifier, lines: Int = 1, lineHeight: TextUnit = size * 1.3f) =
@@ -116,7 +108,7 @@ fun Press(
                 // долгое нажатие OK на пульте
                 val ok = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
                 if (!ok || onLong == null) false
-                else if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0) { if (!held) { held = true; onLong() }; true }
+                else if (e.type == KeyEventType.KeyDown && repeatCount(e) > 0) { if (!held) { held = true; onLong() }; true }
                 else if (e.type == KeyEventType.KeyUp && held) { held = false; true }
                 else false
             }
@@ -197,11 +189,10 @@ private val tiles = listOf(0xFF2D4A6B, 0xFF5B3A5E, 0xFF2F5D50, 0xFF6B4A2D, 0xFF4
 
 @Composable
 fun Logo(name: String, url: String?, modifier: Modifier, font: TextUnit = 15.sp, radius: Dp = 10.dp) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    val painter = if (url != null) rememberAsyncImagePainter(remember(url) { coil.request.ImageRequest.Builder(ctx).data(url).size(192, 144).build() }, contentScale = ContentScale.Fit) else null
-    val ok = painter?.state is AsyncImagePainter.State.Success
+    val painter = logoPainter(url)
+    val ok = painter != null && painter.second
     Box(modifier.clip(RoundedCornerShape(radius)).background(if (ok) Color(0x1FFFFFFF) else tiles[(name.hashCode() and 0x7fffffff) % tiles.size]), contentAlignment = Alignment.Center) {
-        if (painter != null) androidx.compose.foundation.Image(painter, null, Modifier.fillMaxSize().padding(1.dp), contentScale = ContentScale.Fit)
+        if (painter != null) androidx.compose.foundation.Image(painter.first, null, Modifier.fillMaxSize().padding(1.dp), contentScale = ContentScale.Fit)
         if (!ok) Txt(initials(name), font, Color.White, FontWeight.Bold)
     }
 }
@@ -229,3 +220,22 @@ fun Bar(part: Float, modifier: Modifier, color: Color = LocalAccent.current, bac
 
 @Composable
 fun FocusRequester.grab(key: Any? = Unit) = LaunchedEffect(key) { withFrameNanos { }; runCatching { requestFocus() } }
+
+/** Непрозрачность фона панелей плеера по шагам настройки «Прозрачность». */
+private val panelAlphas = floatArrayOf(1f, 0.75f, 0.5f, 0.25f)
+fun panelAlpha(step: Int) = panelAlphas[step.coerceIn(panelAlphas.indices)]
+val LocalPanelAlpha = compositionLocalOf { panelAlphas[0] }
+
+/** Цвет фона панели плеера с выбранной прозрачностью. */
+@Composable
+fun panelColor(c: Color = Color(0xFF0B1018)) = c.copy(alpha = LocalPanelAlpha.current)
+
+private val menuScales = floatArrayOf(1f, 0.85f, 0.72f)
+
+/** Боковые панели плеера в выбранном размере: меняется плотность, поэтому отступы, значки и текст уменьшаются вместе. */
+@Composable
+fun MenuScale(app: AppState, content: @Composable () -> Unit) {
+    val d = LocalDensity.current
+    val k = menuScales[app.settings.menuSize.coerceIn(menuScales.indices)]
+    CompositionLocalProvider(LocalDensity provides Density(d.density * k, d.fontScale), content = content)
+}

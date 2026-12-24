@@ -38,41 +38,53 @@ import org.videolan.libvlc.MediaPlayer
 import org.videolan.libvlc.interfaces.IVLCVout
 
 private object C {
-    val name = T("Камера", "Камера", "Camera")
+    val name = T("Камера", "Камера", "Camera", "Kamera", "Caméra", "Kamera", "Cámara")
     val help = T("Кнопка «Камера» в панели просмотра открывает окно камеры поверх канала. Нажатие на окно (или долгое нажатие кнопки «Камера») меняет камеру и канал местами. Кнопка «Назад» возвращает канал на весь экран.",
         "Кнопка «Камера» в панелі перегляду відкриває вікно камери поверх каналу. Натискання на вікно (або довге натискання кнопки «Камера») міняє камеру й канал місцями. Кнопка «Назад» повертає канал на весь екран.",
-        "The Camera button in the player bar opens a camera window over the channel. Click the window (or long-press the Camera button) to swap the camera and the channel. Back returns the channel to full screen.")
-    val kind = T("Что подключаем", "Що підключаємо", "Device")
-    val own = T("Своя ссылка", "Власне посилання", "Own link")
-    val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10")
-    val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera")
-    val user = T("Логин", "Логін", "Login")
-    val pass = T("Пароль", "Пароль", "Password")
-    val list = T("Камеры: 1-4 или 1,2,5", "Камери: 1-4 або 1,2,5", "Cameras: 1-4 or 1,2,5")
-    val setup = T("Сначала укажите камеру в настройках", "Спочатку вкажіть камеру в налаштуваннях", "Set up the camera in Settings first")
-    val wait = T("подключение…", "з’єднання…", "connecting…")
-    val fail = T("нет связи, пробую снова…", "немає зв’язку, пробую знову…", "no connection, retrying…")
-    val saved = T("Сохранено", "Збережено", "Saved")
-    val test = T("Проверить", "Перевірити", "Test")
-    val testOff = T("Закрыть проверку", "Закрити перевірку", "Close test")
-    val pc = T("Ввести с компьютера или телефона", "Ввести з комп’ютера чи телефона", "Enter from a computer or phone")
+        "The Camera button in the player bar opens a camera window over the channel. Click the window (or long-press the Camera button) to swap the camera and the channel. Back returns the channel to full screen.",
+        "Die Taste „Kamera“ in der Player-Leiste öffnet ein Kamerafenster über dem Kanal. Klicken Sie auf das Fenster (oder halten Sie die Taste „Kamera“ gedrückt), um Kamera und Kanal zu tauschen. „Zurück“ zeigt den Kanal wieder im Vollbild.",
+        "Le bouton « Caméra » de la barre du lecteur ouvre une fenêtre de la caméra par-dessus la chaîne. Cliquez sur la fenêtre (ou maintenez le bouton « Caméra ») pour échanger la caméra et la chaîne. « Retour » remet la chaîne en plein écran.",
+        "Oynatıcı çubuğundaki “Kamera” düğmesi kanalın üzerinde bir kamera penceresi açar. Kamera ile kanalın yerini değiştirmek için pencereye tıklayın (veya “Kamera” düğmesini basılı tutun). “Geri” kanalı yeniden tam ekran yapar.",
+        "El botón «Cámara» de la barra del reproductor abre una ventana de la cámara sobre el canal. Haz clic en la ventana (o mantén presionado el botón «Cámara») para intercambiar la cámara y el canal. «Atrás» devuelve el canal a pantalla completa.")
+    val kind = T("Что подключаем", "Що підключаємо", "Device", "Gerät", "Appareil", "Cihaz", "Dispositivo")
+    val own = T("Своя ссылка", "Власне посилання", "Own link", "Eigener Link", "Lien personnalisé", "Özel bağlantı", "Enlace propio")
+    val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10", "Rekorder-Adresse, z. B. 192.0.2.10", "Adresse de l’enregistreur, par exemple 192.0.2.10", "Kayıt cihazı adresi, örneğin 192.0.2.10", "Dirección del grabador, por ejemplo 192.0.2.10")
+    val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera", "rtsp://…-Links, durch Leerzeichen getrennt, einer pro Kamera", "Liens rtsp://… séparés par des espaces, un par caméra", "Boşlukla ayrılmış rtsp://… bağlantıları, kamera başına bir tane", "Enlaces rtsp://… separados por espacios, uno por cámara")
+    val user = T("Логин", "Логін", "Login", "Benutzername", "Identifiant", "Kullanıcı adı", "Usuario")
+    val pass = T("Пароль", "Пароль", "Password", "Passwort", "Mot de passe", "Şifre", "Contraseña")
+    val list = T("Камеры: 1-4 или 1,2,5", "Камери: 1-4 або 1,2,5", "Cameras: 1-4 or 1,2,5", "Kameras: 1-4 oder 1,2,5", "Caméras : 1-4 ou 1,2,5", "Kameralar: 1-4 veya 1,2,5", "Cámaras: 1-4 o 1,2,5")
+    val setup = T("Сначала укажите камеру в настройках", "Спочатку вкажіть камеру в налаштуваннях", "Set up the camera in Settings first", "Richten Sie zuerst die Kamera in den Einstellungen ein", "Configurez d’abord la caméra dans les paramètres", "Önce kamerayı ayarlarda tanımlayın", "Configura primero la cámara en Ajustes")
+    val wait = T("подключение…", "з’єднання…", "connecting…", "Verbindung…", "connexion…", "bağlanıyor…", "conectando…")
+    val fail = T("нет связи, пробую снова…", "немає зв’язку, пробую знову…", "no connection, retrying…", "keine Verbindung, neuer Versuch…", "pas de connexion, nouvel essai…", "ulaşılamıyor, yeniden deneniyor…", "sin conexión, reintentando…")
+    val saved = T("Сохранено", "Збережено", "Saved", "Gespeichert", "Enregistré", "Kaydedildi", "Guardado")
+    val test = T("Проверить", "Перевірити", "Test", "Testen", "Tester", "Test et", "Probar")
+    val testOff = T("Закрыть проверку", "Закрити перевірку", "Close test", "Test beenden", "Fermer le test", "Testi kapat", "Cerrar prueba")
+    val pc = T("Ввести с компьютера или телефона", "Ввести з комп’ютера чи телефона", "Enter from a computer or phone", "Am Computer oder Handy eingeben", "Saisir depuis un ordinateur ou un téléphone", "Bilgisayardan veya telefondan girin", "Escribir desde una computadora o un teléfono")
     val pcSub = T("Приставка покажет адрес страницы. Откройте его в браузере компьютера в той же сети и заполните поля там",
         "Приставка покаже адресу сторінки. Відкрийте її в браузері комп’ютера в тій самій мережі й заповніть поля там",
-        "The box shows a page address. Open it in a browser on a computer in the same network and fill in the fields there")
-    val pcOpen = T("Откройте в браузере:", "Відкрийте в браузері:", "Open in a browser:")
-    val pcGot = T("Настройки камер получены", "Налаштування камер отримано", "Camera settings received")
-    val pcShow = T("Показать адрес", "Показати адресу", "Show address")
-    val pcHide = T("Закрыть", "Закрити", "Close")
-    val pcKeep = T("Пароль (пусто — не менять)", "Пароль (порожньо — не міняти)", "Password (empty: keep)")
-    val noNet = T("Нет сети", "Немає мережі", "No network")
-    val size = T("Размер окна", "Розмір вікна", "Window size")
-    val sizes = listOf(T("Маленькое", "Мале", "Small"), T("Среднее", "Середнє", "Medium"), T("Большое", "Велике", "Large"))
-    val place = T("Место окна", "Місце вікна", "Window position")
-    val places = listOf(T("Слева сверху", "Зліва вгорі", "Top left"), T("Справа сверху", "Справа вгорі", "Top right"), T("Слева снизу", "Зліва внизу", "Bottom left"), T("Справа снизу", "Справа внизу", "Bottom right"))
-    val hd = T("Чёткая картинка на весь экран", "Чітке зображення на весь екран", "Sharp picture in full screen")
+        "The box shows a page address. Open it in a browser on a computer in the same network and fill in the fields there",
+        "Die TV-Box zeigt eine Seitenadresse. Öffnen Sie sie im Browser eines Computers im selben Netzwerk und füllen Sie dort die Felder aus",
+        "Le boîtier affiche l’adresse d’une page. Ouvrez-la dans le navigateur d’un ordinateur du même réseau et remplissez-y les champs",
+        "TV kutusu bir sayfa adresi gösterir. Bunu aynı ağdaki bir bilgisayarın tarayıcısında açın ve alanları orada doldurun",
+        "El TV box muestra la dirección de una página. Ábrela en el navegador de una computadora de la misma red y rellena allí los campos")
+    val pcOpen = T("Откройте в браузере:", "Відкрийте в браузері:", "Open in a browser:", "Im Browser öffnen:", "Ouvrez dans un navigateur :", "Tarayıcıda açın:", "Abre en un navegador:")
+    val pcGot = T("Настройки камер получены", "Налаштування камер отримано", "Camera settings received", "Kameraeinstellungen empfangen", "Paramètres des caméras reçus", "Kamera ayarları alındı", "Ajustes de cámara recibidos")
+    val pcShow = T("Показать адрес", "Показати адресу", "Show address", "Adresse anzeigen", "Afficher l’adresse", "Adresi göster", "Mostrar dirección")
+    val pcHide = T("Закрыть", "Закрити", "Close", "Schließen", "Fermer", "Kapat", "Cerrar")
+    val pcKeep = T("Пароль (пусто — не менять)", "Пароль (порожньо — не міняти)", "Password (empty: keep)", "Passwort (leer: beibehalten)", "Mot de passe (vide : inchangé)", "Şifre (boş: değişmez)", "Contraseña (vacío: sin cambios)")
+    val noNet = T("Нет сети", "Немає мережі", "No network", "Kein Netzwerk", "Pas de réseau", "Ağ yok", "Sin red")
+    val size = T("Размер окна", "Розмір вікна", "Window size", "Fenstergröße", "Taille de la fenêtre", "Pencere boyutu", "Tamaño de la ventana")
+    val sizes = listOf(T("Маленькое", "Мале", "Small", "Klein", "Petite", "Küçük", "Pequeña"), T("Среднее", "Середнє", "Medium", "Mittel", "Moyenne", "Orta", "Mediana"), T("Большое", "Велике", "Large", "Groß", "Grande", "Büyük", "Grande"))
+    val place = T("Место окна", "Місце вікна", "Window position", "Fensterposition", "Position de la fenêtre", "Pencere konumu", "Posición de la ventana")
+    val places = listOf(T("Слева сверху", "Зліва вгорі", "Top left", "Oben links", "En haut à gauche", "Sol üst", "Arriba a la izquierda"), T("Справа сверху", "Справа вгорі", "Top right", "Oben rechts", "En haut à droite", "Sağ üst", "Arriba a la derecha"), T("Слева снизу", "Зліва внизу", "Bottom left", "Unten links", "En bas à gauche", "Sol alt", "Abajo a la izquierda"), T("Справа снизу", "Справа внизу", "Bottom right", "Unten rechts", "En bas à droite", "Sağ alt", "Abajo a la derecha"))
+    val hd = T("Чёткая картинка на весь экран", "Чітке зображення на весь екран", "Sharp picture in full screen", "Scharfes Bild im Vollbild", "Image nette en plein écran", "Tam ekranda net görüntü", "Imagen nítida en pantalla completa")
     val hdSub = T("Когда камера на весь экран, брать основной поток вместо лёгкого. Если картинка дёргается или не идёт — выключите",
         "Коли камера на весь екран, брати основний потік замість легкого. Якщо зображення смикається чи не йде — вимкніть",
-        "Use the main stream instead of the light one when the camera is full screen. Turn off if the picture stutters or does not start")
+        "Use the main stream instead of the light one when the camera is full screen. Turn off if the picture stutters or does not start",
+        "Im Vollbild den Hauptstream statt des leichten Streams nutzen. Schalten Sie es aus, wenn das Bild ruckelt oder nicht startet",
+        "Utiliser le flux principal au lieu du flux léger quand la caméra est en plein écran. Désactivez si l’image saccade ou ne démarre pas",
+        "Kamera tam ekrandayken hafif akış yerine ana akışı kullan. Görüntü takılırsa veya başlamazsa kapatın",
+        "Usar la transmisión principal en lugar de la ligera cuando la cámara está en pantalla completa. Desactívalo si la imagen se entrecorta o no inicia")
 }
 
 /**
@@ -88,7 +100,9 @@ class Cam(private val ctx: Context) {
     private val work = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val lib by lazy { LibVLC(ctx, arrayListOf("--no-audio", "--rtsp-tcp", "--no-stats", "--quiet")) }
     private var player: MediaPlayer? = null
-    private val tex by lazy { android.view.TextureView(ctx) }
+    // у каждого плеера своя TextureView: новая камера не ждёт, пока прежний поток закроет соединение
+    private var tex = android.view.TextureView(ctx)
+    private var texAlpha = 1f
     private val view by lazy {
         android.widget.FrameLayout(ctx).apply {
             addView(tex, android.widget.FrameLayout.LayoutParams(-1, -1, android.view.Gravity.CENTER))
@@ -113,6 +127,8 @@ class Cam(private val ctx: Context) {
 
     var shown by mutableStateOf(false); private set
     var swapped by mutableStateOf(false); private set
+    /** Окно закрыто, но VLC ещё останавливается: картинка невидима, а TextureView остаётся на месте до конца остановки. */
+    private var closing by mutableStateOf(false)
     private var index by mutableIntStateOf(0)
     private var state by mutableStateOf("")
     private var corner by mutableIntStateOf(prefs.getInt("corner", 1).coerceIn(0, 3))
@@ -181,17 +197,33 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
     }
 
     fun toggle(app: AppState) {
-        if (shown) { shown = false; swapped = false }
+        if (closing) { closing = false; again = true; if (stopping == 0) { again = false; start() } }
+        else if (shown) close()
         else if (!ready) { app.say(C.setup()); app.settingsCam = true; app.go(Screen.Settings) }
         else shown = true
     }
-    fun swap() { if (!shown) return; swapped = !swapped; if (hd && kind != 2 && attached) start() }
+    private fun close() {
+        swapped = false
+        closing = true
+        stop()
+        if (stopping == 0) { closing = false; shown = false }
+    }
+    fun swap() { if (!shown || closing) return; swapped = !swapped; if (hd && kind != 2 && attached) start() }
     fun suspend() { stop(); pcClose() }
     fun wake() { if (attached) start() }
     private fun step(d: Int) { val n = count(); index = (index + d + n) % n; if (attached) start() }
 
     private fun start() {
         stop()
+        if (stopping > 0) {
+            // окно закрывается: новый поток не нужен
+            if (closing) { again = true; return }
+            // прежний плеер ещё держит свою поверхность: новому даём новую, старая уйдёт после его остановки
+            val old = tex
+            tex = android.view.TextureView(ctx).also { it.alpha = texAlpha }
+            view.addView(tex, android.widget.FrameLayout.LayoutParams(old.layoutParams.width, old.layoutParams.height, android.view.Gravity.CENTER))
+            old.alpha = 0f
+        }
         index = index.coerceIn(0, count() - 1)
         val full = swapped && shown && hd && kind != 2
         val u = url(full) ?: run { state = C.setup(); return }
@@ -204,7 +236,7 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         })
         mp.setEventListener { e ->
             if (player === mp) when (e.type) {
-                MediaPlayer.Event.Vout -> if (e.voutCount > 0) { state = ""; Dlog.i("camera ${label()} picture ok") }
+                MediaPlayer.Event.Vout -> if (e.voutCount > 0) { state = ""; Dlog.i("camera ${label()} picture ok") } else Dlog.i("camera ${label()} picture lost")
                 MediaPlayer.Event.EncounteredError, MediaPlayer.Event.EndReached -> {
                     Dlog.i("camera ${label()} no connection")
                     state = C.fail(); main.removeCallbacks(retry); main.postDelayed(retry, 5000)
@@ -223,23 +255,44 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         work.execute { runCatching { mp.media = m; m.release(); mp.play() } }
     }
 
+    /**
+     * Порядок остановки важен. Сначала VLC закрывает поток и вывод картинки, и только потом отпускает TextureView.
+     * Если отпустить TextureView раньше (detachViews до stop), VLC не узнаёт, что окно камеры убрали, и рисует
+     * в уничтоженную поверхность. А при обмене новый плеер подключался к поверхности, которую держал старый.
+     * На приставках с Mali (Allwinner H618) это давало чёрную камеру на весь экран, мерцание и прыжки картинки
+     * после закрытия окна.
+     */
+    private var stopping = 0
+    private var again = false
     private fun stop() {
         main.removeCallbacks(retry)
         val p = player ?: return
         player = null
         p.setEventListener(null)
-        runCatching { p.vlcVout.detachViews() }
-        work.execute { runCatching { p.stop(); p.release() } }
+        stopping++
+        val t = tex
+        work.execute {
+            runCatching { p.stop() }
+            main.post {
+                runCatching { p.vlcVout.detachViews() }
+                if (t !== tex) view.removeView(t)
+                work.execute { runCatching { p.release() } }
+                if (--stopping == 0) {
+                    if (closing) { closing = false; shown = false; again = false }
+                    else if (again) { again = false; if (attached) start() }
+                }
+            }
+        }
     }
 
-    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. */
-    @Composable private fun Picture(modifier: Modifier) {
-        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier)
-        DisposableEffect(Unit) { attached = true; start(); onDispose { attached = false; stop(); state = "" } }
+    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. alpha < 1 — полупрозрачное окно (TextureView это умеет). */
+    @Composable private fun Picture(modifier: Modifier, alpha: Float = 1f) {
+        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { texAlpha = alpha; tex.alpha = alpha })
+        DisposableEffect(Unit) { attached = true; if (!closing) start(); onDispose { attached = false; stop(); state = "" } }
     }
 
     @Composable private fun Label(modifier: Modifier) =
-        Box(modifier.padding(6.dp).clipTo(8).background(Color(0xB00A0D12)).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt("${C.name()} ${label()}${if (state.isEmpty()) "" else " · $state"}", 11.sp, weight = FontWeight.SemiBold) }
+        Box(modifier.padding(6.dp).clipTo(8).background(panelColor(Color(0xFF0A0D12))).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt("${C.name()} ${label()}${if (state.isEmpty()) "" else " · $state"}", 11.sp, weight = FontWeight.SemiBold) }
 
     private val bottom get() = corner >= 2
 
@@ -248,27 +301,31 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         .wrapContentSize(listOf(Alignment.TopStart, Alignment.TopEnd, Alignment.BottomStart, Alignment.BottomEnd)[corner])
         .width(listOf(260, 360, 480)[size].dp).aspectRatio(16f / 9)
 
-    /** Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место. */
+    /**
+     * Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место.
+     * Маленькое окно прозрачно так же, как панели плеера; чёрная подложка — только у непрозрачного.
+     */
     @Composable fun Layer() {
         if (!shown) return
-        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).background(Color.Black)) {
-            Picture(Modifier.fillMaxSize())
-            Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
+        val a = if (closing) 0f else if (swapped) 1f else LocalPanelAlpha.current
+        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.background(Color.Black) else it }) {
+            Picture(Modifier.fillMaxSize(), a)
+            if (!closing) Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
         }
     }
 
     /** Кнопки на маленьком окне. Нажатие на само окно меняет камеру и канал местами. */
     @Composable fun Controls(bar: Boolean) {
-        if (!shown) return
+        if (!shown || closing) return
         Box(mini()) {
             Box(Modifier.fillMaxSize().tap { swap() })
-            if (bar) Row(Modifier.align(if (bottom) Alignment.TopCenter else Alignment.BottomCenter).padding(4.dp).clipTo(21).background(Color(0xD00A0D12)).padding(4.dp), Arrangement.spacedBy(4.dp)) {
+            if (bar) Row(Modifier.align(if (bottom) Alignment.TopCenter else Alignment.BottomCenter).padding(4.dp).clipTo(21).background(panelColor(Color(0xFF0A0D12))).padding(4.dp), Arrangement.spacedBy(4.dp)) {
                 RoundBtn(Icons.Rounded.ChevronLeft, size = 34.dp) { step(-1) }
                 RoundBtn(Icons.Rounded.ChevronRight, size = 34.dp) { step(1) }
                 RoundBtn(Icons.Rounded.SwapHoriz, size = 34.dp) { swap() }
                 RoundBtn(Icons.Rounded.OpenInFull, size = 34.dp) { size = (size + 1) % 3; prefs.edit().putInt("size", size).apply() }
                 RoundBtn(Icons.Rounded.PictureInPicture, size = 34.dp) { corner = (corner + 1) % 4; prefs.edit().putInt("corner", corner).apply() }
-                RoundBtn(Icons.Rounded.Close, size = 34.dp) { shown = false; swapped = false }
+                RoundBtn(Icons.Rounded.Close, size = 34.dp) { close() }
             }
         }
     }

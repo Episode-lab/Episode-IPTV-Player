@@ -25,8 +25,9 @@ enum class EngineMode { AUTO, EXO, VLC }
 /**
  * Управляет просмотром: эфир, архив, пауза, перемотка, выбор движка.
  * Главная величина — lag: насколько картинка отстаёт от настоящего времени.
+ * cfg — настройки просмотра для канала: формат картинки бывает своим у канала.
  */
-class PlayerController(private val ctx: Context, private val cfg: () -> Config) {
+class PlayerController(private val ctx: Context, private val cfg: (Channel?) -> Config) {
     class Config(val engine: EngineMode, val bufferSec: Int, val audioLang: String, val aspect: Aspect, val pcm: Boolean = false, val softVideo: Boolean = false, val level: Boolean = true)
 
     var channel by mutableStateOf<Channel?>(null); private set
@@ -65,7 +66,7 @@ class PlayerController(private val ctx: Context, private val cfg: () -> Config) 
         override fun run() {
             val t = SystemClock.elapsedRealtime(); val dt = t - lastTick; lastTick = t
             if (channel != null) {
-                if (!started && buffering && engine is ExoEngine && cfg().engine == EngineMode.AUTO && t - startAt > 15_000) { Dlog.i("no start in 15 s, switching to VLC ch=${channel?.num}"); needVlc += channel!!.id; again() }
+                if (!started && buffering && engine is ExoEngine && cfg(channel).engine == EngineMode.AUTO && t - startAt > 15_000) { Dlog.i("no start in 15 s, switching to VLC ch=${channel?.num}"); needVlc += channel!!.id; again() }
                 if (started && (paused || buffering)) lag += dt
                 contentMs = System.currentTimeMillis() - lag
                 engine?.let { vodPos = it.position; vodDur = it.duration; if (started) { info = it.info(); it.video()?.let { v -> video = v } } }
@@ -173,14 +174,14 @@ class PlayerController(private val ctx: Context, private val cfg: () -> Config) 
 
     fun tracks(k: TrackKind) = engine?.tracks(k) ?: emptyList()
     fun select(k: TrackKind, id: String?) { engine?.select(k, id); post(400) { tracksVersion++ } }
-    fun applyAspect() { engine?.setAspect(cfg().aspect) }
+    fun applyAspect() { engine?.setAspect(cfg(channel).aspect) }
     /** Сменили движок или буфер в настройках — пересоздаём и продолжаем. */
     fun rebuild() {
         engine?.release(); engine = null; container.removeAllViews(); needVlc.clear()
         if (channel != null) { if (archive) playArchive(contentMs / 1000) else goLive() }
     }
 
-    private fun wantVlc(url: String): Boolean = when (cfg().engine) {
+    private fun wantVlc(url: String): Boolean = when (cfg(channel).engine) {
         EngineMode.EXO -> false
         EngineMode.VLC -> true
         EngineMode.AUTO -> url.substringBefore("://").lowercase() !in setOf("http", "https", "file", "content") || channel?.id in needVlc
@@ -190,10 +191,10 @@ class PlayerController(private val ctx: Context, private val cfg: () -> Config) 
         main.removeCallbacksAndMessages(TOKEN)
         val ch = channel ?: return
         val vlc = wantVlc(url)
-        val c = cfg()
+        val c = cfg(channel)
         if (engine == null || (engine is VlcEngine) != vlc) {
             engine?.release(); container.removeAllViews()
-            engine = if (vlc) VlcEngine(ctx, c.bufferSec, c.softVideo, c.level, listener()) else ExoEngine(ctx, c.bufferSec, c.audioLang, c.pcm, c.softVideo, c.level, listener())
+            engine = if (vlc) VlcEngine(ctx, c.bufferSec, c.softVideo, c.level, c.audioLang, listener()) else ExoEngine(ctx, c.bufferSec, c.audioLang, c.pcm, c.softVideo, c.level, listener())
             container.addView(engine!!.view, FrameLayout.LayoutParams(-1, -1))
         }
         startAt = SystemClock.elapsedRealtime(); stallAt = 0
@@ -228,7 +229,7 @@ class PlayerController(private val ctx: Context, private val cfg: () -> Config) 
                 e.http in 400..499 && e.http != 404 && retries < 3 -> { engine?.stop(); retries++; val r = retries; buffering = true; post(1500L * r) { again(); retries = r } }
                 e.http in 400..499 || e.http in 500..599 && retries >= 1 -> fail(if (archive) L.archiveFail() + " (${e.http})" else L.channelFail() + " (${e.http})")
                 // Media3 не понял формат — передаём VLC
-                e.unsupported && cfg().engine == EngineMode.AUTO && ch.id !in needVlc -> { needVlc += ch.id; post(50) { again() } }
+                e.unsupported && cfg(channel).engine == EngineMode.AUTO && ch.id !in needVlc -> { needVlc += ch.id; post(50) { again() } }
                 e.soft -> onTracks()
                 else -> retry()
             }

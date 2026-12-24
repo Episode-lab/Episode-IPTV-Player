@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -435,7 +436,10 @@ fun HomeVideo(app: AppState) {
 fun SidePanel(app: AppState, onClose: () -> Unit) {
     val f = remember { FocusRequester() }
     Row(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxHeight().width(700.dp).background(Brush.horizontalGradient(0f to Color(0xF7080C12), 0.85f to Color(0xEE080C12), 1f to Color(0xB3080C12)))) {
+        // край панели мягко уходит в видео; непрозрачная панель — без перехода
+        val a = LocalPanelAlpha.current
+        val c = Color(0xFF080C12)
+        Row(Modifier.fillMaxHeight().width(700.dp).background(if (a >= 1f) SolidColor(c) else Brush.horizontalGradient(0f to c.copy(alpha = a), 0.85f to c.copy(alpha = a * 0.96f), 1f to c.copy(alpha = a * 0.75f)))) {
             Column(Modifier.width(230.dp).fillMaxHeight()) {
                 Row(Modifier.padding(start = 12.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     RoundBtn(Icons.Rounded.Close, onClick = onClose)

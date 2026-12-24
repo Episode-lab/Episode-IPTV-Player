@@ -22,6 +22,9 @@ class UpdateError(val kind: Kind, val code: Int = 0) : Exception("$kind $code") 
     enum class Kind { NET, TLS, RATE, HTTP, NO_RELEASE, NO_ASSET, BAD_DATA, SIZE, DIGEST, SPACE, CANCELLED }
 }
 
+/** Как часто проверять обновления самому: при каждом запуске, раз в сутки, раз в неделю или никогда. */
+enum class UpdFreq { START, DAILY, WEEKLY, OFF }
+
 /** Логика проверки обновлений без Android: её проверяют юнит-тесты. */
 object UpdateLogic {
     const val REPO = "Episode-lab/Episode-IPTV-Player"
@@ -57,8 +60,12 @@ object UpdateLogic {
         if (cam) listOf("Episode-IPTV-cam.apk", "ETV-cam.apk") else listOf("Episode-IPTV.apk", "ETV.apk")
 
     /** Индекс подходящего файла в списке имён или -1. Порядок предпочтения — как в assetNames. */
+    private val NEW_NAME = Regex("(?i)episode[-_. ]?iptv[-_.a-z0-9]*\\.apk")
+
     fun pickAsset(names: List<String>, cam: Boolean): Int {
         for (want in assetNames(cam)) { val i = names.indexOfFirst { it.equals(want, ignoreCase = true) }; if (i >= 0) return i }
+        // с 1.3 приложение одно (с камерой): после смены имени файла берём любой APK «episode-iptv…», кроме пробных
+        if (cam) { val i = names.indexOfFirst { NEW_NAME.matches(it) && !it.contains("test", ignoreCase = true) }; if (i >= 0) return i }
         return -1
     }
 
@@ -81,9 +88,20 @@ object UpdateLogic {
     /** 45 634 567 → «43.5 MB». */
     fun sizeText(bytes: Long): String = if (bytes <= 0) "" else String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
 
-    /** Повторная автопроверка: не чаще раза в сутки и не раньше, чем кончится «напомнить позже». */
-    fun dueAuto(now: Long, lastCheck: Long, snoozeUntil: Long): Boolean =
-        now >= snoozeUntil && (now - lastCheck >= DAY || now < lastCheck)
+    /** Повторная автопроверка: не чаще, чем раз в period, и не раньше, чем кончится «напомнить позже». */
+    fun dueAuto(now: Long, lastCheck: Long, snoozeUntil: Long, period: Long = DAY): Boolean =
+        now >= snoozeUntil && (now - lastCheck >= period || now < lastCheck)
+
+    /**
+     * Пора ли автопроверке. cold — приложение только что запустилось; иначе его вернули на экран
+     * (приставка может не перезапускать приложение неделями, поэтому «раз в сутки» проверяем и тогда).
+     */
+    fun dueAuto(f: UpdFreq, cold: Boolean, now: Long, lastCheck: Long, snoozeUntil: Long): Boolean = when (f) {
+        UpdFreq.OFF -> false
+        UpdFreq.START -> cold && dueAuto(now, lastCheck, snoozeUntil, 0)
+        UpdFreq.DAILY -> dueAuto(now, lastCheck, snoozeUntil, DAY)
+        UpdFreq.WEEKLY -> dueAuto(now, lastCheck, snoozeUntil, 7 * DAY)
+    }
 
     const val DAY = 24 * 3600_000L
 
