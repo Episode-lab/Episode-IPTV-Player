@@ -1,5 +1,6 @@
 #!/bin/bash
 # Сборка универсального Episode IPTV for Mac.app (Intel + Apple Silicon) без Xcode.
+# TEST=1 bash build.sh — пробная сборка: отдельное имя, идентификатор, настройки и папка данных; основную программу не затрагивает.
 set -euo pipefail
 cd "$(dirname "$0")"
 SDK=$(xcrun --sdk macosx --show-sdk-path)
@@ -26,10 +27,15 @@ done
 iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 
 APP="build/Episode IPTV for Mac.app"
+[ "${TEST:-}" = 1 ] && APP="build/Episode IPTV for Mac test.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources/ru.lproj"
 cp build/IPTVPlayer "$APP/Contents/MacOS/IPTVPlayer"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+if [ "${TEST:-}" = 1 ]; then
+    /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier local.iptvplayer.app.test" \
+        -c "Set :CFBundleName Episode IPTV test" -c "Set :CFBundleDisplayName Episode IPTV for Mac test" "$APP/Contents/Info.plist"
+fi
 cp -R Resources/en.lproj "$APP/Contents/Resources/"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/Manrope.ttf "$APP/Contents/Resources/Manrope.ttf"

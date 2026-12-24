@@ -194,10 +194,12 @@ extension Optional where Wrapped == String {
 enum AppPaths {
     /// Set IPTV_DEMO=1 to use a separate data folder and settings (for demos and screenshots).
     static let demo = ProcessInfo.processInfo.environment["IPTV_DEMO"] == "1"
+    /// A test build (`TEST=1 bash build.sh`) has its own bundle identifier, so its settings and data folder are separate from the main app.
+    static let test = Bundle.main.bundleIdentifier?.hasSuffix(".test") == true
     static let defaults: UserDefaults = demo ? (UserDefaults(suiteName: "local.iptvplayer.demo") ?? .standard) : .standard
     static let support: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent(demo ? "IPTVPlayer-demo" : "IPTVPlayer", isDirectory: true)
+            .appendingPathComponent(demo ? "IPTVPlayer-demo" : test ? "IPTVPlayer-test" : "IPTVPlayer", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()
