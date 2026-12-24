@@ -12,9 +12,12 @@ enum Lang: String, CaseIterable {
         switch current {
         case .ru: return "ru"
         case .en: return "en"
-        case .system: return Bundle.main.preferredLocalizations.first == "en" ? "en" : "ru"
+        case .system: return systemLanguage
         }
     }
+
+    /// Русский, если он первый в списке языков системы; иначе английский.
+    private static let systemLanguage = Locale.preferredLanguages.first?.hasPrefix("ru") == true ? "ru" : "en"
 
     var title: String {
         switch self {
@@ -29,11 +32,7 @@ private let englishBundle = Bundle.main.path(forResource: "en", ofType: "lproj")
 
 /// Перевод строки: ключ — русский текст, английский вариант лежит в en.lproj/Localizable.strings.
 func tr(_ s: String) -> String {
-    switch Lang.current {
-    case .ru: return s
-    case .en: return englishBundle?.localizedString(forKey: s, value: s, table: nil) ?? s
-    case .system: return NSLocalizedString(s, comment: "")
-    }
+    Lang.resolved == "ru" ? s : englishBundle?.localizedString(forKey: s, value: s, table: nil) ?? s
 }
 
 /// «1 канал», «2 канала», «5 каналов»; по-английски — «1 channel», «5 channels».
