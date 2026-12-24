@@ -24,6 +24,7 @@ import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
 import uk.co.caprica.vlcj.player.embedded.EmbeddedMediaPlayer
 import javax.swing.SwingUtilities
+import uk.co.caprica.vlcj.media.callback.nonseekable.NonSeekableInputStreamMedia
 
 import dev.tv.app.AppState
 import dev.tv.app.Dlog
@@ -75,8 +76,9 @@ class Cam {
     private val main = Main()
     // остановка RTSP ждёт сеть и может длиться секундами: не в главном потоке
     private val work = java.util.concurrent.Executors.newSingleThreadExecutor()
-    private val lib by lazy { MediaPlayerFactory("--no-audio", "--rtsp-tcp", "--no-stats", "--quiet", "--no-video-title-show", "--swscale-mode=0") }
+    private val lib by lazy { MediaPlayerFactory("--no-audio", "--no-stats", "--quiet", "--no-video-title-show", "--swscale-mode=0") }
     private var player: EmbeddedMediaPlayer? = null
+    private var relay: FfmpegRelay? = null
     private val frame = VideoFrame()
     /** Картинка камеры сейчас на экране (окно, весь экран или проверка в настройках). */
     private var attached = false
@@ -125,6 +127,8 @@ class Cam {
     fun swap() { if (!shown) return; swapped = !swapped; if (hd && kind != 2 && attached) start() }
     fun suspend() { stop() }
     fun wake() { if (attached) start() }
+    /** Только для проверки (TestProbe): следующая камера. */
+    fun testStep() = step(1)
     private fun step(d: Int) { val n = count(); index = (index + d + n) % n; if (attached) start() }
 
     private fun start() {
@@ -146,19 +150,31 @@ class Cam {
         val opts = arrayListOf(":network-caching=400")
         // основной поток тяжёлый: его отдаём аппаратному декодеру, лёгкий считаем программно
         if (!full) { opts += ":codec=avcodec"; opts += ":avcodec-hw=none" } else if (dev.tv.app.Platform.windows) opts += ":avcodec-hw=any"
+        // RTSP по TCP. Windows: модуль live555 (:rtsp-tcp). Ubuntu/Debian: live555 нет, RTSP читает avformat —
+        // ему нужны свои параметры, а логин и пароль только в адресе. Неизвестный параметр потока VLC пропускает.
+        opts += ":rtsp-tcp"; opts += ":avformat-options={rtsp_transport=tcp}"
         val user = get("user").trim()
+        val src = if (user.isNotEmpty() && kind != 2) withLogin(u, user, get("pass")) else u
         if (user.isNotEmpty()) { opts += ":rtsp-user=$user"; opts += ":rtsp-pwd=${get("pass")}" }
+        val r = if (FfmpegRelay.use && src.startsWith("rtsp://", true)) FfmpegRelay(src) else null
+        relay = r
         player = mp
         Dlog.i("camera ${label()} start ${if (full) "main" else "light"} stream")
-        work.execute { runCatching { mp.media().play(u, *opts.toTypedArray()) } }
+        work.execute { runCatching { if (r != null) mp.media().play(r, ":demux=ts", ":network-caching=400", ":codec=avcodec", ":avcodec-hw=none") else mp.media().play(src, *opts.toTypedArray()) } }
     }
 
+    /** rtsp://логин:пароль@адрес/… — символы логина и пароля закодированы. Адрес в журнал не пишется. */
+    private fun withLogin(u: String, user: String, pass: String): String {
+        fun enc(s: String) = java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20")
+        return u.replaceFirst("rtsp://", "rtsp://${enc(user)}:${enc(pass)}@")
+    }
     private fun lost(mp: EmbeddedMediaPlayer) = SwingUtilities.invokeLater {
         if (player === mp) { Dlog.i("camera ${label()} no connection"); state = C.fail(); retryLater() }
     }
 
     private fun stop() {
         main.cancel(RETRY)
+        relay?.kill(); relay = null
         val p = player ?: return
         player = null
         work.execute { runCatching { p.controls().stop(); p.release() } }
@@ -240,5 +256,27 @@ class Cam {
         item { Line(C.size()) { C.sizes.forEachIndexed { i, t -> Chip(t(), size == i) { size = i; prefs.edit().putInt("size", i).apply() } } } }
         item { Line(C.place()) { C.places.forEachIndexed { i, t -> Chip(t(), corner == i) { corner = i; prefs.edit().putInt("corner", i).apply() } } } }
         if (kind != 2) item { Switch(C.hd(), C.hdSub(), hd) { hd = !hd; prefs.edit().putBoolean("hd", hd).apply() } }
+    }
+}
+
+/**
+ * Linux: VLC из репозиториев Ubuntu/Debian собран без live555 и не открывает rtsp://.
+ * ffmpeg принимает поток камеры по TCP и без перекодирования отдаёт видео в VLC как MPEG-TS (нагрузка — доли процента).
+ */
+private class FfmpegRelay(private val url: String) : NonSeekableInputStreamMedia() {
+    @Volatile private var proc: Process? = null
+    override fun onOpenStream(): java.io.InputStream {
+        val p = ProcessBuilder(BIN!!, "-hide_banner", "-loglevel", "error", "-rtsp_transport", "tcp", "-i", url,
+            "-map", "0:v:0", "-c", "copy", "-f", "mpegts", "pipe:1").redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        proc = p
+        return p.inputStream
+    }
+    override fun onGetSize(): Long = 0
+    override fun onCloseStream(s: java.io.InputStream) { runCatching { s.close() }; kill() }
+    fun kill() { proc?.destroy(); proc = null }
+    companion object {
+        private val BIN: String? by lazy { listOf("/usr/bin/ffmpeg", "/usr/local/bin/ffmpeg").firstOrNull { java.io.File(it).canExecute() } }
+        /** Только Linux и только если ffmpeg есть (пакет ставится вместе с программой). Windows и Mac: в VLC есть live555. */
+        val use: Boolean get() = !dev.tv.app.Platform.windows && BIN != null
     }
 }

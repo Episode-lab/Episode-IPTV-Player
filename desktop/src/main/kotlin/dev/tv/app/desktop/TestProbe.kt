@@ -21,8 +21,11 @@ import javax.swing.Timer
  *   key NAME [...]   — key presses (java.awt.event.KeyEvent names without VK_, e.g. DOWN ENTER ESCAPE)
  *   click X Y        — left mouse click in window points
  *   type TEXT        — types text into the focused field
+ *   cam [swap|next]  — open or close the camera window; swap camera and channel; next camera
  */
 object TestProbe {
+    /** «cam» — open or close the camera window (set by Main). */
+    var cam: ((String) -> Unit)? = null
     fun start(w: java.awt.Window) {
         if (!BuildInfo.TEST) return
         val f = File(Platform.dir, "probe.txt")
@@ -37,6 +40,7 @@ object TestProbe {
         val p = l.split(' ')
         when (p[0]) {
             "shot" -> shot(w, p.getOrElse(1) { "shot" })
+            "cam" -> cam?.invoke(p.getOrElse(1) { "" })
             "key" -> for (k in p.drop(1)) {
                 val code = KeyEvent::class.java.getField("VK_$k").getInt(null)
                 val t = target(w)

@@ -106,7 +106,7 @@ val fixDeb = tasks.register("fixDeb") {
             fun run(vararg c: String) { val p = ProcessBuilder(*c).inheritIO().start(); check(p.waitFor() == 0) { c.joinToString(" ") } }
             run("dpkg-deb", "-R", deb.path, root.path)
             val control = File(root, "DEBIAN/control")
-            control.writeText(control.readText().replace(Regex("(?m)^(Depends: .*)$"), "$1, libvlc5, vlc-plugin-base"))
+            control.writeText(control.readText().replace(Regex("(?m)^(Depends: .*)$"), "$1, libvlc5, vlc-plugin-base, ffmpeg"))
             root.walk().filter { it.isFile && it.extension == "desktop" }.forEach { d ->
                 d.writeText(d.readText().replace(Regex("(?m)^Name=.*$"), "Name=$name")
                     .let { if ("StartupWMClass=" in it) it else it.trimEnd() + "\nStartupWMClass=dev-tv-app-desktop-MainKt\n" })

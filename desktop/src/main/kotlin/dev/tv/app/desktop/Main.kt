@@ -55,6 +55,7 @@ fun main() {
                 window.minimumSize = java.awt.Dimension(960, 600)
                 acceptDrops(window, app)
                 TestProbe.start(window)
+                TestProbe.cam = { a -> when (a) { "swap" -> app.cam.swap(); "next" -> app.cam.testStep(); else -> app.cam.toggle(app) } }
                 dev.tv.app.player.VideoFrame.follow(window)
                 app.touch(); app.uiStarted()
             }
