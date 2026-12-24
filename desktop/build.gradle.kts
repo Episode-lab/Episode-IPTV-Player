@@ -76,7 +76,9 @@ compose.desktop {
         nativeDistributions {
             modules("java.sql", "java.xml", "java.naming", "jdk.unsupported")
             targetFormats(TargetFormat.Deb, TargetFormat.Msi)
-            packageName = if (test) "episode-iptv-test" else "episode-iptv"
+            // Linux packages are lower case; on Windows the name is shown in Start and in Apps
+            val onWindows = target == "windows" || (target == "current" && System.getProperty("os.name").startsWith("Windows"))
+            packageName = when { onWindows && test -> "Episode IPTV test"; onWindows -> "Episode IPTV"; test -> "episode-iptv-test"; else -> "episode-iptv" }
             packageVersion = appVersion
             vendor = "Episode Lab"
             description = "Episode IPTV"
@@ -84,7 +86,11 @@ compose.desktop {
                 appCategory = "AudioVideo"; debMaintainer = "epiai.lab@gmail.com"; shortcut = true
                 menuGroup = "AudioVideo"; iconFile.set(project.file("src/main/resources/icon.png"))
             }
-            windows { menuGroup = "Episode Lab"; upgradeUuid = if (test) "6f1f6d55-3c4e-4c58-9a0e-7a1f7b0c2e11" else "0c7c2a5e-8f2b-4d0f-b1a7-5f6e4b9d3a20" }
+            windows {
+                menuGroup = "Episode Lab"; shortcut = true; menu = true; dirChooser = true
+                iconFile.set(project.file("packaging/icon.ico"))
+                upgradeUuid = if (test) "6f1f6d55-3c4e-4c58-9a0e-7a1f7b0c2e11" else "0c7c2a5e-8f2b-4d0f-b1a7-5f6e4b9d3a20"
+            }
         }
     }
 }
