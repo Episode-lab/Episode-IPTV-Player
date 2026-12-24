@@ -32,6 +32,7 @@ cp build/IPTVPlayer "$APP/Contents/MacOS/IPTVPlayer"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp -R Resources/en.lproj "$APP/Contents/Resources/"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp Resources/Manrope.ttf "$APP/Contents/Resources/Manrope.ttf"
 cp Vendor/VLCKit-LICENSE.txt "$APP/Contents/Resources/VLCKit-LICENSE.txt"
 ditto Vendor/VLCKit.framework "$APP/Contents/Frameworks/VLCKit.framework"
 rm -rf "$APP/Contents/Frameworks/VLCKit.framework/Versions/A/Headers" \
