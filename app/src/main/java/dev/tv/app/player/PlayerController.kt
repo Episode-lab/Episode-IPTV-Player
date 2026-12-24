@@ -194,7 +194,7 @@ class PlayerController(private val ctx: Context, private val cfg: (Channel?) -> 
         val c = cfg(channel)
         if (engine == null || (engine is VlcEngine) != vlc) {
             engine?.release(); container.removeAllViews()
-            engine = if (vlc) VlcEngine(ctx, c.bufferSec, c.softVideo, c.level, listener()) else ExoEngine(ctx, c.bufferSec, c.audioLang, c.pcm, c.softVideo, c.level, listener())
+            engine = if (vlc) VlcEngine(ctx, c.bufferSec, c.softVideo, c.level, c.audioLang, listener()) else ExoEngine(ctx, c.bufferSec, c.audioLang, c.pcm, c.softVideo, c.level, listener())
             container.addView(engine!!.view, FrameLayout.LayoutParams(-1, -1))
         }
         startAt = SystemClock.elapsedRealtime(); stallAt = 0

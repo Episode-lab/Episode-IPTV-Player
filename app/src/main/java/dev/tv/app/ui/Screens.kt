@@ -437,7 +437,7 @@ fun SettingsScreen(app: AppState) {
                         item { Line(L.format(), L.formatSub()) { for (a in dev.tv.app.player.Aspect.entries) Chip(aspectTitle(a), s.aspect == a) { app.update { it.copy(aspect = a) } } } }
                     }
                     3 -> {
-                        item { Line(L.audioLang()) { for ((c, t) in listOf("" to L.original(), "ru" to "Русский", "uk" to "Українська", "en" to "English")) Chip(t, s.audioLang == c) { app.update { it.copy(audioLang = c) } } } }
+                        item { Line(L.audioLang()) { for ((c, t) in listOf("" to L.original()) + Lang.entries.map { it.code to it.title }) Chip(t, s.audioLang == c) { app.update { it.copy(audioLang = c) } } } }
                         item { Line(L.audioOut(), L.audioOutSub()) { Chip(L.audioPcm(), s.pcm) { app.update { it.copy(pcm = true) } }; Chip(L.audioDirect(), !s.pcm) { app.update { it.copy(pcm = false) } } } }
                         item { Switch(L.level(), L.levelSub(), s.level) { app.update { it.copy(level = !it.level) } } }
                     }

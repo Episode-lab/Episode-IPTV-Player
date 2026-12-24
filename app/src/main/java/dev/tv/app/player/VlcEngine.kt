@@ -13,7 +13,7 @@ import org.videolan.libvlc.util.VLCVideoLayout
 import dev.tv.app.data.Links
 
 /** Запасной движок: берёт то, что не умеет Media3 (UDP/RTP, RTMP, RTSP, редкие кодеки). */
-class VlcEngine(ctx: Context, private val bufferSec: Int, private val soft: Boolean, level: Boolean, private val out: EngineListener) : Engine {
+class VlcEngine(ctx: Context, private val bufferSec: Int, private val soft: Boolean, level: Boolean, private val audioLang: String, private val out: EngineListener) : Engine {
     override val title = "VLC"
     private val layout = VLCVideoLayout(ctx)
     override val view: View get() = layout
@@ -48,6 +48,7 @@ class VlcEngine(ctx: Context, private val bufferSec: Int, private val soft: Bool
         m.addOption(":network-caching=${(bufferSec * 1000).coerceIn(1500, 20_000)}")
         m.addOption(":http-user-agent=${userAgent ?: Links.UA}")
         if (referrer != null) m.addOption(":http-referrer=$referrer")
+        if (audioLang.isNotEmpty()) m.addOption(":audio-language=$audioLang")
         out.onBuffering()
         work.execute { if (!released) runCatching { player.media = m; m.release(); player.play() } }
     }
