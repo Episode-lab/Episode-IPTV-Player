@@ -102,6 +102,10 @@ internal fun loadSettings(prefs: android.content.SharedPreferences): Settings {
         prefs.getInt("seek", d.seekStep), prefs.getString("epgUrl", "")!!, prefs.getBoolean("idleOn", true), prefs.getInt("idleMin", 180), prefs.getBoolean("autoStart", false), enum("autoScreen", d.autoScreen), prefs.getBoolean("pcmOut", true), prefs.getBoolean("softVideo", false), prefs.getInt("gridCols", 8), prefs.getBoolean("level", true), prefs.getBoolean("autoUpdate", d.autoUpdate), prefs.getInt("menuSize", 0)) }
 }
 
+/** Предыдущий канал по списку недавних (первым в нём стоит текущий); каналы не из открытого плейлиста пропускаем. */
+internal fun previousChannel(recent: List<String>, current: String?, exists: (String) -> Boolean): String? =
+    recent.firstOrNull { it != current && exists(it) }
+
 sealed interface Screen {
     data object Home : Screen
     data object Player : Screen
@@ -221,6 +225,11 @@ class AppState(private val ctx: Context) {
         play(l[((if (i < 0) 0 else i + d) + l.size) % l.size], immediate = false)
     }
     fun byNumber(n: Int) { visible.firstOrNull { it.num == n }?.let { play(it) } }
+    /** Кнопка «Возврат»: канал, который смотрели перед текущим. Повторное нажатие возвращает обратно. */
+    fun previous() {
+        val ch = channel(previousChannel(recent, player.channel?.id) { byId[it] != null }) ?: run { say(L.noPrevious()); return }
+        play(ch)
+    }
     fun toggleFav(ch: Channel) {
         favorites = if (ch.id in favorites) favorites - ch.id else favorites + ch.id
         writeList("fav", favorites)

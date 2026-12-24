@@ -52,4 +52,15 @@ class LogicTest {
         assertEquals(12, p(3840, 2160, 25f, AutoScreen.FULL)); assertEquals(2, p(720, 576, 50f, AutoScreen.FULL))
         assertEquals(3, p(1920, 1080, 23.976f, AutoScreen.FULL)); assertEquals(11, p(3840, 2160, 0f, AutoScreen.FULL))
     }
+
+    @Test fun previousChannel() {
+        val all = setOf("a", "b", "c")
+        assertEquals("b", previousChannel(listOf("a", "b", "c"), "a") { it in all })
+        // после возврата текущим стал «b», список недавних уже переставлен: следующее нажатие ведёт обратно на «a»
+        assertEquals("a", previousChannel(listOf("b", "a", "c"), "b") { it in all })
+        assertEquals("c", previousChannel(listOf("a", "x", "c"), "a") { it in all })
+        assertEquals("a", previousChannel(listOf("a"), null) { it in all })
+        assertNull(previousChannel(listOf("a"), "a") { it in all })
+        assertNull(previousChannel(emptyList(), null) { it in all })
+    }
 }

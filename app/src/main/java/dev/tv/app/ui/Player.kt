@@ -67,7 +67,8 @@ fun PlayerScreen(app: AppState, home: Boolean) {
     LaunchedEffect(ch?.id, pl.archive) { if (ch != null) show() }
     LaunchedEffect(poke, bar, sheet, pl.paused) { if (bar && sheet == null && !pl.paused) { delay(5000); bar = false } }
     LaunchedEffect(bar, sheet, app.panelOpen) { if (!bar && sheet == null && !app.panelOpen) { withFrameNanos { }; runCatching { root.requestFocus() } } }
-    LaunchedEffect(digits) { if (digits.isNotEmpty()) { delay(1500); digits.toIntOrNull()?.let { app.byNumber(it) }; digits = "" } }
+    // одиночный «0» — возврат к прошлому каналу: номера каналов начинаются с 1
+    LaunchedEffect(digits) { if (digits.isNotEmpty()) { delay(1500); if (digits == "0") app.previous() else digits.toIntOrNull()?.let { app.byNumber(it) }; digits = "" } }
     LaunchedEffect(ch) { if (ch == null && !home) app.back() }
 
     BackLayer(enabled = app.cam.shown && app.cam.swapped) { app.cam.swap() }
@@ -87,6 +88,7 @@ fun PlayerScreen(app: AppState, home: Boolean) {
             val n = if (c in 7..16) c - 7 else if (c in 144..153) c - 144 else -1
             when {
                 n >= 0 -> { if (down && digits.length < 4) digits += n; true }
+                c == android.view.KeyEvent.KEYCODE_LAST_CHANNEL -> { if (down) app.previous(); true }
                 c == android.view.KeyEvent.KEYCODE_CHANNEL_UP || c == android.view.KeyEvent.KEYCODE_PAGE_UP || c == android.view.KeyEvent.KEYCODE_DPAD_UP || c == android.view.KeyEvent.KEYCODE_MEDIA_NEXT -> { if (down) app.step(1); true }
                 c == android.view.KeyEvent.KEYCODE_CHANNEL_DOWN || c == android.view.KeyEvent.KEYCODE_PAGE_DOWN || c == android.view.KeyEvent.KEYCODE_DPAD_DOWN || c == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { if (down) app.step(-1); true }
                 c == android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || c == android.view.KeyEvent.KEYCODE_SPACE || c == android.view.KeyEvent.KEYCODE_MEDIA_PLAY || c == android.view.KeyEvent.KEYCODE_MEDIA_PAUSE -> { if (down) { pl.togglePause(); show() }; true }
@@ -176,31 +178,12 @@ private fun Controls(app: AppState, home: Boolean, playBtn: FocusRequester, open
                 }
                 SeekLine(app)
             }
-            // три группы: навигация — управление — сервис
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-              Row(Modifier.weight(1f)) {
-                Ctl(Icons.AutoMirrored.Rounded.FormatListBulleted, L.list()) { if (home) app.panelOpen = true else app.home() }
-                Ctl(Icons.Rounded.Sensors, L.live()) { pl.goLive() }
-                Ctl(Icons.Rounded.Replay, L.archive()) { app.go(Screen.Guide(true, ch?.id)) }
-                Ctl(Icons.Rounded.CalendarMonth, L.guide()) { app.go(Screen.Guide(false, ch?.id)) }
-              }
-                Ctl(Icons.Rounded.SkipPrevious, L.prev()) { app.step(-1) }
-                Ctl(Icons.Rounded.FastRewind, "−${step(app)}") { pl.seekBy(-app.settings.seekStep * 1000L) }
-                Spacer(Modifier.width(6.dp))
-                Press({ pl.togglePause() }, Modifier.size(54.dp), shape = CircleShape, idle = LocalAccent.current, activeBg = Color.White, focus = playBtn) { _ ->
-                    Icon(if (pl.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (pl.paused) L.play() else L.pause(), Modifier.align(Alignment.Center).size(32.dp), Ink)
-                }
-                Spacer(Modifier.width(6.dp))
-                Ctl(Icons.Rounded.FastForward, "+${step(app)}") { pl.seekBy(app.settings.seekStep * 1000L) }
-                Ctl(Icons.Rounded.SkipNext, L.next()) { app.step(1) }
-              Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
-                val fav = ch != null && ch.id in app.favorites
-                Ctl(if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline, L.favShort(), if (fav) LocalAccent.current else TextMain) { ch?.let { app.toggleFav(it) } }
-                if (app.cam.enabled) Ctl(Icons.Rounded.Videocam, L.camera(), if (app.cam.shown) LocalAccent.current else TextMain, onLong = { if (app.cam.shown) app.cam.swap() else app.cam.toggle(app) }) { app.cam.toggle(app) }
-                // настройки — отдельное меню, с просмотром не смешиваем
-                Ctl(Icons.Rounded.Settings, L.settings()) { open(Sheet.MENU) }
-                if (!home) Ctl(Icons.Rounded.Stop, L.stop()) { pl.stop() }
-              }
+            // три группы: навигация — управление — сервис. Середина стоит по центру, поэтому края делят место поровну.
+            // На узком экране кнопки сужаются, чтобы поместились все
+            val side = maxOf(5, 2 + (if (app.cam.enabled) 1 else 0) + (if (!home) 1 else 0))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val w = ((maxWidth - 66.dp) / (4 + 2 * side)).coerceAtMost(70.dp)
+                CompositionLocalProvider(LocalCtlWidth provides w) { Buttons(app, home, playBtn, open) }
             }
         }
     }
@@ -208,8 +191,42 @@ private fun Controls(app: AppState, home: Boolean, playBtn: FocusRequester, open
 }
 
 @Composable
+private fun Buttons(app: AppState, home: Boolean, playBtn: FocusRequester, open: (Sheet) -> Unit) {
+    val pl = app.player
+    val ch = pl.channel
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      Row(Modifier.weight(1f)) {
+        Ctl(Icons.AutoMirrored.Rounded.FormatListBulleted, L.list()) { if (home) app.panelOpen = true else app.home() }
+        Ctl(Icons.AutoMirrored.Rounded.Undo, L.lastCh()) { app.previous() }
+        Ctl(Icons.Rounded.Sensors, L.live()) { pl.goLive() }
+        Ctl(Icons.Rounded.Replay, L.archive()) { app.go(Screen.Guide(true, ch?.id)) }
+        Ctl(Icons.Rounded.CalendarMonth, L.guide()) { app.go(Screen.Guide(false, ch?.id)) }
+      }
+        Ctl(Icons.Rounded.SkipPrevious, L.prev()) { app.step(-1) }
+        Ctl(Icons.Rounded.FastRewind, "−${step(app)}") { pl.seekBy(-app.settings.seekStep * 1000L) }
+        Spacer(Modifier.width(6.dp))
+        Press({ pl.togglePause() }, Modifier.size(54.dp), shape = CircleShape, idle = LocalAccent.current, activeBg = Color.White, focus = playBtn) { _ ->
+            Icon(if (pl.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (pl.paused) L.play() else L.pause(), Modifier.align(Alignment.Center).size(32.dp), Ink)
+        }
+        Spacer(Modifier.width(6.dp))
+        Ctl(Icons.Rounded.FastForward, "+${step(app)}") { pl.seekBy(app.settings.seekStep * 1000L) }
+        Ctl(Icons.Rounded.SkipNext, L.next()) { app.step(1) }
+      Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
+        val fav = ch != null && ch.id in app.favorites
+        Ctl(if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline, L.favShort(), if (fav) LocalAccent.current else TextMain) { ch?.let { app.toggleFav(it) } }
+        if (app.cam.enabled) Ctl(Icons.Rounded.Videocam, L.camera(), if (app.cam.shown) LocalAccent.current else TextMain, onLong = { if (app.cam.shown) app.cam.swap() else app.cam.toggle(app) }) { app.cam.toggle(app) }
+        // настройки — отдельное меню, с просмотром не смешиваем
+        Ctl(Icons.Rounded.Settings, L.settings()) { open(Sheet.MENU) }
+        if (!home) Ctl(Icons.Rounded.Stop, L.stop()) { pl.stop() }
+      }
+    }
+}
+
+private val LocalCtlWidth = compositionLocalOf { 70.dp }
+
+@Composable
 private fun Ctl(icon: ImageVector, label: String, tint: Color = TextMain, onLong: (() -> Unit)? = null, run: () -> Unit) =
-    Press(run, Modifier.size(70.dp, 54.dp), onLong = onLong, shape = RoundedCornerShape(14.dp)) { a ->
+    Press(run, Modifier.size(LocalCtlWidth.current, 54.dp), onLong = onLong, shape = RoundedCornerShape(14.dp)) { a ->
         Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
             Icon(icon, null, Modifier.size(24.dp), onPress(a, tint))
             Txt(label, 10.5.sp, onPress(a, TextDim), FontWeight.SemiBold, lineHeight = 13.sp)

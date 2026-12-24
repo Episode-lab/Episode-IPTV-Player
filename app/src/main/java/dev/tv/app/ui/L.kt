@@ -38,6 +38,8 @@ object L {
     val list = T("Список", "Список", "List")
     val prev = T("Пред.", "Попер.", "Prev")
     val next = T("След.", "Наст.", "Next")
+    val lastCh = T("Возврат", "Повернення", "Last ch.")
+    val noPrevious = T("Предыдущего канала нет", "Попереднього каналу немає", "No previous channel")
     val pause = T("Пауза", "Пауза", "Pause")
     val play = T("Смотреть", "Дивитися", "Play")
     val live = T("Эфир", "Ефір", "Live")
