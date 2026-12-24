@@ -140,7 +140,7 @@ class UpdateTest {
         assertEquals("v1.2 auto-check off stays off", UpdFreq.OFF, loadSettings(FakePrefs(mapOf("autoUpdate" to false))).updFreq)
         assertEquals(UpdFreq.DAILY, loadSettings(FakePrefs(mapOf("autoUpdate" to true))).updFreq)
         assertEquals("v1.3 key wins", UpdFreq.WEEKLY, loadSettings(FakePrefs(mapOf("autoUpdate" to false, "updFreq" to "WEEKLY"))).updFreq)
-        assertEquals("v1.3: panels keep the v1.2 look", 1, s.panelAlpha)
+        assertEquals("v1.3: panels are opaque by default", 0, s.panelAlpha)
         assertEquals(3, loadSettings(FakePrefs(mapOf("panelAlpha" to 3))).panelAlpha)
         // пустые настройки (первая установка) и испорченное значение — значения по умолчанию
         assertEquals(Settings(), loadSettings(FakePrefs(emptyMap())))
