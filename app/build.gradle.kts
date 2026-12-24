@@ -12,8 +12,8 @@ android {
         // 35: Google Play Protect блокирует приложения, у которых targetSdk ниже уровня Android на устройстве больше чем на 2.
         // Файлы с флешки на Android 11+ открываются ещё и через системный выбор файлов (см. FilePick).
         targetSdk = 35
-        versionCode = 3
-        versionName = "v1.2"
+        versionCode = 4
+        versionName = "v1.3"
         // armeabi-v7a — приставки; arm64-v8a — телефоны и новые приставки
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
@@ -40,7 +40,7 @@ android {
     productFlavors {
         // Название для пользователя меняется, идентификатор пакета — нет (иначе обновление не встанет поверх старой версии).
         create("v1") { dimension = "kind"; resValue("string", "app_name", "Episode IPTV") }
-        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.2c"; resValue("string", "app_name", "Episode IPTV cam") }
+        create("v1c") { dimension = "kind"; applicationIdSuffix = ".cam"; versionName = "v1.3c"; resValue("string", "app_name", "Episode IPTV cam") }
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
