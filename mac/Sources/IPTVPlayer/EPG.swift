@@ -5,6 +5,8 @@ struct Programme: Codable, Hashable {
     let stop: Date
     let title: String
     let desc: String?
+
+    func isOn(at t: Date) -> Bool { start <= t && t < stop }
 }
 
 struct EPGData: Codable {
@@ -12,12 +14,15 @@ struct EPGData: Codable {
     var schedule: [String: [Programme]] = [:]
     /// нормализованное display-name → xmltv channel id
     var names: [String: String] = [:]
+    /// xmltv channel id → ссылка на логотип
+    var icons: [String: String] = [:]
     var fetched = Date()
     var source = ""
 
     mutating func merge(_ other: EPGData) {
         for (id, list) in other.schedule { schedule[id, default: []] += list }
         for (name, id) in other.names where names[name] == nil { names[name] = id }
+        for (id, url) in other.icons where icons[id] == nil { icons[id] = url }
     }
 
     mutating func finalize() {
@@ -34,23 +39,55 @@ final class EPGStore: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var status = ""
     private var cacheReady = false
-    private var pendingRefresh: (urls: [String], force: Bool)?
+    private var pending: (urls: [String], back: TimeInterval, force: Bool)?
 
-    func programmes(for channel: Channel) -> [Programme] {
-        guard let data else { return [] }
-        if let id = channel.tvgID?.lowercased(), let list = data.schedule[id] { return list }
+    /// Идентификатор канала в телепрограмме: по tvg-id, затем по названию.
+    func xmltvID(for channel: Channel) -> String? {
+        guard let data else { return nil }
+        if let id = channel.tvgID?.lowercased(), data.schedule[id] != nil || data.icons[id] != nil { return id }
         for name in [channel.tvgName, channel.name].compactMap({ $0 }) {
-            if let id = data.names[Self.normalize(name)], let list = data.schedule[id] { return list }
+            if let id = data.names[M3UParser.normalize(name)] { return id }
         }
-        return []
+        return nil
     }
 
-    func nowNext(for channel: Channel, at now: Date = Date()) -> (now: Programme?, next: Programme?) {
-        let list = programmes(for: channel)
-        if let i = list.firstIndex(where: { $0.start <= now && now < $0.stop }) {
-            return (list[i], i + 1 < list.count ? list[i + 1] : nil)
+    func programmes(for channel: Channel) -> [Programme] {
+        guard let id = xmltvID(for: channel) else { return [] }
+        return data?.schedule[id] ?? []
+    }
+
+    /// Передача, которая идёт в момент t.
+    func programme(for channel: Channel, at t: Date = Date()) -> Programme? {
+        Self.at(programmes(for: channel), t)
+    }
+
+    /// Логотип: сначала из плейлиста, потом из телепрограммы.
+    func logo(for channel: Channel) -> URL? {
+        if let logo = channel.logo { return logo }
+        guard let id = xmltvID(for: channel), let s = data?.icons[id] else { return nil }
+        return URL(string: s.replacingOccurrences(of: #"^https?://(www\.)?epg\.one/"#, with: "https://cdn.epg.one/", options: .regularExpression))
+    }
+
+    /// Поиск по названиям передач: xmltv id → передача, новые сверху.
+    func search(_ query: String, from: Date, to: Date, limit: Int) -> [(String, Programme)] {
+        guard let data else { return [] }
+        var out: [(String, Programme)] = []
+        for (id, list) in data.schedule {
+            for p in list where p.start >= from && p.start <= to && p.title.localizedCaseInsensitiveContains(query) {
+                out.append((id, p))
+            }
         }
-        return (nil, list.first { $0.start > now })
+        return Array(out.sorted { $0.1.start > $1.1.start }.prefix(limit))
+    }
+
+    /// Двоичный поиск передачи, идущей в момент t.
+    nonisolated static func at(_ list: [Programme], _ t: Date) -> Programme? {
+        var lo = 0, hi = list.count - 1, r = -1
+        while lo <= hi {
+            let m = (lo + hi) / 2
+            if list[m].start <= t { r = m; lo = m + 1 } else { hi = m - 1 }
+        }
+        return r >= 0 && t < list[r].stop ? list[r] : nil
     }
 
     func loadCache() {
@@ -64,50 +101,49 @@ final class EPGStore: ObservableObject {
                 status = Self.summary(cached)
             }
             cacheReady = true
-            if let p = pendingRefresh {
-                pendingRefresh = nil
-                refresh(urls: p.urls, force: p.force)
+            if let p = pending {
+                pending = nil
+                refresh(urls: p.urls, back: p.back, force: p.force)
             }
         }
     }
 
-    func refresh(urls: [String], force: Bool) {
+    /// Загружает программу. back — сколько секунд назад хранить (глубина архива каналов).
+    func refresh(urls: [String], back: TimeInterval, force: Bool) {
         guard cacheReady else {
-            pendingRefresh = (urls, force || (pendingRefresh?.force ?? false))
+            pending = (urls, back, force || (pending?.force ?? false))
             return
         }
         guard !isLoading else { return }
         guard !urls.isEmpty else {
-            status = tr("В плейлисте нет ссылки на телепрограмму — укажите её вручную.")
+            status = tr("В плейлисте нет ссылки на программу")
             return
         }
-        let key = urls.joined(separator: ",")
+        let key = urls.joined(separator: ",") + "|\(Int(back))"
         if !force, let data, data.source == key, Date().timeIntervalSince(data.fetched) < 12 * 3600 { return }
 
         isLoading = true
-        status = tr("Загрузка телепрограммы…")
+        status = tr("Скачиваю программу") + "…"
         Task {
             do {
-                var result = try await Self.fetch(urls: urls)
+                var result = try await Self.fetch(urls: urls, back: back)
                 result.source = key
                 data = result
                 status = Self.summary(result)
                 let snapshot = result
                 Task.detached { try? JSONEncoder().encode(snapshot).write(to: AppPaths.epgCache) }
             } catch {
-                status = String(format: tr("Ошибка загрузки телепрограммы: %@"), error.localizedDescription)
+                status = tr("Не удалось загрузить программу")
             }
             isLoading = false
         }
     }
 
     private static func summary(_ d: EPGData) -> String {
-        let f = DateFormatter()
-        f.dateStyle = .short; f.timeStyle = .short
-        return String(format: tr("Каналов в программе: %d. Обновлено %@."), d.schedule.count, f.string(from: d.fetched))
+        tr("Программа готова, каналов") + ": \(d.schedule.count)"
     }
 
-    nonisolated static func fetch(urls: [String]) async throws -> EPGData {
+    nonisolated static func fetch(urls: [String], back: TimeInterval) async throws -> EPGData {
         var merged = EPGData()
         var lastError: Error?
         for s in urls {
@@ -119,7 +155,9 @@ final class EPGStore: ObservableObject {
                 } else if let u = URL(string: s), u.isFileURL {
                     file = u
                 } else if let u = URL(string: s), u.scheme != nil {
-                    let (tmp, resp) = try await URLSession.shared.download(from: u)
+                    var req = URLRequest(url: u, timeoutInterval: 60)
+                    req.setValue(Links.userAgent, forHTTPHeaderField: "User-Agent")
+                    let (tmp, resp) = try await URLSession.shared.download(for: req)
                     if let http = resp as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
                         throw URLError(.badServerResponse)
                     }
@@ -127,7 +165,7 @@ final class EPGStore: ObservableObject {
                     downloaded = true
                 } else { continue }
                 defer { if downloaded { try? FileManager.default.removeItem(at: file) } }
-                merged.merge(try XMLTV.parse(file: file))
+                merged.merge(try XMLTV.parse(file: file, back: back))
             } catch {
                 lastError = error
             }
@@ -137,29 +175,20 @@ final class EPGStore: ObservableObject {
         merged.fetched = Date()
         return merged
     }
-
-    nonisolated static func normalize(_ name: String) -> String {
-        var s = name.lowercased().filter { $0.isLetter || $0.isNumber }
-        for suffix in ["uhd", "fhd", "hd", "4k", "8k"] where s.hasSuffix(suffix) && s.count > suffix.count {
-            s.removeLast(suffix.count)
-            break
-        }
-        return s
-    }
 }
 
-/// Потоковый разбор XMLTV (обычный или .gz). Хранит только окно −6 ч…+48 ч от текущего момента.
+/// Потоковый разбор XMLTV (обычный или .gz). Хранит окно от глубины архива (минус 6 ч) до +3 суток.
 enum XMLTV {
     struct ParseError: LocalizedError {
         var errorDescription: String? { tr("Файл телепрограммы не распознан (ожидается XMLTV).") }
     }
 
-    static func parse(file: URL, now: Date = Date()) throws -> EPGData {
+    static func parse(file: URL, now: Date = Date(), back: TimeInterval = 0) throws -> EPGData {
         let (xml, isTemp) = try gunzipIfNeeded(file)
         defer { if isTemp { try? FileManager.default.removeItem(at: xml) } }
         guard let stream = InputStream(url: xml) else { throw ParseError() }
         let parser = XMLParser(stream: stream)
-        let delegate = Delegate(now: now)
+        let delegate = Delegate(now: now, back: back)
         parser.delegate = delegate
         _ = parser.parse()
         guard !delegate.data.schedule.isEmpty || !delegate.data.names.isEmpty else {
@@ -173,18 +202,8 @@ enum XMLTV {
         let magic = try handle.read(upToCount: 2) ?? Data()
         try handle.close()
         guard magic == Data([0x1f, 0x8b]) else { return (url, false) }
-
         let out = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".xml")
-        FileManager.default.createFile(atPath: out.path, contents: nil)
-        let outHandle = try FileHandle(forWritingTo: out)
-        defer { try? outHandle.close() }
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/gzip")
-        p.arguments = ["-dc", url.path]
-        p.standardOutput = outHandle
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else { throw ParseError() }
+        do { try Links.gunzip(url, to: out) } catch { throw ParseError() }
         return (out, true)
     }
 
@@ -198,15 +217,20 @@ enum XMLTV {
         private var start: Date?, stop: Date?
         private var title: String?, desc: String?
 
-        init(now: Date) {
-            lo = now.addingTimeInterval(-6 * 3600)
-            hi = now.addingTimeInterval(48 * 3600)
+        init(now: Date, back: TimeInterval) {
+            lo = now.addingTimeInterval(-back - 6 * 3600)
+            hi = now.addingTimeInterval(3 * 86400)
         }
 
         func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?,
                     qualifiedName: String?, attributes a: [String: String] = [:]) {
             switch name {
             case "channel": channelID = a["id"]
+            case "icon":
+                if let id = channelID?.lowercased(), progChannel == nil, data.icons[id] == nil,
+                   let src = a["src"], src.hasPrefix("http") {
+                    data.icons[id] = src
+                }
             case "programme":
                 progChannel = a["channel"]
                 start = XMLTV.date(a["start"]); stop = XMLTV.date(a["stop"])
@@ -229,7 +253,7 @@ enum XMLTV {
             switch name {
             case "display-name":
                 if let id = channelID, progChannel == nil {
-                    let key = EPGStore.normalize(text)
+                    let key = M3UParser.normalize(text)
                     if !key.isEmpty, data.names[key] == nil { data.names[key] = id.lowercased() }
                 }
             case "title": if title == nil { title = text.trimmingCharacters(in: .whitespacesAndNewlines) }

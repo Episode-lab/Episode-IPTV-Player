@@ -2,6 +2,29 @@
 // © 2026 Episode Lab
 import AppKit
 
+/// Состояние проверки для раздела «Обновления» в настройках.
+@MainActor
+final class UpdateStatus: ObservableObject {
+    static let shared = UpdateStatus()
+    @Published var checking = false
+    @Published var text: String?
+    @Published var newer = false
+}
+
+/// Частота автопроверки (как UpdFreq в Android). Ключ «updFreq»; без него берётся ключ v1.2 «updateAutoCheck»: вкл — раз в сутки.
+enum UpdFreq: String, CaseIterable {
+    case start = "START", daily = "DAILY", weekly = "WEEKLY", off = "OFF"
+
+    var title: String {
+        switch self {
+        case .start: return tr("При запуске")
+        case .daily: return tr("Раз в день")
+        case .weekly: return tr("Раз в неделю")
+        case .off: return tr("Выкл")
+        }
+    }
+}
+
 /// Проверка новой версии на GitHub. Ничего не скачивает и не ставит: при новой версии открывает страницу релиза в браузере.
 /// Запрос передаёт только заголовок User-Agent с номером версии.
 enum UpdateCheck {
@@ -38,18 +61,34 @@ enum UpdateCheck {
         return false
     }
 
-    /// Проверка при запуске: включена по умолчанию, не чаще раза в сутки, ошибки не показываются.
-    @MainActor static func atLaunch() {
+    /// Повторная автопроверка: не чаще, чем раз в period, и не раньше, чем кончится «напомнить позже» (как UpdateLogic.dueAuto в Android).
+    static func dueAuto(now: TimeInterval, last: TimeInterval, snooze: TimeInterval, period: TimeInterval = day) -> Bool {
+        now >= snooze && (now - last >= period || now < last)
+    }
+
+    /// Пора ли автопроверке. cold — приложение только что запустилось; иначе его снова сделали активным.
+    static func dueAuto(_ f: UpdFreq, cold: Bool, now: TimeInterval, last: TimeInterval, snooze: TimeInterval) -> Bool {
+        switch f {
+        case .off: return false
+        case .start: return cold && dueAuto(now: now, last: last, snooze: snooze, period: 0)
+        case .daily: return dueAuto(now: now, last: last, snooze: snooze, period: day)
+        case .weekly: return dueAuto(now: now, last: last, snooze: snooze, period: 7 * day)
+        }
+    }
+
+    /// Автопроверка по расписанию из настроек; ошибки не показываются.
+    @MainActor static func auto(_ f: UpdFreq, cold: Bool) {
         let d = AppPaths.defaults
-        d.register(defaults: [autoKey: true])
-        let now = Date().timeIntervalSince1970
-        guard d.bool(forKey: autoKey), now >= d.double(forKey: snoozeKey),
-              now - d.double(forKey: lastKey) >= day || now < d.double(forKey: lastKey) else { return }
+        guard dueAuto(f, cold: cold, now: Date().timeIntervalSince1970, last: d.double(forKey: lastKey), snooze: d.double(forKey: snoozeKey)) else { return }
         Task { await run(manual: false) }
     }
 
     /// Пункт меню «Проверить обновления…»: результат показывается всегда.
     @MainActor static func run(manual: Bool) async {
+        let status = UpdateStatus.shared
+        guard !status.checking else { return }
+        status.checking = true
+        defer { status.checking = false }
         AppPaths.defaults.set(Date().timeIntervalSince1970, forKey: lastKey)
         var req = URLRequest(url: api, timeoutInterval: 20)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -63,15 +102,21 @@ enum UpdateCheck {
                   let o = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let tag = o["tag_name"] as? String, parse(tag) != nil else {
                 text = code == 403 || code == 429 ? tr("GitHub временно ограничил запросы. Попробуйте позже.") : String(format: tr("GitHub ответил ошибкой %d."), code)
+                status.text = text
+                status.newer = false
                 if manual { alert(tr("Не удалось проверить обновления"), text, newer: false) }
                 return
             }
             newer = isNewer(tag, than: current)
             text = newer ? String(format: tr("Доступна версия %@. У вас %@."), tag, current) : String(format: tr("У вас последняя версия (%@)."), current)
         } catch {
+            status.text = tr("Нет связи с GitHub. Проверьте интернет.")
+            status.newer = false
             if manual { alert(tr("Не удалось проверить обновления"), tr("Нет связи с GitHub. Проверьте интернет."), newer: false) }
             return
         }
+        status.text = text
+        status.newer = newer
         if newer || manual { alert(newer ? tr("Доступна новая версия") : tr("Обновлений нет"), text, newer: newer) }
     }
 
