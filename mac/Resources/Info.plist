@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key><string>Episode IPTV</string>
-    <key>CFBundleDisplayName</key><string>Episode IPTV for Mac</string>
+    <key>CFBundleDisplayName</key><string>Episode IPTV</string>
     <key>CFBundleIdentifier</key><string>local.iptvplayer.app</string>
     <key>CFBundleExecutable</key><string>IPTVPlayer</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.3.0</string>
-    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleVersion</key><string>5</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string><string>uk</string><string>de</string><string>fr</string><string>tr</string><string>es</string></array>
