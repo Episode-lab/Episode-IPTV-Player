@@ -277,6 +277,8 @@ gradlew.bat packageReleaseMsi   # Windows: .msi
 
 [Mozilla Public License 2.0](LICENSE). Якщо ви змінюєте файли цього проєкту, змінені файли лишаються під MPL 2.0, і ви зберігаєте повідомлення про авторські права. © 2026 Episode Lab.
 
+Сторонні компоненти та їхні ліцензії: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (англійською).
+
 > **Про переклад.** Цю сторінку переклала модель. У тексті можливі помилки. Якщо ви помітили помилку, напишіть на epiai.lab@gmail.com або [відкрийте звернення на GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) і вкажіть, де вона.
 >
 > Якщо цей переклад і англійський текст розходяться, чинним є англійський текст.

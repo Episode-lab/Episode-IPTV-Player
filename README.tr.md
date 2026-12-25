@@ -277,6 +277,8 @@ Hesap yok, analiz yok, geliştiricinin sunucusu yok. Uygulama, eklediğiniz oyna
 
 [Mozilla Public License 2.0](LICENSE). Bu projenin dosyalarını değiştirirseniz değiştirilen dosyalar MPL 2.0 altında kalır ve telif hakkı bildirimlerini korursunuz. © 2026 Episode Lab.
 
+Üçüncü taraf bileşenler ve lisansları: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (İngilizce).
+
 > **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
 >
 > Bu çeviri ile İngilizce metin arasında fark olursa İngilizce metin geçerlidir.

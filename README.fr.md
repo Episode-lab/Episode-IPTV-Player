@@ -277,6 +277,8 @@ Pas de compte, pas d'analyse, pas de serveur du développeur. L'application se c
 
 [Mozilla Public License 2.0](LICENSE). Si vous modifiez des fichiers de ce projet, les fichiers modifiés restent sous MPL 2.0 et vous conservez les mentions de droit d'auteur. © 2026 Episode Lab.
 
+Composants tiers et leurs licences : [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (en anglais).
+
 > **À propos de la traduction.** Cette page a été traduite par un modèle d'IA et peut contenir des erreurs. Si vous remarquez une erreur, écrivez à epiai.lab@gmail.com ou [ouvrez un ticket sur GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) en indiquant l'endroit concerné.
 >
 > En cas de divergence entre cette traduction et le texte anglais, le texte anglais prévaut.

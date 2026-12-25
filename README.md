@@ -276,3 +276,5 @@ No account, no analytics, no server of the developer. The app connects to the pl
 ## License
 
 [Mozilla Public License 2.0](LICENSE). If you change files of this project, the changed files stay under MPL 2.0 and you keep the copyright notices. © 2026 Episode Lab.
+
+Third-party components and their licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

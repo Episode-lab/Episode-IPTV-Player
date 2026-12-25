@@ -277,4 +277,6 @@ gradlew.bat packageReleaseMsi   # Windows: .msi
 
 [Mozilla Public License 2.0](LICENSE). Если вы меняете файлы проекта, изменённые файлы остаются под MPL 2.0, а уведомления об авторских правах сохраняются. © 2026 Episode Lab.
 
+Сторонние компоненты и их лицензии: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (на английском).
+
 > Если этот текст расходится с английским, действует английский текст.
