@@ -208,8 +208,7 @@ Die vier Apps teilen sich die Bildschirme und die meisten Funktionen. Dies sind 
 
 ## Bekannte Einschränkungen
 
-- Die endgültigen deb- und MSI-Dateien wurden nicht ausgeführt. Die endgültige DMG-Datei wurde geöffnet und im Demomodus gestartet. Die endgültige APK wurde auf einem Android-14-Emulator ausgeführt; sie wurde nicht auf einer TV-Box installiert.
-- Der Windows-Installer mit VLC darin wurde nicht auf einem Computer ohne VLC ausgeführt.
+- Endgültige Dateien: Das MSI wurde unter Windows 10 in einer virtuellen Maschine ohne System-VLC installiert und gestartet (das VLC aus dem Installer wurde verwendet); Video wurde in einem Test-Build aus demselben Code geprüft. Das deb wurde ohne Installation gestartet; Video unter Linux wurde in einem Test-Build aus demselben Code geprüft. Das DMG wurde im Demo-Modus gestartet; das APK lief in einem Android-14-Emulator, nicht auf einer TV-Box.
 - Das Update von 1.2 innerhalb der App wurde auf keiner Plattform ausgeführt.
 - Windows: Ton, Hardware-Dekodierung und Start mit Windows wurden nicht geprüft. Unter Windows wurde nur die englische Oberfläche geprüft.
 - Windows und Linux: Die Auflösungswahl ist noch nicht verfügbar.

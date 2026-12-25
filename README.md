@@ -208,8 +208,7 @@ The four apps share the screens and most functions. These are the differences:
 
 ## Known limits
 
-- The final deb and MSI files were not run. The final DMG was opened and started in demo mode. The final APK was run on an Android 14 emulator; it was not installed on a TV box.
-- The Windows installer with VLC inside was not run on a computer without VLC.
+- Final files: the MSI was installed and started on Windows 10 in a virtual machine without a system VLC (the VLC inside the installer was used); video was checked in a trial build from the same code. The deb was started without installing it; video on Linux was checked in a trial build from the same code. The DMG was started in demo mode; the APK was run on an Android 14 emulator, not on a TV box.
 - The update from 1.2 inside the app was not run on any platform.
 - Windows: sound, hardware decoding and start with Windows were not checked. Only the English interface was checked on Windows.
 - Windows and Linux: resolution choice is not available yet.

@@ -208,8 +208,7 @@ Dört uygulama ekranları ve işlevlerin çoğunu paylaşır. Farklar şunlardı
 
 ## Bilinen sınırlamalar
 
-- Son deb ve MSI dosyaları çalıştırılmadı. Son DMG açıldı ve demo modunda başlatıldı. Son APK bir Android 14 emülatöründe çalıştırıldı; bir TV box cihazına kurulmadı.
-- İçinde VLC bulunan Windows kurulum dosyası, VLC olmayan bir bilgisayarda çalıştırılmadı.
+- Son dosyalar: MSI, sistemde VLC bulunmayan bir sanal makinede Windows 10 üzerine kuruldu ve başlatıldı (kurulum dosyasındaki VLC kullanıldı); video aynı koddan yapılmış bir deneme sürümünde denendi. deb kurulmadan başlatıldı; Linux'ta video aynı koddan yapılmış bir deneme sürümünde denendi. DMG demo modunda başlatıldı; APK bir TV kutusunda değil, Android 14 emülatöründe çalıştırıldı.
 - Uygulama içinden 1.2 sürümünden güncelleme hiçbir platformda çalıştırılmadı.
 - Windows: ses, donanım kod çözme ve Windows ile başlatma denetlenmedi. Windows'ta yalnızca İngilizce arayüz denetlendi.
 - Windows ve Linux: çözünürlük seçimi henüz yoktur.
