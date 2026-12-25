@@ -43,6 +43,9 @@ val Manrope: FontFamily = manropeBytes?.let { b ->
 /** Only VLC on a computer. */
 const val ENGINE_CHOICE = false
 
+/** VLC on a computer gives no list of video tracks, so the player menu has no «Quality» item. */
+const val QUALITY_CHOICE = false
+
 fun repeatCount(@Suppress("UNUSED_PARAMETER") e: KeyEvent): Int = KeyRepeat.count
 
 object KeyRepeat { @Volatile var count = 0 }

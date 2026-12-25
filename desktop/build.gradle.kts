@@ -75,6 +75,8 @@ compose.desktop {
         }
         nativeDistributions {
             modules("java.sql", "java.xml", "java.naming", "jdk.unsupported")
+            // packaging/resources/windows/vlc: VLC for the Windows installer; filled at build time, not kept in git
+            appResourcesRootDir.set(project.layout.projectDirectory.dir("packaging/resources"))
             targetFormats(TargetFormat.Deb, TargetFormat.Msi)
             // Linux packages are lower case; on Windows the name is shown in Start and in Apps
             val onWindows = target == "windows" || (target == "current" && System.getProperty("os.name").startsWith("Windows"))

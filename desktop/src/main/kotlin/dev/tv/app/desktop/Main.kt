@@ -38,9 +38,23 @@ import java.awt.dnd.DropTargetDropEvent
 import java.io.File
 import android.view.KeyEvent as Remote
 
+/**
+ * The Windows installer carries VLC in «resources/vlc» (libvlc.dll, libvlccore.dll, plugins).
+ * vlcj looks in jna.library.path first and takes the plugins folder next to libvlc.dll, so a VLC
+ * installed on the computer is not needed. Without that folder (Linux, an older install) the usual search runs.
+ */
+private fun useBundledVlc() {
+    val dir = System.getProperty("compose.application.resources.dir")?.let { java.io.File(it, "vlc") } ?: return
+    if (!java.io.File(dir, "libvlc.dll").isFile) return
+    val old = System.getProperty("jna.library.path")
+    System.setProperty("jna.library.path", if (old.isNullOrEmpty()) dir.path else dir.path + java.io.File.pathSeparator + old)
+    Dlog.i("bundled VLC: ${dir.path}")
+}
+
 fun main() {
     Dlog.i("app start ${Platform.name} ${BuildInfo.VERSION} java=${System.getProperty("java.version")} os=${System.getProperty("os.name")}")
     limitMallocArenas()
+    useBundledVlc()
     if (!Vlc.available) { noVlc(); return }
     application {
         val ws = rememberWindowState(size = DpSize(1280.dp, 760.dp))

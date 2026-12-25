@@ -26,6 +26,9 @@ val Manrope = if (Build.VERSION.SDK_INT >= 26) FontFamily(
 /** The player has more than one engine to choose from (Media3 and VLC). */
 const val ENGINE_CHOICE = true
 
+/** The engine can list video tracks (resolutions), so the player menu shows «Quality». */
+const val QUALITY_CHOICE = true
+
 /** How many times a held key has repeated. */
 fun repeatCount(e: KeyEvent): Int = e.nativeKeyEvent.repeatCount
 
