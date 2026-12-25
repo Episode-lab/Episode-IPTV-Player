@@ -8,3 +8,6 @@ local.properties
 *.jks
 *.keystore
 hs_err_pid*.log
+
+# VLC files for the Windows installer (copied in at build time)
+desktop/packaging/resources/windows/
