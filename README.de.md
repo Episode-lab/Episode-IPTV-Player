@@ -23,8 +23,8 @@
 | Datei | Für | Was es ist |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 oder neuer, ARM 32/64 Bit | Episode IPTV für Android-TV-Boxen, Smartphones und Tablets, mit dem Kamerafenster. Die Datei behält ihren alten Namen, damit sich Version 1.2 mit Kamera selbst aktualisieren kann. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 oder neuer, Intel und Apple Silicon | Episode IPTV for Mac. Im Finder heißt die App weiterhin „Episode IPTV for Mac“. Siehe [`mac/README.de.md`](mac/README.de.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 und 11, 64 Bit | Episode IPTV für Windows. Benötigt VLC 3.0 (64 Bit), getrennt installiert. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 oder neuer, Intel und Apple Silicon | Episode IPTV for Mac. Siehe [`mac/README.de.md`](mac/README.de.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 und 11, 64 Bit | Episode IPTV für Windows. Enthält Komponenten des VLC media player von VideoLAN, lizenziert unter LGPL/GPL; Quelle: videolan.org. |
 | `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV für Linux. apt installiert libvlc5, vlc-plugin-base und ffmpeg mit. |
 
 Alle Dateien finden Sie auf der Seite des [neuesten Releases](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
@@ -57,7 +57,7 @@ Alle Dateien finden Sie auf der Seite des [neuesten Releases](https://github.com
 | Android-TV-Box oder Android TV, Android 7.0 oder neuer | `Episode-IPTV-cam.apk` | Für Fernbedienung oder Air-Maus gemacht. Frühere Versionen wurden auf Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) und Allwinner H6 (Android 9) geprüft. Version 1.3 wurde auf der H618-Box geprüft. |
 | Android-Smartphone oder -Tablet, Android 7.0 oder neuer | `Episode-IPTV-cam.apk` | Die Bildschirme sind für ein TV-Gerät gestaltet. Sie funktionieren auch mit Touch. Die App läuft immer im Querformat. |
 | Mac mit Intel oder Apple Silicon, macOS 13 Ventura oder neuer | `Episode-IPTV-for-Mac-1.3.0.dmg` | Universal-Build. macOS 12 und älter werden **nicht unterstützt**. |
-| PC mit Windows 10 oder 11, 64 Bit | `episode-iptv-1.3.0-x64.msi` | Benötigt VLC 3.0 (64 Bit). Es gibt keinen Build für Windows auf ARM. |
+| PC mit Windows 10 oder 11, 64 Bit | `episode-iptv-1.3.0-x64.msi` | VLC ist im Installer enthalten. Es gibt keinen Build für Windows auf ARM. |
 | PC mit Linux x86-64 | `episode-iptv_1.3.0-1_amd64.deb` | Nur unter Ubuntu 26.04 geprüft. Es gibt keinen ARM64-Build. |
 
 ## Was die App kann
@@ -164,7 +164,7 @@ adb install -r Episode-IPTV-cam.apk
 ### Mac
 
 1. Laden Sie `Episode-IPTV-for-Mac-1.3.0.dmg` vom [neuesten Release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) herunter und öffnen Sie sie.
-2. Ziehen Sie **Episode IPTV for Mac** in den Ordner **Programme**.
+2. Ziehen Sie **Episode IPTV** in den Ordner **Programme**. Wenn Sie die ältere App „Episode IPTV for Mac“ haben, können Sie sie danach löschen; Ihre Einstellungen bleiben erhalten.
 3. Beim ersten Start warnt macOS vor einem nicht identifizierten Entwickler. Klicken Sie mit der rechten Maustaste auf die App und wählen Sie **Öffnen**, oder öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit** und wählen Sie **Trotzdem öffnen**.
 4. Fügen Sie Ihre Playlist aus einer Datei oder über einen Link hinzu.
 
@@ -172,10 +172,9 @@ Mehr: [`mac/README.de.md`](mac/README.de.md).
 
 ### Windows
 
-1. Installieren Sie VLC 3.0 (64 Bit) von [videolan.org](https://www.videolan.org/vlc/). Der Player braucht es; es ist nicht in der `.msi`-Datei enthalten.
-2. Laden Sie `episode-iptv-1.3.0-x64.msi` vom [neuesten Release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) herunter und öffnen Sie die Datei.
-3. Wenn SmartScreen „Der Computer wurde durch Windows geschützt“ anzeigt, wählen Sie **Weitere Informationen** und dann **Trotzdem ausführen**.
-4. Öffnen Sie Episode IPTV über **Start → Episode Lab → Episode IPTV** oder über die Verknüpfung auf dem Desktop und fügen Sie Ihre Playlist hinzu.
+1. Laden Sie `episode-iptv-1.3.0-x64.msi` vom [neuesten Release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) herunter und öffnen Sie die Datei. Sie müssen VLC nicht installieren: Es ist im Installer enthalten.
+2. Wenn SmartScreen „Der Computer wurde durch Windows geschützt“ anzeigt, wählen Sie **Weitere Informationen** und dann **Trotzdem ausführen**.
+3. Öffnen Sie Episode IPTV über **Start → Episode Lab → Episode IPTV** oder über die Verknüpfung auf dem Desktop und fügen Sie Ihre Playlist hinzu.
 
 ### Linux
 
@@ -189,7 +188,7 @@ Mehr: [`mac/README.de.md`](mac/README.de.md).
 |---|---|
 | Android | Android 7.0 oder neuer (API 24); die App zielt auf Android 15 (API 35). ARM-Prozessor: 32 Bit (`armeabi-v7a`) oder 64 Bit (`arm64-v8a`), beide in einer APK. Sie lässt sich auf x86-Geräten **nicht** installieren. |
 | Mac | macOS 13 Ventura oder neuer. Intel oder Apple Silicon. |
-| Windows | Windows 10 oder 11, 64 Bit (x64). VLC 3.0 (64 Bit) von videolan.org. |
+| Windows | Windows 10 oder 11, 64 Bit (x64). Enthält Komponenten des VLC media player von VideoLAN, lizenziert unter LGPL/GPL; Quelle: videolan.org. |
 | Linux | x86-64, ein Debian-basiertes System mit apt (Ubuntu, Debian). Pakete libvlc5, vlc-plugin-base und ffmpeg. Nur unter Ubuntu 26.04 geprüft. |
 
 ## Unterschiede der Plattformen
@@ -209,10 +208,11 @@ Die vier Apps teilen sich die Bildschirme und die meisten Funktionen. Dies sind 
 
 ## Bekannte Einschränkungen
 
-- Die endgültigen MSI-, deb- und DMG-Dateien wurden nicht ausgeführt. Testbuilds aus demselben Code wurden ausgeführt.
+- Die endgültigen deb- und MSI-Dateien wurden nicht ausgeführt. Die endgültige DMG-Datei wurde geöffnet und im Demomodus gestartet. Die endgültige APK wurde auf einem Android-14-Emulator ausgeführt; sie wurde nicht auf einer TV-Box installiert.
+- Der Windows-Installer mit VLC darin wurde nicht auf einem Computer ohne VLC ausgeführt.
 - Das Update von 1.2 innerhalb der App wurde auf keiner Plattform ausgeführt.
 - Windows: Ton, Hardware-Dekodierung und Start mit Windows wurden nicht geprüft. Unter Windows wurde nur die englische Oberfläche geprüft.
-- Windows und Linux: Der Eintrag **Auflösung** im Player-Menü (Zahnrad in der Steuerleiste) öffnet eine leere Liste; die Auflösungswahl ist noch nicht verfügbar. Das Video läuft weiter.
+- Windows und Linux: Die Auflösungswahl ist noch nicht verfügbar.
 - Linux: nur unter Ubuntu 26.04 geprüft.
 - Das Archiv (Catch-up) wurde auf Mac, Windows und Linux nicht mit echten Kanälen geprüft.
 - Das Kamerafenster hat keinen Ton.
@@ -225,6 +225,11 @@ Die App hat keine eigenen Playlists. Sie wurde mit einem Playlist-Anbieter getes
 ## Screenshots
 
 Die App zeigt keine eigenen Kanäle. Die Screenshots verwenden öffentliche Test-Streams.
+
+<p align="center">
+  <img src="docs/screenshots/etv13-android-player.jpg" alt="Episode IPTV auf Android: ein Kanal läuft" width="760">
+</p>
+<p align="center">Android: ein Kanal läuft.</p>
 
 | Mac: Einstellungen, Aussehen | Linux (Ubuntu) | Windows 10 |
 |---|---|---|

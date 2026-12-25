@@ -1,6 +1,6 @@
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **Deutsch** · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
 
-# Episode IPTV for Mac: IPTV-Player für den Mac
+# Episode IPTV: IPTV-Player für den Mac
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
@@ -8,7 +8,7 @@
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 ![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
 
-**Episode IPTV for Mac ist ein kostenloser IPTV-Player für macOS.** Er spielt die M3U-Playlists ab, die Sie selbst hinzufügen. Die App enthält **keine Kanäle und keine Playlists**. Sie ist die Mac-Version von [Episode IPTV](../README.de.md), das auch unter Android, Windows und Linux läuft. Sie läuft auf Intel-Macs und auf Macs mit Apple Silicon unter macOS 13 Ventura oder neuer. macOS 12 und älter werden nicht unterstützt. Im Finder heißt die App „Episode IPTV for Mac“.
+**Episode IPTV ist ein kostenloser IPTV-Player für macOS.** Er spielt die M3U-Playlists ab, die Sie selbst hinzufügen. Die App enthält **keine Kanäle und keine Playlists**. Dieselbe App läuft auch unter Android, Windows und Linux: Siehe die [Haupt-README](../README.de.md). Sie läuft auf Intel-Macs und auf Macs mit Apple Silicon unter macOS 13 Ventura oder neuer. macOS 12 und älter werden nicht unterstützt.
 
 [Episode IPTV für Android, Windows und Linux](../README.de.md) · Teil von [Episode Lab](https://episode-lab.github.io)
 
@@ -37,9 +37,9 @@
 
 1. Öffnen Sie das [neueste Release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) und laden Sie `Episode-IPTV-for-Mac-1.3.0.dmg` herunter.
 2. Doppelklicken Sie auf die dmg-Datei. Ein Fenster öffnet sich.
-3. Ziehen Sie `Episode IPTV for Mac` in diesem Fenster auf den Ordner `Programme`. Ihre Playlists, Favoriten und Einstellungen aus einer früheren Version bleiben erhalten, weil sich die Kennung der App nicht geändert hat.
+3. Ziehen Sie `Episode IPTV` in diesem Fenster auf den Ordner `Programme`. Ihre Playlists, Favoriten und Einstellungen aus einer früheren Version bleiben erhalten, weil sich die Kennung der App nicht geändert hat. Wenn Sie die ältere App „Episode IPTV for Mac“ (Version 1.2 und früher) haben, können Sie sie danach löschen.
 4. **Nur beim ersten Start:** Die App ist nicht codesigniert, und macOS warnt vor einem nicht identifizierten Entwickler. Klicken Sie mit der rechten Maustaste auf die App, wählen Sie **Öffnen** und klicken Sie erneut auf **Öffnen**. Oder öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit** und wählen Sie **Trotzdem öffnen**.
-5. Sagt macOS, dass die App beschädigt ist, öffnen Sie das Terminal und führen Sie aus: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV for Mac.app"`
+5. Sagt macOS, dass die App beschädigt ist, öffnen Sie das Terminal und führen Sie aus: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV.app"`
 6. Klicken Sie auf **Per Link** und fügen Sie den Playlist-Link Ihres Anbieters ein. Oder klicken Sie auf **Aus Datei**.
 
 ![Episode IPTV auf dem Mac: Einstellungen, Ansicht: Sprache, Startbildschirm, Größe und Transparenz der Panels](../docs/screenshots/etv13-mac-settings-language.jpg)

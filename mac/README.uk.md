@@ -1,6 +1,6 @@
 [English](README.md) · [Русский](README.ru.md) · **Українська** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
 
-# Episode IPTV for Mac: IPTV-плеєр для Mac
+# Episode IPTV: IPTV-плеєр для Mac
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
@@ -8,7 +8,7 @@
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 ![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
 
-**Episode IPTV for Mac — це безкоштовний IPTV-плеєр для macOS.** Він відтворює плейлісти M3U, які ви додаєте самі. У застосунку **немає каналів і плейлістів**. Це версія для Mac застосунку [Episode IPTV](../README.uk.md), який працює також на Android, Windows і Linux. Він працює на Mac з Intel і на Mac з Apple Silicon під macOS 13 Ventura або новішою. macOS 12 і старіші не підтримуються. У Finder застосунок називається «Episode IPTV for Mac».
+**Episode IPTV — це безкоштовний IPTV-плеєр для macOS.** Він відтворює плейлісти M3U, які ви додаєте самі. У застосунку **немає каналів і плейлістів**. Той самий застосунок працює також на Android, Windows і Linux: див. [основний README](../README.uk.md). Він працює на Mac з Intel і на Mac з Apple Silicon під macOS 13 Ventura або новішою. macOS 12 і старіші не підтримуються.
 
 [Episode IPTV для Android, Windows і Linux](../README.uk.md) · Частина [Episode Lab](https://episode-lab.github.io)
 
@@ -37,9 +37,9 @@
 
 1. Відкрийте [останній випуск](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) і завантажте `Episode-IPTV-for-Mac-1.3.0.dmg`.
 2. Двічі клацніть файл dmg. Відкриється вікно.
-3. Перетягніть `Episode IPTV for Mac` на папку `Applications` у цьому вікні. Ваші плейлісти, обране й налаштування з попередньої версії лишаються, бо ідентифікатор застосунку не змінився.
+3. Перетягніть `Episode IPTV` на папку `Applications` у цьому вікні. Ваші плейлісти, обране й налаштування з попередньої версії лишаються, бо ідентифікатор застосунку не змінився. Якщо у вас є старіший застосунок «Episode IPTV for Mac» (версія 1.2 і раніше), після цього його можна видалити.
 4. **Лише під час першого запуску:** застосунок не підписано сертифікатом розробника, і macOS попереджає про невстановленого розробника. Клацніть застосунок правою кнопкою, виберіть **Відкрити**, потім ще раз натисніть **Відкрити**. Або відкрийте **Системні параметри → Приватність і безпека** та виберіть **Усе одно відкрити** (Open Anyway).
-5. Якщо macOS пише, що застосунок пошкоджено, відкрийте Термінал і виконайте: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV for Mac.app"`
+5. Якщо macOS пише, що застосунок пошкоджено, відкрийте Термінал і виконайте: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV.app"`
 6. Натисніть **За посиланням** і вставте посилання на плейліст від вашого провайдера. Або натисніть **З файлу**.
 
 ![Episode IPTV на Mac: Налаштування, Вигляд: мова, головний екран, розмір і прозорість панелей](../docs/screenshots/etv13-mac-settings-language.jpg)

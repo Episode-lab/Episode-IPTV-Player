@@ -1,6 +1,6 @@
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Türkçe** · [Español](README.es.md)
 
-# Episode IPTV for Mac: Mac için IPTV oynatıcı
+# Episode IPTV: Mac için IPTV oynatıcı
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](../LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
@@ -8,7 +8,7 @@
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
 ![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
 
-**Episode IPTV for Mac, macOS için ücretsiz bir IPTV oynatıcıdır.** Kendiniz eklediğiniz M3U oynatma listelerini oynatır. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**. [Episode IPTV](../README.tr.md) uygulamasının Mac sürümüdür; o uygulama Android, Windows ve Linux'ta da çalışır. macOS 13 Ventura veya daha yeni sürümü olan Intel Mac'lerde ve Apple Silicon Mac'lerde çalışır. macOS 12 ve daha eski sürümler desteklenmez. Finder'da uygulama "Episode IPTV for Mac" olarak görünür.
+**Episode IPTV, macOS için ücretsiz bir IPTV oynatıcıdır.** Kendiniz eklediğiniz M3U oynatma listelerini oynatır. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**. Aynı uygulama Android, Windows ve Linux'ta da çalışır: bkz. [ana README](../README.tr.md). macOS 13 Ventura veya daha yeni sürümü olan Intel Mac'lerde ve Apple Silicon Mac'lerde çalışır. macOS 12 ve daha eski sürümler desteklenmez.
 
 [Android, Windows ve Linux için Episode IPTV](../README.tr.md) · [Episode Lab](https://episode-lab.github.io) projesinin bir parçası
 
@@ -37,9 +37,9 @@
 
 1. [Son sürümü](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) açın ve `Episode-IPTV-for-Mac-1.3.0.dmg` dosyasını indirin.
 2. dmg dosyasına çift tıklayın. Bir pencere açılır.
-3. `Episode IPTV for Mac` uygulamasını o penceredeki `Applications` klasörüne sürükleyin. Önceki bir sürümdeki oynatma listeleriniz, favorileriniz ve ayarlarınız kalır, çünkü uygulama tanımlayıcısı değişmedi.
+3. `Episode IPTV` uygulamasını o penceredeki `Applications` klasörüne sürükleyin. Önceki bir sürümdeki oynatma listeleriniz, favorileriniz ve ayarlarınız kalır, çünkü uygulama tanımlayıcısı değişmedi. Eski "Episode IPTV for Mac" uygulaması varsa (sürüm 1.2 ve öncesi), bundan sonra silebilirsiniz.
 4. **Yalnızca ilk açılışta:** uygulama kod imzalı değildir ve macOS tanımlanmamış bir geliştirici hakkında uyarır. Uygulamaya sağ tıklayın, **Aç** seçeneğini seçin, sonra tekrar **Aç** düğmesine tıklayın. Veya **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açın ve **Yine de Aç** seçeneğini seçin.
-5. macOS uygulamanın hasarlı olduğunu söylerse Terminal'i açın ve şunu çalıştırın: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV for Mac.app"`
+5. macOS uygulamanın hasarlı olduğunu söylerse Terminal'i açın ve şunu çalıştırın: `xattr -dr com.apple.quarantine "/Applications/Episode IPTV.app"`
 6. **Bağlantıdan** düğmesine tıklayın ve sağlayıcınızın oynatma listesi bağlantısını yapıştırın. Veya **Dosyadan** düğmesine tıklayın.
 
 ![Mac'te Episode IPTV: Ayarlar, Görünüm: dil, ana ekran, panel boyutu ve saydamlığı](../docs/screenshots/etv13-mac-settings-language.jpg)

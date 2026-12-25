@@ -23,8 +23,8 @@
 | File | For | What it is |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 or newer, ARM 32/64-bit | Episode IPTV for Android TV boxes, phones and tablets, with the camera window. The file keeps its old name so that version 1.2 with camera can update itself. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 or newer, Intel and Apple Silicon | Episode IPTV for Mac. In Finder the app is still shown as "Episode IPTV for Mac". See [`mac/README.md`](mac/README.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 and 11, 64-bit | Episode IPTV for Windows. Needs VLC 3.0 (64-bit), installed separately. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 or newer, Intel and Apple Silicon | Episode IPTV for Mac. See [`mac/README.md`](mac/README.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 and 11, 64-bit | Episode IPTV for Windows. Includes VLC media player components by VideoLAN, licensed under LGPL/GPL; source: videolan.org. |
 | `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV for Linux. apt installs libvlc5, vlc-plugin-base and ffmpeg with it. |
 
 All files are on the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) page.
@@ -57,7 +57,7 @@ All files are on the [latest release](https://github.com/Episode-lab/Episode-IPT
 | Android TV box or Android TV, Android 7.0 or newer | `Episode-IPTV-cam.apk` | Made for a remote or an air mouse. Earlier versions were checked on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). Version 1.3 was checked on the H618 box. |
 | Android phone or tablet, Android 7.0 or newer | `Episode-IPTV-cam.apk` | The screens are laid out for a TV. They also work with touch. The app always runs in landscape. |
 | Mac with Intel or Apple Silicon, macOS 13 Ventura or newer | `Episode-IPTV-for-Mac-1.3.0.dmg` | Universal build. macOS 12 and older are **not supported**. |
-| PC with Windows 10 or 11, 64-bit | `episode-iptv-1.3.0-x64.msi` | Needs VLC 3.0 (64-bit). No build for Windows on ARM. |
+| PC with Windows 10 or 11, 64-bit | `episode-iptv-1.3.0-x64.msi` | VLC is inside the installer. No build for Windows on ARM. |
 | PC with Linux x86-64 | `episode-iptv_1.3.0-1_amd64.deb` | Checked only on Ubuntu 26.04. No ARM64 build. |
 
 ## What it does
@@ -164,7 +164,7 @@ adb install -r Episode-IPTV-cam.apk
 ### Mac
 
 1. Download `Episode-IPTV-for-Mac-1.3.0.dmg` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it.
-2. Drag **Episode IPTV for Mac** to **Applications**.
+2. Drag **Episode IPTV** to **Applications**. If you have the older app "Episode IPTV for Mac", you can delete it after that; your settings stay.
 3. At the first start macOS warns about an unidentified developer. Right-click the app and choose **Open**, or open **System Settings → Privacy & Security** and choose **Open Anyway**.
 4. Add your playlist from a file or a link.
 
@@ -172,10 +172,9 @@ More: [`mac/README.md`](mac/README.md).
 
 ### Windows
 
-1. Install VLC 3.0 (64-bit) from [videolan.org](https://www.videolan.org/vlc/). The player needs it; it is not inside the `.msi` file.
-2. Download `episode-iptv-1.3.0-x64.msi` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it.
-3. If SmartScreen shows "Windows protected your PC", choose **More info**, then **Run anyway**.
-4. Open Episode IPTV from **Start → Episode Lab → Episode IPTV** or from the desktop shortcut, and add your playlist.
+1. Download `episode-iptv-1.3.0-x64.msi` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it. You do not need to install VLC: it is inside the installer.
+2. If SmartScreen shows "Windows protected your PC", choose **More info**, then **Run anyway**.
+3. Open Episode IPTV from **Start → Episode Lab → Episode IPTV** or from the desktop shortcut, and add your playlist.
 
 ### Linux
 
@@ -189,7 +188,7 @@ More: [`mac/README.md`](mac/README.md).
 |---|---|
 | Android | Android 7.0 or newer (API 24); the app targets Android 15 (API 35). ARM processor: 32-bit (`armeabi-v7a`) or 64-bit (`arm64-v8a`), both in one APK. It does **not** install on x86 devices. |
 | Mac | macOS 13 Ventura or newer. Intel or Apple Silicon. |
-| Windows | Windows 10 or 11, 64-bit (x64). VLC 3.0 (64-bit) from videolan.org. |
+| Windows | Windows 10 or 11, 64-bit (x64). Includes VLC media player components by VideoLAN, licensed under LGPL/GPL; source: videolan.org. |
 | Linux | x86-64, a Debian-based system with apt (Ubuntu, Debian). Packages libvlc5, vlc-plugin-base and ffmpeg. Checked only on Ubuntu 26.04. |
 
 ## Platform differences
@@ -209,10 +208,11 @@ The four apps share the screens and most functions. These are the differences:
 
 ## Known limits
 
-- The final MSI, deb and DMG files were not run. Trial builds from the same code were run.
+- The final deb and MSI files were not run. The final DMG was opened and started in demo mode. The final APK was run on an Android 14 emulator; it was not installed on a TV box.
+- The Windows installer with VLC inside was not run on a computer without VLC.
 - The update from 1.2 inside the app was not run on any platform.
 - Windows: sound, hardware decoding and start with Windows were not checked. Only the English interface was checked on Windows.
-- Windows and Linux: the **Resolution** item in the player menu (gear on the control bar) opens an empty list; resolution choice is not available yet. The video keeps playing.
+- Windows and Linux: resolution choice is not available yet.
 - Linux: checked only on Ubuntu 26.04.
 - The archive (catch-up) was not checked with real channels on Mac, Windows and Linux.
 - The camera window has no sound.
@@ -225,6 +225,11 @@ The app has no playlists of its own. It was tested with a playlist provider that
 ## Screenshots
 
 The app shows no channels of its own. The screenshots use public test streams.
+
+<p align="center">
+  <img src="docs/screenshots/etv13-android-player.jpg" alt="Episode IPTV on Android: a channel plays" width="760">
+</p>
+<p align="center">Android: a channel plays.</p>
 
 | Mac: Settings, Look | Linux (Ubuntu) | Windows 10 |
 |---|---|---|

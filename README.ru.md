@@ -23,8 +23,8 @@
 | Файл | Для чего | Что это |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 или новее, ARM 32/64 бит | Episode IPTV для приставок Android TV, телефонов и планшетов, с окном камеры. Файл сохранил прежнее имя, чтобы версия 1.2 с камерой обновилась сама. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 или новее, Intel и Apple Silicon | Episode IPTV для Mac. В Finder приложение пока называется «Episode IPTV for Mac». См. [`mac/README.ru.md`](mac/README.ru.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 и 11, 64 бит | Episode IPTV для Windows. Нужен VLC 3.0 (64 бит), его устанавливают отдельно. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 или новее, Intel и Apple Silicon | Episode IPTV для Mac. См. [`mac/README.ru.md`](mac/README.ru.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 и 11, 64 бит | Episode IPTV для Windows. Включает компоненты VLC media player от VideoLAN по лицензии LGPL/GPL; исходный код: videolan.org. |
 | `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV для Linux. apt ставит libvlc5, vlc-plugin-base и ffmpeg вместе с ним. |
 
 Все файлы — на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
@@ -57,7 +57,7 @@
 | Приставка Android TV или Android TV, Android 7.0 или новее | `Episode-IPTV-cam.apk` | Рассчитано на пульт или аэромышь. Прежние версии проверены на Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9). Версия 1.3 проверена на приставке с H618. |
 | Телефон или планшет Android, Android 7.0 или новее | `Episode-IPTV-cam.apk` | Экраны сделаны под телевизор. Касанием ими тоже можно пользоваться. Приложение всегда работает в альбомной ориентации. |
 | Mac с Intel или Apple Silicon, macOS 13 Ventura или новее | `Episode-IPTV-for-Mac-1.3.0.dmg` | Универсальная сборка. macOS 12 и старее **не поддерживаются**. |
-| ПК с Windows 10 или 11, 64 бит | `episode-iptv-1.3.0-x64.msi` | Нужен VLC 3.0 (64 бит). Сборки для Windows на ARM нет. |
+| ПК с Windows 10 или 11, 64 бит | `episode-iptv-1.3.0-x64.msi` | VLC входит в установщик. Сборки для Windows на ARM нет. |
 | ПК с Linux x86-64 | `episode-iptv_1.3.0-1_amd64.deb` | Проверено только на Ubuntu 26.04. Сборки ARM64 нет. |
 
 ## Что умеет
@@ -164,7 +164,7 @@ adb install -r Episode-IPTV-cam.apk
 ### Mac
 
 1. Скачайте `Episode-IPTV-for-Mac-1.3.0.dmg` на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) и откройте его.
-2. Перетащите **Episode IPTV for Mac** в **Программы**.
+2. Перетащите **Episode IPTV** в **Программы**. Если у вас есть прежнее приложение «Episode IPTV for Mac», после этого его можно удалить; ваши настройки сохранятся.
 3. При первом запуске macOS предупреждает о неустановленном разработчике. Щёлкните по приложению правой кнопкой и выберите **Открыть** или откройте **Системные настройки → Конфиденциальность и безопасность** и выберите **Всё равно открыть**.
 4. Добавьте плейлист из файла или по ссылке.
 
@@ -172,10 +172,9 @@ adb install -r Episode-IPTV-cam.apk
 
 ### Windows
 
-1. Установите VLC 3.0 (64 бит) с [videolan.org](https://www.videolan.org/vlc/). Он нужен плееру; в файле `.msi` его нет.
-2. Скачайте `episode-iptv-1.3.0-x64.msi` на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) и откройте его.
-3. Если SmartScreen показывает «Windows защитила ваш компьютер», выберите **Подробнее**, затем **Выполнить в любом случае**.
-4. Откройте Episode IPTV через **Пуск → Episode Lab → Episode IPTV** или ярлыком на рабочем столе и добавьте плейлист.
+1. Скачайте `episode-iptv-1.3.0-x64.msi` на странице [последнего релиза](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) и откройте его. Устанавливать VLC не нужно: он входит в установщик.
+2. Если SmartScreen показывает «Windows защитила ваш компьютер», выберите **Подробнее**, затем **Выполнить в любом случае**.
+3. Откройте Episode IPTV через **Пуск → Episode Lab → Episode IPTV** или ярлыком на рабочем столе и добавьте плейлист.
 
 ### Linux
 
@@ -189,7 +188,7 @@ adb install -r Episode-IPTV-cam.apk
 |---|---|
 | Android | Android 7.0 или новее (API 24); целевая версия — Android 15 (API 35). Процессор ARM: 32-битный (`armeabi-v7a`) или 64-битный (`arm64-v8a`), оба в одном APK. На устройства x86 он **не** ставится. |
 | Mac | macOS 13 Ventura или новее. Intel или Apple Silicon. |
-| Windows | Windows 10 или 11, 64 бит (x64). VLC 3.0 (64 бит) с videolan.org. |
+| Windows | Windows 10 или 11, 64 бит (x64). Включает компоненты VLC media player от VideoLAN по лицензии LGPL/GPL; исходный код: videolan.org. |
 | Linux | x86-64, система на основе Debian с apt (Ubuntu, Debian). Пакеты libvlc5, vlc-plugin-base и ffmpeg. Проверено только на Ubuntu 26.04. |
 
 ## Различия платформ
@@ -209,10 +208,11 @@ adb install -r Episode-IPTV-cam.apk
 
 ## Известные ограничения
 
-- Итоговые файлы MSI, deb и DMG не запускались. Запускались пробные сборки из того же кода.
+- Итоговые файлы deb и MSI не запускались. Итоговый DMG открыт и запущен в демо-режиме. Итоговый APK запущен на эмуляторе Android 14; на ТВ-приставку он не устанавливался.
+- Установщик Windows с VLC внутри не запускался на компьютере без VLC.
 - Обновление с 1.2 внутри приложения не запускалось ни на одной платформе.
 - Windows: звук, аппаратное декодирование и запуск вместе с Windows не проверялись. На Windows проверялся только английский интерфейс.
-- Windows и Linux: пункт **Разрешение** в меню плеера (шестерёнка на панели управления) открывает пустой список; выбор разрешения пока недоступен. Видео продолжает идти.
+- Windows и Linux: выбор разрешения пока недоступен.
 - Linux: проверено только на Ubuntu 26.04.
 - Архив не проверялся на настоящих каналах на Mac, Windows и Linux.
 - В окне камеры нет звука.
@@ -225,6 +225,11 @@ adb install -r Episode-IPTV-cam.apk
 ## Скриншоты
 
 Своих каналов приложение не показывает. На скриншотах — публичные тестовые потоки.
+
+<p align="center">
+  <img src="docs/screenshots/etv13-android-player.jpg" alt="Episode IPTV на Android: идёт канал" width="760">
+</p>
+<p align="center">Android: идёт канал.</p>
 
 | Mac: Настройки, Вид | Linux (Ubuntu) | Windows 10 |
 |---|---|---|

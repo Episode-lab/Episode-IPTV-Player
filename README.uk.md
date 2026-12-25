@@ -23,8 +23,8 @@
 | Файл | Для чого | Що це |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 або новіший, ARM 32/64-біт | Episode IPTV для приставок Android TV, телефонів і планшетів, з вікном камери. Файл зберіг стару назву, щоб версія 1.2 з камерою могла оновитися сама. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 або новіша, Intel і Apple Silicon | Episode IPTV для Mac. У Finder застосунок поки що називається «Episode IPTV for Mac». Див. [`mac/README.uk.md`](mac/README.uk.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 і 11, 64-біт | Episode IPTV для Windows. Потрібен VLC 3.0 (64-біт), який встановлюється окремо. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 або новіша, Intel і Apple Silicon | Episode IPTV для Mac. Див. [`mac/README.uk.md`](mac/README.uk.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 і 11, 64-біт | Episode IPTV для Windows. Містить компоненти VLC media player від VideoLAN, ліцензовані за LGPL/GPL; джерело: videolan.org. |
 | `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV для Linux. apt встановлює разом із ним libvlc5, vlc-plugin-base і ffmpeg. |
 
 Усі файли — на сторінці [останнього випуску](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
@@ -57,7 +57,7 @@
 | Приставка Android TV або Android TV, Android 7.0 або новіший | `Episode-IPTV-cam.apk` | Зроблено для пульта або аеромиші. Попередні версії перевірено на Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) і Allwinner H6 (Android 9). Версію 1.3 перевірено на приставці з H618. |
 | Телефон або планшет Android, Android 7.0 або новіший | `Episode-IPTV-cam.apk` | Екрани розраховані на телевізор. Вони працюють і на дотик. Застосунок завжди працює в альбомній орієнтації. |
 | Mac з Intel або Apple Silicon, macOS 13 Ventura або новіша | `Episode-IPTV-for-Mac-1.3.0.dmg` | Універсальна збірка. macOS 12 і старіші **не підтримуються**. |
-| ПК з Windows 10 або 11, 64-біт | `episode-iptv-1.3.0-x64.msi` | Потрібен VLC 3.0 (64-біт). Збірки для Windows на ARM немає. |
+| ПК з Windows 10 або 11, 64-біт | `episode-iptv-1.3.0-x64.msi` | VLC міститься в інсталяторі. Збірки для Windows на ARM немає. |
 | ПК з Linux x86-64 | `episode-iptv_1.3.0-1_amd64.deb` | Перевірено лише на Ubuntu 26.04. Збірки ARM64 немає. |
 
 ## Що вміє
@@ -164,7 +164,7 @@ adb install -r Episode-IPTV-cam.apk
 ### Mac
 
 1. Завантажте `Episode-IPTV-for-Mac-1.3.0.dmg` зі сторінки [останнього випуску](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) і відкрийте його.
-2. Перетягніть **Episode IPTV for Mac** у **Програми**.
+2. Перетягніть **Episode IPTV** у **Програми**. Якщо у вас є старіший застосунок «Episode IPTV for Mac», після цього його можна видалити; ваші налаштування зберігаються.
 3. Під час першого запуску macOS попереджає про невстановленого розробника. Клацніть застосунок правою кнопкою й виберіть **Відкрити** або відкрийте **Системні параметри → Приватність і безпека** та виберіть **Усе одно відкрити** (Open Anyway).
 4. Додайте плейліст із файлу або за посиланням.
 
@@ -172,10 +172,9 @@ adb install -r Episode-IPTV-cam.apk
 
 ### Windows
 
-1. Установіть VLC 3.0 (64-біт) з [videolan.org](https://www.videolan.org/vlc/). Він потрібен плеєру; у файлі `.msi` його немає.
-2. Завантажте `episode-iptv-1.3.0-x64.msi` зі сторінки [останнього випуску](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) і відкрийте його.
-3. Якщо SmartScreen показує «Windows захистила ваш ПК», виберіть **Докладніше**, потім **Усе одно виконати** (More info, Run anyway).
-4. Відкрийте Episode IPTV через **Пуск → Episode Lab → Episode IPTV** або ярликом на робочому столі й додайте плейліст.
+1. Завантажте `episode-iptv-1.3.0-x64.msi` зі сторінки [останнього випуску](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) і відкрийте його. Установлювати VLC не потрібно: він міститься в інсталяторі.
+2. Якщо SmartScreen показує «Windows захистила ваш ПК», виберіть **Докладніше**, потім **Усе одно виконати** (More info, Run anyway).
+3. Відкрийте Episode IPTV через **Пуск → Episode Lab → Episode IPTV** або ярликом на робочому столі й додайте плейліст.
 
 ### Linux
 
@@ -189,7 +188,7 @@ adb install -r Episode-IPTV-cam.apk
 |---|---|
 | Android | Android 7.0 або новіший (API 24); цільова версія — Android 15 (API 35). Процесор ARM: 32-бітний (`armeabi-v7a`) або 64-бітний (`arm64-v8a`), обидва в одному APK. Він **не** встановлюється на пристрої x86. |
 | Mac | macOS 13 Ventura або новіша. Intel або Apple Silicon. |
-| Windows | Windows 10 або 11, 64-біт (x64). VLC 3.0 (64-біт) з videolan.org. |
+| Windows | Windows 10 або 11, 64-біт (x64). Містить компоненти VLC media player від VideoLAN, ліцензовані за LGPL/GPL; джерело: videolan.org. |
 | Linux | x86-64, система на основі Debian з apt (Ubuntu, Debian). Пакети libvlc5, vlc-plugin-base і ffmpeg. Перевірено лише на Ubuntu 26.04. |
 
 ## Відмінності між платформами
@@ -209,10 +208,11 @@ adb install -r Episode-IPTV-cam.apk
 
 ## Відомі обмеження
 
-- Остаточні файли MSI, deb і DMG не запускали. Пробні збірки з того самого коду запускали.
+- Остаточні файли deb і MSI не запускали. Остаточний DMG відкрили й запустили в демо-режимі. Остаточний APK запускали на емуляторі Android 14; на приставці його не встановлювали.
+- Інсталятор Windows із VLC усередині не запускали на комп'ютері без VLC.
 - Оновлення з 1.2 усередині застосунку не запускали на жодній платформі.
 - Windows: звук, апаратне декодування й запуск разом із Windows не перевіряли. На Windows перевіряли лише англійський інтерфейс.
-- Windows і Linux: пункт **Роздільність** у меню плеєра (шестерня на панелі керування) відкриває порожній список; вибір роздільності поки що недоступний. Відео продовжує відтворюватися.
+- Windows і Linux: вибір роздільності поки що недоступний.
 - Linux: перевірено лише на Ubuntu 26.04.
 - Архів (catch-up) не перевіряли з реальними каналами на Mac, Windows і Linux.
 - Вікно камери не має звуку.
@@ -229,6 +229,11 @@ adb install -r Episode-IPTV-cam.apk
 | Mac: Налаштування, Вигляд | Linux (Ubuntu) | Windows 10 |
 |---|---|---|
 | ![Episode IPTV на Mac: Налаштування, Вигляд: мова, головний екран, розмір і прозорість панелей](docs/screenshots/etv13-mac-settings-language.jpg) | ![Episode IPTV на Linux (Ubuntu): іде канал](docs/screenshots/etv13-linux-player.png) | ![Episode IPTV на Windows 10: іде канал](docs/screenshots/etv13-windows-player.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/etv13-android-player.jpg" alt="Episode IPTV на Android: іде канал" width="760">
+</p>
+<p align="center">Android: іде канал.</p>
 
 Розділи налаштувань Android (попередня версія):
 

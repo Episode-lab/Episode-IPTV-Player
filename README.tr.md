@@ -23,8 +23,8 @@
 | Dosya | Hangi cihaz için | Nedir |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 veya daha yeni, ARM 32/64 bit | Android TV box cihazları, telefonlar ve tabletler için Episode IPTV, kamera penceresiyle birlikte. Kameralı 1.2 sürümü kendini güncelleyebilsin diye dosya eski adını korur. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 veya daha yeni, Intel ve Apple Silicon | Episode IPTV for Mac. Finder'da uygulama hâlâ "Episode IPTV for Mac" olarak görünür. Bkz. [`mac/README.tr.md`](mac/README.tr.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 ve 11, 64 bit | Windows için Episode IPTV. Ayrıca kurulan VLC 3.0 (64 bit) gerekir. |
+| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 veya daha yeni, Intel ve Apple Silicon | Episode IPTV for Mac. Bkz. [`mac/README.tr.md`](mac/README.tr.md). |
+| `episode-iptv-1.3.0-x64.msi` | Windows 10 ve 11, 64 bit | Windows için Episode IPTV. VideoLAN tarafından VLC media player bileşenlerini içerir; lisans LGPL/GPL, kaynak: videolan.org. |
 | `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Linux için Episode IPTV. apt, libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar. |
 
 Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) sayfasındadır.
@@ -57,7 +57,7 @@ Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/r
 | Android TV box veya Android TV, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Kumanda veya hava faresi için yapılmıştır. Önceki sürümler Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) ve Allwinner H6 (Android 9) üzerinde denenmiştir. 1.3 sürümü H618 box üzerinde denenmiştir. |
 | Android telefon veya tablet, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Ekranlar bir TV için düzenlenmiştir. Dokunmatik ile de çalışırlar. Uygulama her zaman yatay yönde çalışır. |
 | Intel veya Apple Silicon işlemcili Mac, macOS 13 Ventura veya daha yeni | `Episode-IPTV-for-Mac-1.3.0.dmg` | Evrensel sürüm. macOS 12 ve daha eski sürümler **desteklenmez**. |
-| Windows 10 veya 11 yüklü, 64 bit PC | `episode-iptv-1.3.0-x64.msi` | VLC 3.0 (64 bit) gerekir. ARM üzerinde Windows için sürüm yoktur. |
+| Windows 10 veya 11 yüklü, 64 bit PC | `episode-iptv-1.3.0-x64.msi` | VLC kurulum dosyasının içindedir. ARM üzerinde Windows için sürüm yoktur. |
 | Linux x86-64 yüklü PC | `episode-iptv_1.3.0-1_amd64.deb` | Yalnızca Ubuntu 26.04 üzerinde denenmiştir. ARM64 sürümü yoktur. |
 
 ## Neler yapar
@@ -164,7 +164,7 @@ adb install -r Episode-IPTV-cam.apk
 ### Mac
 
 1. `Episode-IPTV-for-Mac-1.3.0.dmg` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
-2. **Episode IPTV for Mac** uygulamasını **Applications** klasörüne sürükleyin.
+2. **Episode IPTV** uygulamasını **Applications** klasörüne sürükleyin. Eski "Episode IPTV for Mac" uygulaması varsa bundan sonra silebilirsiniz; ayarlarınız kalır.
 3. İlk açılışta macOS, tanımlanmamış bir geliştirici hakkında uyarır. Uygulamaya sağ tıklayıp **Aç** seçeneğini seçin veya **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açıp **Yine de Aç** seçeneğini seçin.
 4. Oynatma listenizi bir dosyadan veya bir bağlantıdan ekleyin.
 
@@ -172,10 +172,9 @@ Daha fazlası: [`mac/README.tr.md`](mac/README.tr.md).
 
 ### Windows
 
-1. [videolan.org](https://www.videolan.org/vlc/) adresinden VLC 3.0'ı (64 bit) kurun. Oynatıcının buna ihtiyacı vardır; `.msi` dosyasında yer almaz.
-2. `episode-iptv-1.3.0-x64.msi` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
-3. SmartScreen "Windows bilgisayarınızı korudu" iletisini gösterirse **Ek bilgi**, sonra **Yine de çalıştır** seçeneğini seçin.
-4. Episode IPTV'yi **Başlat → Episode Lab → Episode IPTV** yoluyla veya masaüstü kısayoluyla açın ve oynatma listenizi ekleyin.
+1. `episode-iptv-1.3.0-x64.msi` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın. VLC kurmanız gerekmez: kurulum dosyasının içindedir.
+2. SmartScreen "Windows bilgisayarınızı korudu" iletisini gösterirse **Ek bilgi**, sonra **Yine de çalıştır** seçeneğini seçin.
+3. Episode IPTV'yi **Başlat → Episode Lab → Episode IPTV** yoluyla veya masaüstü kısayoluyla açın ve oynatma listenizi ekleyin.
 
 ### Linux
 
@@ -189,7 +188,7 @@ Daha fazlası: [`mac/README.tr.md`](mac/README.tr.md).
 |---|---|
 | Android | Android 7.0 veya daha yeni (API 24); uygulama Android 15'i (API 35) hedefler. ARM işlemci: 32 bit (`armeabi-v7a`) veya 64 bit (`arm64-v8a`), ikisi tek APK içinde. x86 cihazlara **kurulmaz**. |
 | Mac | macOS 13 Ventura veya daha yeni. Intel veya Apple Silicon. |
-| Windows | Windows 10 veya 11, 64 bit (x64). videolan.org adresinden VLC 3.0 (64 bit). |
+| Windows | Windows 10 veya 11, 64 bit (x64). VideoLAN tarafından VLC media player bileşenlerini içerir; lisans LGPL/GPL, kaynak: videolan.org. |
 | Linux | x86-64, apt'li Debian tabanlı bir sistem (Ubuntu, Debian). libvlc5, vlc-plugin-base ve ffmpeg paketleri. Yalnızca Ubuntu 26.04 üzerinde denenmiştir. |
 
 ## Platform farklılıkları
@@ -209,10 +208,11 @@ Dört uygulama ekranları ve işlevlerin çoğunu paylaşır. Farklar şunlardı
 
 ## Bilinen sınırlamalar
 
-- Son MSI, deb ve DMG dosyaları çalıştırılmadı. Aynı koddan deneme derlemeleri çalıştırıldı.
+- Son deb ve MSI dosyaları çalıştırılmadı. Son DMG açıldı ve demo modunda başlatıldı. Son APK bir Android 14 emülatöründe çalıştırıldı; bir TV box cihazına kurulmadı.
+- İçinde VLC bulunan Windows kurulum dosyası, VLC olmayan bir bilgisayarda çalıştırılmadı.
 - Uygulama içinden 1.2 sürümünden güncelleme hiçbir platformda çalıştırılmadı.
 - Windows: ses, donanım kod çözme ve Windows ile başlatma denetlenmedi. Windows'ta yalnızca İngilizce arayüz denetlendi.
-- Windows ve Linux: oynatıcı menüsündeki (kontrol çubuğundaki dişli) **Çözünürlük** öğesi boş bir liste açar; çözünürlük seçimi henüz yoktur. Video oynatılmaya devam eder.
+- Windows ve Linux: çözünürlük seçimi henüz yoktur.
 - Linux: yalnızca Ubuntu 26.04 üzerinde denenmiştir.
 - Arşiv (catch-up), Mac, Windows ve Linux'ta gerçek kanallarla denetlenmedi.
 - Kamera penceresinde ses yoktur.
@@ -225,6 +225,11 @@ Uygulamanın kendi oynatma listesi yoktur. Ücretsiz deneme süresi sunan bir oy
 ## Ekran görüntüleri
 
 Uygulama kendi kanallarını göstermez. Ekran görüntüleri herkese açık test yayınlarını kullanır.
+
+<p align="center">
+  <img src="docs/screenshots/etv13-android-player.jpg" alt="Android'de Episode IPTV: bir kanal oynatılıyor" width="760">
+</p>
+<p align="center">Android: bir kanal oynatılıyor.</p>
 
 | Mac: Ayarlar, Görünüm | Linux (Ubuntu) | Windows 10 |
 |---|---|---|
