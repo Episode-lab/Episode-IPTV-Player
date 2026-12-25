@@ -1,5 +1,5 @@
 #!/bin/bash
-# Сборка универсального Episode IPTV for Mac.app (Intel + Apple Silicon) без Xcode.
+# Сборка универсального Episode IPTV.app (Intel + Apple Silicon) без Xcode.
 # TEST=1 bash build.sh — пробная сборка: отдельное имя, идентификатор, настройки и папка данных; основную программу не затрагивает.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -26,15 +26,15 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 
-APP="build/Episode IPTV for Mac.app"
-[ "${TEST:-}" = 1 ] && APP="build/Episode IPTV for Mac test.app"
+APP="build/Episode IPTV.app"
+[ "${TEST:-}" = 1 ] && APP="build/Episode IPTV test.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources/ru.lproj"
 cp build/IPTVPlayer "$APP/Contents/MacOS/IPTVPlayer"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 if [ "${TEST:-}" = 1 ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier local.iptvplayer.app.test" \
-        -c "Set :CFBundleName Episode IPTV test" -c "Set :CFBundleDisplayName Episode IPTV for Mac test" "$APP/Contents/Info.plist"
+        -c "Set :CFBundleName Episode IPTV test" -c "Set :CFBundleDisplayName Episode IPTV test" "$APP/Contents/Info.plist"
 fi
 # Переводы интерфейса: все Resources/<код>.lproj (en, uk, de, fr, tr, es); ru.lproj пустой — русский текст в коде
 for l in Resources/*.lproj; do cp -R "$l" "$APP/Contents/Resources/"; done
