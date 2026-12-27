@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        (application as App).remotePlatform.activity = java.lang.ref.WeakReference(this)
         // окно на весь экран, отступы считаем сами: так экраны с полями ввода знают высоту клавиатуры (см. Root)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {

@@ -7,7 +7,7 @@
 ![Platform: macOS 13+](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![Platform: Windows 10/11 x64](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6)
 ![Platform: Linux x86-64](https://img.shields.io/badge/Platform-Linux_x86--64-FCC624)
-![Version: v1.3](https://img.shields.io/badge/Version-v1.3-orange)
+![Version: v1.4](https://img.shields.io/badge/Version-v1.4-orange)
 ![Status: experimental](https://img.shields.io/badge/Status-experimental-yellow)
 
 **Episode IPTV Player is a free, open-source IPTV player for Android TV boxes, phones and tablets, for Mac, for Windows and for Linux.** It plays your own M3U and M3U8 playlists, with a TV guide and a catch-up archive (watch past programmes). A camera window shows CCTV cameras and recorders over RTSP next to the channel. The app is Episode IPTV on all four platforms. The interface has seven languages. The app contains **no channels and no playlists**: you add your own playlist from your provider.
@@ -23,13 +23,13 @@
 | File | For | What it is |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 or newer, ARM 32/64-bit | Episode IPTV for Android TV boxes, phones and tablets, with the camera window. The file keeps its old name so that version 1.2 with camera can update itself. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 or newer, Intel and Apple Silicon | Episode IPTV for Mac. See [`mac/README.md`](mac/README.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 and 11, 64-bit | Episode IPTV for Windows. Includes VLC media player components by VideoLAN, licensed under LGPL/GPL; source: videolan.org. |
-| `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV for Linux. apt installs libvlc5, vlc-plugin-base and ffmpeg with it. |
+| `Episode-IPTV-for-Mac-1.4.0.dmg` | macOS 13 or newer, Intel and Apple Silicon | Episode IPTV for Mac. See [`mac/README.md`](mac/README.md). |
+| `episode-iptv-1.4.0-x64.msi` | Windows 10 and 11, 64-bit | Episode IPTV for Windows. Includes VLC media player components by VideoLAN, licensed under LGPL/GPL; source: videolan.org. |
+| `episode-iptv_1.4.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Episode IPTV for Linux. apt installs libvlc5, vlc-plugin-base and ffmpeg with it. |
 
 All files are on the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) page.
 
-> **The Android app without camera is no longer updated.** Version 1.2 of `Episode-IPTV.apk` (package `dev.tv.app`) gets no new versions. Install Episode IPTV 1.3 (`Episode-IPTV-cam.apk`) and add your playlist again. Playlists from the app without camera are not moved. The two apps can stay on the device together.
+> **The Android app without camera is no longer updated.** Version 1.2 of `Episode-IPTV.apk` (package `dev.tv.app`) gets no new versions. Install Episode IPTV 1.4 (`Episode-IPTV-cam.apk`) and add your playlist again. Playlists from the app without camera are not moved. The two apps can stay on the device together.
 
 > **The installers are not code-signed.** Windows SmartScreen and macOS show a warning about an unidentified developer. Download the files only from the Releases page of this project. The steps are in [Install](#install).
 
@@ -37,7 +37,15 @@ All files are on the [latest release](https://github.com/Episode-lab/Episode-IPT
   <img src="docs/screenshots/etv13-mac-player.jpg" alt="Episode IPTV on Mac: a channel plays, the control bar is open" width="760">
 </p>
 
-## What is new in 1.3
+## What is new in 1.4
+
+- Phone remote: control the player from your phone's browser on the same home network. No app to install. On Android, Mac, Windows and Linux. See [Phone remote](#phone-remote).
+- The camera window is always opaque: the channel no longer shows through the camera picture, whatever the panel transparency.
+- Camera settings: new RTSP port field (usually 554). The address field takes only the recorder's IP address or host name; a web port or `http://` in it is ignored.
+- Android: on the home screen, Back asks you to press it again before the app closes.
+- Android: the camera test picture in Settings starts correctly when you open it right after closing the camera window.
+
+## What was new in 1.3
 
 - Windows and Linux (Ubuntu) versions: the same player as on Android, with mouse and keyboard.
 - 7 interface languages: English, Russian, Ukrainian, German, French, Turkish, Spanish. The first launch is always in English; change the language in Settings.
@@ -54,11 +62,11 @@ All files are on the [latest release](https://github.com/Episode-lab/Episode-IPT
 
 | Device | File | Notes |
 |---|---|---|
-| Android TV box or Android TV, Android 7.0 or newer | `Episode-IPTV-cam.apk` | Made for a remote or an air mouse. Earlier versions were checked on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). Version 1.3 was checked on the H618 box. |
+| Android TV box or Android TV, Android 7.0 or newer | `Episode-IPTV-cam.apk` | Made for a remote or an air mouse. Earlier versions were checked on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). Version 1.4 was checked on the H618 box. |
 | Android phone or tablet, Android 7.0 or newer | `Episode-IPTV-cam.apk` | The screens are laid out for a TV. They also work with touch. The app always runs in landscape. |
-| Mac with Intel or Apple Silicon, macOS 13 Ventura or newer | `Episode-IPTV-for-Mac-1.3.0.dmg` | Universal build. macOS 12 and older are **not supported**. |
-| PC with Windows 10 or 11, 64-bit | `episode-iptv-1.3.0-x64.msi` | VLC is inside the installer. No build for Windows on ARM. |
-| PC with Linux x86-64 | `episode-iptv_1.3.0-1_amd64.deb` | Checked only on Ubuntu 26.04. No ARM64 build. |
+| Mac with Intel or Apple Silicon, macOS 13 Ventura or newer | `Episode-IPTV-for-Mac-1.4.0.dmg` | Universal build. macOS 12 and older are **not supported**. |
+| PC with Windows 10 or 11, 64-bit | `episode-iptv-1.4.0-x64.msi` | VLC is inside the installer. No build for Windows on ARM. |
+| PC with Linux x86-64 | `episode-iptv_1.4.0-1_amd64.deb` | Checked only on Ubuntu 26.04. No ARM64 build. |
 
 ## What it does
 
@@ -132,11 +140,37 @@ The camera window is in the app on all four platforms. It is **on by default**. 
 | Swap | Swap the camera and the channel: the camera goes to full screen, and the channel goes to the small window. |
 | Window buttons | Previous / next camera, swap, window size (three sizes), window position (four corners), close. |
 | Devices | **Hikvision** and **Dahua** recorders and cameras, or **Own link** (`rtsp://…`). |
-| Recorder address | Address and port of the recorder, for example `192.0.2.10`. Without a port the app uses 554. |
+| Recorder address | IP address or host name of the recorder, for example `192.0.2.10`. The RTSP port is a separate field (usually 554). |
 | Main stream / sub-stream | The small window uses the sub-stream. **Sharp picture in full screen** (off by default) uses the main stream when the camera is in full screen. |
 | Connection | RTSP over TCP. **No sound**: the camera window plays no audio. |
 | Login | One login and one password that you enter yourself. They are stored on the device and are **not encrypted**. |
 | Enter from a computer or phone (Android only) | **Show address** starts a small web page on the box, in your local network only. It uses plain HTTP inside your network and stops when you close it, after 20 minutes, or when the app goes to the background. On Mac, Windows and Linux you type the fields in Settings. |
+
+## Phone remote
+
+<p align="center"><img src="docs/screenshots/etv14-remote.jpg" alt="Episode IPTV with the phone web remote" width="760"></p>
+
+Control Episode IPTV from the browser on your phone. No app is needed. The phone and the player must be on the same home network (one router or Wi-Fi). The remote works only inside your home network: the player does not send anything to the internet.
+
+**Open the remote panel in the player**
+
+- Android TV box, phone or tablet, Windows, Linux: press the phone button at the bottom of the side menu, or open **Settings → Phone remote**. In the player, the menu also has **Connect remote**.
+- Mac: choose **Connect remote** in the home menu or in the player menu, or open **Settings → Phone remote**.
+
+The panel shows a QR code, the player's address and a code. The code works for 5 minutes, then a new one appears.
+
+**Connect the phone**
+
+1. Open the remote panel in the player.
+2. Point the phone camera at the QR code and open the link.
+3. The remote opens in the browser: on Android in Chrome, on iPhone in Safari.
+4. Optional: add an icon to the home screen. Chrome on Android: menu **⋮ → Add to Home screen**. Safari on iPhone: **Share → Add to Home Screen**.
+
+**What the remote does**: arrows and OK, Back, Menu, channel up and down, channel number, volume and mute, pause, rewind 30 s, live, channel list, TV guide, archive, favourite, camera, settings.
+
+**Turn it off**: **Settings → Phone remote → Phone control**: **Off**. To disconnect one phone, use the **Connected phones** list on the same screen.
+
+Up to 8 phones can be connected. If the remote shows **Not connected**, open the remote panel in the player and scan the new QR code.
 
 ## Install
 
@@ -163,7 +197,7 @@ adb install -r Episode-IPTV-cam.apk
 
 ### Mac
 
-1. Download `Episode-IPTV-for-Mac-1.3.0.dmg` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it.
+1. Download `Episode-IPTV-for-Mac-1.4.0.dmg` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it.
 2. Drag **Episode IPTV** to **Applications**. If you have the older app "Episode IPTV for Mac", you can delete it after that; your settings stay.
 3. At the first start macOS warns about an unidentified developer. Right-click the app and choose **Open**, or open **System Settings → Privacy & Security** and choose **Open Anyway**.
 4. Add your playlist from a file or a link.
@@ -172,14 +206,14 @@ More: [`mac/README.md`](mac/README.md).
 
 ### Windows
 
-1. Download `episode-iptv-1.3.0-x64.msi` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it. You do not need to install VLC: it is inside the installer.
+1. Download `episode-iptv-1.4.0-x64.msi` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and open it. You do not need to install VLC: it is inside the installer.
 2. If SmartScreen shows "Windows protected your PC", choose **More info**, then **Run anyway**.
 3. Open Episode IPTV from **Start → Episode Lab → Episode IPTV** or from the desktop shortcut, and add your playlist.
 
 ### Linux
 
-1. Download `episode-iptv_1.3.0-1_amd64.deb` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
-2. Install it with apt: `sudo apt install ./episode-iptv_1.3.0-1_amd64.deb`. apt also installs libvlc5, vlc-plugin-base and ffmpeg.
+1. Download `episode-iptv_1.4.0-1_amd64.deb` from the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest).
+2. Install it with apt: `sudo apt install ./episode-iptv_1.4.0-1_amd64.deb`. apt also installs libvlc5, vlc-plugin-base and ffmpeg.
 3. Open Episode IPTV from the app menu and add your playlist.
 
 ## Requirements

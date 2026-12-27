@@ -6,7 +6,7 @@
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
-![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-orange)
 
 **Episode IPTV es un reproductor IPTV gratuito para macOS.** Reproduce las listas M3U que usted mismo añade. La aplicación **no contiene canales ni listas**. La misma aplicación también funciona en Android, Windows y Linux: consulte el [README principal](../README.es.md). Funciona en Mac con Intel y en Mac con Apple Silicon con macOS 13 Ventura o posterior. macOS 12 y anteriores no son compatibles.
 
@@ -27,6 +27,7 @@
 | Archivo | Catch-up para los canales que lo tienen: ver un programa pasado, empezar el actual desde el principio, pausar la TV en directo y continuar más tarde. No se probó con canales reales en la versión 1.3. |
 | Reproductor | Barra de control con línea de búsqueda, resolución, formato de imagen (se guarda para cada canal), pistas de audio y de subtítulos, tamaño del búfer, nivelación de volumen, decodificación por software, parada tras un período sin actividad. |
 | Ventana de cámara | Una cámara IP (Hikvision, Dahua o su propio enlace `rtsp://`) en una ventana pequeña sobre el canal; puede intercambiarlos. Sin sonido. Activada por defecto; desactívela con el interruptor **Cámara de seguridad** en Ajustes. El usuario y la contraseña se guardan en los ajustes de la aplicación, **sin cifrar**. |
+| Mando en el móvil | Controle el reproductor desde el navegador de su teléfono en la misma red doméstica. No hay que instalar ninguna aplicación. Elija **Conectar mando** en el menú de la pantalla de inicio o en el menú del reproductor, o abra **Ajustes → Mando en el móvil**. Consulte [Mando en el móvil](#mando-en-el-móvil). |
 | Idiomas | Inglés, ruso, ucraniano, alemán, francés, turco y español. El primer inicio es en inglés; cambie el idioma en Ajustes. **Idioma de audio preferido**: como en la transmisión o uno de los 7 idiomas. Algunas traducciones las hizo un modelo de IA. |
 | Actualizaciones | **Buscar actualizaciones…** en el menú de la aplicación y en Ajustes. Frecuencia de comprobación: Al iniciar, A diario, Cada semana o Apagado (por defecto: A diario). Cuando existe una versión más nueva, pregunta: **Abrir página de la versión** o **Más tarde**. No descarga ni instala nada por sí misma. |
 | Privacidad | Sin cuenta, sin analíticas. La aplicación se comunica con las direcciones que usted añade y con `api.github.com` para la comprobación de actualizaciones. La comprobación envía solo el encabezado `User-Agent` con la versión de la aplicación y un encabezado `Accept`. |
@@ -35,7 +36,7 @@
 
 ## Instalación
 
-1. Abra la [última versión](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) y descargue `Episode-IPTV-for-Mac-1.3.0.dmg`.
+1. Abra la [última versión](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) y descargue `Episode-IPTV-for-Mac-1.4.0.dmg`.
 2. Haga doble clic en el archivo dmg. Se abre una ventana.
 3. Arrastre `Episode IPTV` a la carpeta `Applications` de esa ventana. Sus listas, favoritos y ajustes de una versión anterior se conservan, porque el identificador de la aplicación no cambió. Si tiene la aplicación anterior «Episode IPTV for Mac» (versión 1.2 y anteriores), puede eliminarla después.
 4. **Solo en el primer inicio:** la aplicación no tiene firma de código y macOS avisa de un desarrollador no identificado. Haga clic derecho en la aplicación, elija **Abrir** y haga clic en **Abrir** otra vez. O abra **Ajustes del Sistema → Privacidad y seguridad** y elija **Abrir de todos modos**.
@@ -45,6 +46,17 @@
 ![Episode IPTV en Mac: Ajustes, Apariencia: idioma, pantalla de inicio, tamaño y transparencia de los paneles](../docs/screenshots/etv13-mac-settings-language.jpg)
 
 Vídeo de demostración en las capturas: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.
+
+## Mando en el móvil
+
+Controle Episode IPTV desde el navegador de su teléfono. No necesita ninguna aplicación. El teléfono y el Mac deben estar en la misma red doméstica (un router o Wi-Fi). El mando funciona solo dentro de su red doméstica: el reproductor no envía nada a internet.
+
+1. Elija **Conectar mando** en el menú de la pantalla de inicio o en el menú del reproductor, o abra **Ajustes → Mando en el móvil**. El panel muestra un código QR, la dirección del reproductor y un código. El código vale 5 minutos.
+2. Apunte la cámara del teléfono al código QR y abra el enlace.
+3. El mando se abre en el navegador: en Android, en Chrome; en iPhone, en Safari.
+4. Para desactivar el mando, abra **Ajustes → Mando en el móvil** y ponga **Control desde el móvil** en **Apagado**.
+
+Se pueden conectar hasta 8 teléfonos. Para desconectar un solo teléfono, use la lista **Móviles conectados** en la misma sección.
 
 ## Teclas
 
@@ -85,6 +97,6 @@ macOS 13 Ventura o posterior. Intel y Apple Silicon (versión universal).
 
 [MPL-2.0](../LICENSE). El motor de reproducción VLCKit tiene licencia LGPL 2.1; el texto está en `Vendor/VLCKit-LICENSE.txt` y dentro de la aplicación.
 
-> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab@gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) e indique dónde está.
+> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab [at] gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) e indique dónde está.
 >
 > Si esta traducción y el texto en inglés difieren, prevalece el texto en inglés.

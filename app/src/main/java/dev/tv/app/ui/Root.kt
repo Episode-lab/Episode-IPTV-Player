@@ -24,7 +24,13 @@ import dev.tv.app.*
 @Composable
 fun Root(app: AppState, exit: () -> Unit) {
     CompositionLocalProvider(LocalAccent provides Accents[app.settings.accent.coerceIn(Accents.indices)], LocalPanelAlpha provides panelAlpha(app.settings.panelAlpha)) {
-        BackHandler { if (!app.back()) exit() }
+        // «Назад» на главном экране не закрывает плеер сразу: с пульта на телефоне — никогда, с пульта приставки — по второму нажатию за 2,5 с
+        var lastBack by remember { mutableLongStateOf(0L) }
+        BackHandler {
+            if (app.back() || app.remoteKey) return@BackHandler
+            val now = System.currentTimeMillis()
+            if (now - lastBack < 2500) exit() else { lastBack = now; app.say(L.backAgain()) }
+        }
         val scr = app.screen
         val layout = app.settings.layout
         val noList = app.ready && app.sources.isEmpty()

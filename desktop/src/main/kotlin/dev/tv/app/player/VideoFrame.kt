@@ -33,7 +33,7 @@ class VideoFrame {
     /** Grows with every new picture: the video view redraws. */
     var version by mutableIntStateOf(0); private set
     var aspect by mutableStateOf(Aspect.FIT)
-    /** Picture is translucent (camera window with panel transparency). */
+    /** Picture opacity. The camera window is always opaque (1). */
     var alpha by mutableStateOf(1f)
 
     private val lock = Any()

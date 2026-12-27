@@ -7,7 +7,7 @@
 ![Platform: macOS 13+](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![Platform: Windows 10/11 x64](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6)
 ![Platform: Linux x86-64](https://img.shields.io/badge/Platform-Linux_x86--64-FCC624)
-![Version: v1.3](https://img.shields.io/badge/Version-v1.3-orange)
+![Version: v1.4](https://img.shields.io/badge/Version-v1.4-orange)
 ![Status: experimental](https://img.shields.io/badge/Status-experimental-yellow)
 
 **Episode IPTV Player; Android TV box cihazları, telefonlar ve tabletler, Mac, Windows ve Linux için ücretsiz, açık kaynaklı bir IPTV oynatıcıdır.** Kendi M3U ve M3U8 oynatma listelerinizi, TV rehberi ve geriye dönük izleme arşiviyle (geçmiş programları izleme) birlikte oynatır. Bir kamera penceresi, kanalın yanında RTSP üzerinden güvenlik kameralarını ve kayıt cihazlarını gösterir. Uygulama dört platformda da Episode IPTV'dir. Arayüz yedi dillidir. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**: sağlayıcınızdan aldığınız kendi oynatma listenizi eklersiniz.
@@ -23,13 +23,13 @@
 | Dosya | Hangi cihaz için | Nedir |
 |---|---|---|
 | `Episode-IPTV-cam.apk` | Android 7.0 veya daha yeni, ARM 32/64 bit | Android TV box cihazları, telefonlar ve tabletler için Episode IPTV, kamera penceresiyle birlikte. Kameralı 1.2 sürümü kendini güncelleyebilsin diye dosya eski adını korur. |
-| `Episode-IPTV-for-Mac-1.3.0.dmg` | macOS 13 veya daha yeni, Intel ve Apple Silicon | Episode IPTV for Mac. Bkz. [`mac/README.tr.md`](mac/README.tr.md). |
-| `episode-iptv-1.3.0-x64.msi` | Windows 10 ve 11, 64 bit | Windows için Episode IPTV. VideoLAN tarafından VLC media player bileşenlerini içerir; lisans LGPL/GPL, kaynak: videolan.org. |
-| `episode-iptv_1.3.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Linux için Episode IPTV. apt, libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar. |
+| `Episode-IPTV-for-Mac-1.4.0.dmg` | macOS 13 veya daha yeni, Intel ve Apple Silicon | Episode IPTV for Mac. Bkz. [`mac/README.tr.md`](mac/README.tr.md). |
+| `episode-iptv-1.4.0-x64.msi` | Windows 10 ve 11, 64 bit | Windows için Episode IPTV. VideoLAN tarafından VLC media player bileşenlerini içerir; lisans LGPL/GPL, kaynak: videolan.org. |
+| `episode-iptv_1.4.0-1_amd64.deb` | Linux x86-64 (Ubuntu, Debian) | Linux için Episode IPTV. apt, libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar. |
 
 Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) sayfasındadır.
 
-> **Kamerasız Android uygulaması artık güncellenmiyor.** `Episode-IPTV.apk` dosyasının 1.2 sürümünden (paket `dev.tv.app`) sonra yeni sürüm gelmez. Episode IPTV 1.3'ü (`Episode-IPTV-cam.apk`) kurun ve oynatma listenizi yeniden ekleyin. Kamerasız uygulamadaki oynatma listeleri taşınmaz. İki uygulama cihazda birlikte durabilir.
+> **Kamerasız Android uygulaması artık güncellenmiyor.** `Episode-IPTV.apk` dosyasının 1.2 sürümünden (paket `dev.tv.app`) sonra yeni sürüm gelmez. Episode IPTV 1.4'ü (`Episode-IPTV-cam.apk`) kurun ve oynatma listenizi yeniden ekleyin. Kamerasız uygulamadaki oynatma listeleri taşınmaz. İki uygulama cihazda birlikte durabilir.
 
 > **Kurulum dosyaları kod imzalı değildir.** Windows SmartScreen ve macOS, tanımlanmamış bir geliştirici hakkında uyarı gösterir. Dosyaları yalnızca bu projenin Releases sayfasından indirin. Adımlar [Kurulum](#kurulum) bölümündedir.
 
@@ -37,7 +37,15 @@ Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/r
   <img src="docs/screenshots/etv13-mac-player.jpg" alt="Mac'te Episode IPTV: bir kanal oynatılıyor, kontrol çubuğu açık" width="760">
 </p>
 
-## 1.3 sürümündeki yenilikler
+## 1.4 sürümündeki yenilikler
+
+- Telefon kumandası: oynatıcıyı aynı ev ağındaki telefonunuzun tarayıcısından kontrol edin. Uygulama kurmanız gerekmez. Android, Mac, Windows ve Linux'ta. Bkz. [Telefon kumandası](#telefon-kumandası).
+- Kamera penceresi her zaman opaktır: panel saydamlığı ne olursa olsun kanal artık kamera görüntüsünün arkasından görünmez.
+- Kamera ayarları: yeni RTSP portu alanı (genelde 554). Adres alanı yalnızca kayıt cihazının IP adresini veya ana bilgisayar adını alır; içine yazılan web portu veya `http://` yok sayılır.
+- Android: ana ekranda Geri tuşu, uygulama kapanmadan önce tuşa bir kez daha basmanızı ister.
+- Android: Ayarlar'daki kamera test görüntüsü, kamera penceresini kapattıktan hemen sonra açtığınızda doğru başlar.
+
+## 1.3 sürümünde gelen yenilikler
 
 - Windows ve Linux (Ubuntu) sürümleri: Android'deki oynatıcının aynısı, fare ve klavye ile.
 - 7 arayüz dili: İngilizce, Rusça, Ukraynaca, Almanca, Fransızca, Türkçe, İspanyolca. İlk açılış her zaman İngilizcedir; dili Ayarlar'dan değiştirin.
@@ -54,11 +62,11 @@ Tüm dosyalar [son sürüm](https://github.com/Episode-lab/Episode-IPTV-Player/r
 
 | Cihaz | Dosya | Notlar |
 |---|---|---|
-| Android TV box veya Android TV, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Kumanda veya hava faresi için yapılmıştır. Önceki sürümler Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) ve Allwinner H6 (Android 9) üzerinde denenmiştir. 1.3 sürümü H618 box üzerinde denenmiştir. |
+| Android TV box veya Android TV, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Kumanda veya hava faresi için yapılmıştır. Önceki sürümler Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) ve Allwinner H6 (Android 9) üzerinde denenmiştir. 1.4 sürümü H618 box üzerinde denenmiştir. |
 | Android telefon veya tablet, Android 7.0 veya daha yeni | `Episode-IPTV-cam.apk` | Ekranlar bir TV için düzenlenmiştir. Dokunmatik ile de çalışırlar. Uygulama her zaman yatay yönde çalışır. |
-| Intel veya Apple Silicon işlemcili Mac, macOS 13 Ventura veya daha yeni | `Episode-IPTV-for-Mac-1.3.0.dmg` | Evrensel sürüm. macOS 12 ve daha eski sürümler **desteklenmez**. |
-| Windows 10 veya 11 yüklü, 64 bit PC | `episode-iptv-1.3.0-x64.msi` | VLC kurulum dosyasının içindedir. ARM üzerinde Windows için sürüm yoktur. |
-| Linux x86-64 yüklü PC | `episode-iptv_1.3.0-1_amd64.deb` | Yalnızca Ubuntu 26.04 üzerinde denenmiştir. ARM64 sürümü yoktur. |
+| Intel veya Apple Silicon işlemcili Mac, macOS 13 Ventura veya daha yeni | `Episode-IPTV-for-Mac-1.4.0.dmg` | Evrensel sürüm. macOS 12 ve daha eski sürümler **desteklenmez**. |
+| Windows 10 veya 11 yüklü, 64 bit PC | `episode-iptv-1.4.0-x64.msi` | VLC kurulum dosyasının içindedir. ARM üzerinde Windows için sürüm yoktur. |
+| Linux x86-64 yüklü PC | `episode-iptv_1.4.0-1_amd64.deb` | Yalnızca Ubuntu 26.04 üzerinde denenmiştir. ARM64 sürümü yoktur. |
 
 ## Neler yapar
 
@@ -132,11 +140,37 @@ Kamera penceresi dört platformda da uygulamanın içindedir. Varsayılan olarak
 | Yer değiştirme | Kamera ile kanalın yerini değiştirin: kamera tam ekrana, kanal küçük pencereye geçer. |
 | Pencere düğmeleri | Önceki / sonraki kamera, yer değiştirme, pencere boyutu (üç boyut), pencere konumu (dört köşe), kapat. |
 | Cihazlar | **Hikvision** ve **Dahua** kayıt cihazları ve kameraları veya **Özel bağlantı** (`rtsp://…`). |
-| Kayıt cihazı adresi | Kayıt cihazının adresi ve portu, örneğin `192.0.2.10`. Port yoksa uygulama 554 kullanır. |
+| Kayıt cihazı adresi | Kayıt cihazının IP adresi veya ana bilgisayar adı, örneğin `192.0.2.10`. RTSP portu ayrı bir alandır (genelde 554). |
 | Ana akış / alt akış | Küçük pencere alt akışı kullanır. **Tam ekranda net görüntü** (varsayılan olarak kapalı), kamera tam ekrandayken ana akışı kullanır. |
 | Bağlantı | TCP üzerinden RTSP. **Ses yok**: kamera penceresi ses oynatmaz. |
 | Giriş | Kendiniz girdiğiniz tek bir kullanıcı adı ve tek bir parola. Bunlar cihazda saklanır ve **şifrelenmez**. |
 | Bilgisayardan veya telefondan giriş (yalnızca Android) | **Adresi göster**, box üzerinde yalnızca yerel ağınızda küçük bir web sayfası başlatır. Ağınızın içinde düz HTTP kullanır; kapattığınızda, 20 dakika sonra veya uygulama arka plana geçtiğinde durur. Mac, Windows ve Linux'ta alanları Ayarlar'da yazarsınız. |
+
+## Telefon kumandası
+
+<p align="center"><img src="docs/screenshots/etv14-remote.jpg" alt="Episode IPTV ve telefondaki web kumandası" width="760"></p>
+
+Episode IPTV'yi telefonunuzdaki tarayıcıdan kontrol edin. Uygulama gerekmez. Telefon ve oynatıcı aynı ev ağında olmalıdır (tek modem veya Wi-Fi). Kumanda yalnızca ev ağınızın içinde çalışır: oynatıcı internete hiçbir şey göndermez.
+
+**Oynatıcıda kumanda panelini açın**
+
+- Android TV box, telefon veya tablet, Windows, Linux: yan menünün altındaki telefon düğmesine basın veya **Ayarlar → Telefon kumandası** bölümünü açın. Oynatıcıdaki menüde ayrıca **Kumanda bağla** vardır.
+- Mac: ana ekran menüsünde veya oynatıcı menüsünde **Kumanda bağla**'yı seçin ya da **Ayarlar → Telefon kumandası** bölümünü açın.
+
+Panelde bir QR kod, oynatıcının adresi ve bir kod görünür. Kod 5 dakika geçerlidir, sonra yenisi çıkar.
+
+**Telefonu bağlayın**
+
+1. Oynatıcıda kumanda panelini açın.
+2. Telefon kamerasını QR koda tutun ve bağlantıyı açın.
+3. Kumanda tarayıcıda açılır: Android'de Chrome'da, iPhone'da Safari'de.
+4. İsteğe bağlı: ana ekrana bir simge ekleyin. Android'de Chrome: menü **⋮ → Ana ekrana ekle**. iPhone'da Safari: **Paylaş → Ana Ekrana Ekle**.
+
+**Kumanda neler yapar**: oklar ve OK, Geri, Menü, kanal yukarı ve aşağı, kanal numarası, ses düzeyi ve sessiz, duraklatma, 30 sn geri sarma, canlı yayın, kanal listesi, yayın akışı, arşiv, favori, kamera, ayarlar.
+
+**Kapatma**: **Ayarlar → Telefon kumandası → Telefondan kontrol**: **Kapalı**. Tek bir telefonun bağlantısını kesmek için aynı ekrandaki **Bağlı telefonlar** listesini kullanın.
+
+En fazla 8 telefon bağlanabilir. Kumanda **Bağlı değil** gösterirse oynatıcıda kumanda panelini açın ve yeni QR kodu tarayın.
 
 ## Kurulum
 
@@ -163,7 +197,7 @@ adb install -r Episode-IPTV-cam.apk
 
 ### Mac
 
-1. `Episode-IPTV-for-Mac-1.3.0.dmg` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
+1. `Episode-IPTV-for-Mac-1.4.0.dmg` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın.
 2. **Episode IPTV** uygulamasını **Applications** klasörüne sürükleyin. Eski "Episode IPTV for Mac" uygulaması varsa bundan sonra silebilirsiniz; ayarlarınız kalır.
 3. İlk açılışta macOS, tanımlanmamış bir geliştirici hakkında uyarır. Uygulamaya sağ tıklayıp **Aç** seçeneğini seçin veya **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açıp **Yine de Aç** seçeneğini seçin.
 4. Oynatma listenizi bir dosyadan veya bir bağlantıdan ekleyin.
@@ -172,14 +206,14 @@ Daha fazlası: [`mac/README.tr.md`](mac/README.tr.md).
 
 ### Windows
 
-1. `episode-iptv-1.3.0-x64.msi` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın. VLC kurmanız gerekmez: kurulum dosyasının içindedir.
+1. `episode-iptv-1.4.0-x64.msi` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin ve açın. VLC kurmanız gerekmez: kurulum dosyasının içindedir.
 2. SmartScreen "Windows bilgisayarınızı korudu" iletisini gösterirse **Ek bilgi**, sonra **Yine de çalıştır** seçeneğini seçin.
 3. Episode IPTV'yi **Başlat → Episode Lab → Episode IPTV** yoluyla veya masaüstü kısayoluyla açın ve oynatma listenizi ekleyin.
 
 ### Linux
 
-1. `episode-iptv_1.3.0-1_amd64.deb` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin.
-2. apt ile kurun: `sudo apt install ./episode-iptv_1.3.0-1_amd64.deb`. apt ayrıca libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar.
+1. `episode-iptv_1.4.0-1_amd64.deb` dosyasını [son sürümden](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) indirin.
+2. apt ile kurun: `sudo apt install ./episode-iptv_1.4.0-1_amd64.deb`. apt ayrıca libvlc5, vlc-plugin-base ve ffmpeg paketlerini de kurar.
 3. Episode IPTV'yi uygulama menüsünden açın ve oynatma listenizi ekleyin.
 
 ## Gereksinimler
@@ -278,6 +312,6 @@ Hesap yok, analiz yok, geliştiricinin sunucusu yok. Uygulama, eklediğiniz oyna
 
 Üçüncü taraf bileşenler ve lisansları: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (İngilizce).
 
-> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
+> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab [at] gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
 >
 > Bu çeviri ile İngilizce metin arasında fark olursa İngilizce metin geçerlidir.

@@ -141,6 +141,12 @@ class AppState {
     var settingsCam = false
     /** Открыть настройки сразу на разделе обновлений. */
     var settingsUpd = false
+    /** Кнопку нажали на пульте в телефоне (общий код моста пульта). */
+    var remoteKey = false
+    /** «Подключить пульт»: открыть раздел пульта и сразу показать QR-код. */
+    var settingsRemote = false
+    var remoteQrNow = false
+    fun openRemote() { if (!remoteOn) setRemote(true); settingsRemote = true; remoteQrNow = true; go(Screen.Settings) }
     val upd = Updater(scope, prefs) { say(it) }
     var toast by mutableStateOf<String?>(null); private set
     fun say(t: String) { toast = t; scope.launch { delay(4000); if (toast == t) toast = null } }
@@ -370,6 +376,15 @@ class AppState {
             } catch (e: Throwable) { epgStatus = { L.epgFail() } }
         }
     }
+
+    // ---------- пульт на телефоне (1.4.0) ----------
+    fun prefGet(k: String): String? = prefs.getString(k, null)
+    fun prefPut(k: String, v: String) = prefs.edit().putString(k, v).apply()
+    /** «Управление с телефона»: выключено по умолчанию. */
+    var remoteOn by mutableStateOf(prefs.getBoolean("remoteOn", false)); private set
+    /** Мост пульта; ставит платформа при запуске. */
+    var remote: dev.tv.app.remote.RemoteBridge? = null
+    fun setRemote(on: Boolean) { remoteOn = on; prefs.edit().putBoolean("remoteOn", on).apply(); remote?.apply(on) }
 
     // ---------- хранение ----------
     fun setLanguage(l: Lang) { lang = l; prefs.edit().putString("lang", l.code).apply() }

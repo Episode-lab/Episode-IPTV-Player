@@ -27,8 +27,8 @@ Esta página trata de Episode IPTV 1.3 para Android, Mac, Windows y Linux.
 - Los ajustes de las cámaras, incluidos el usuario y la contraseña que usted introduce, se guardan en el dispositivo y **no están cifrados**. Android: en los ajustes privados de la aplicación; la copia de seguridad de Android está desactivada para esta aplicación. Mac: en los ajustes de la aplicación. Windows y Linux: en el archivo `camera.properties` de la carpeta de datos de la aplicación (Windows: `%APPDATA%\Episode IPTV`; Linux: `~/.local/share/episode-iptv`).
 - La ventana de cámara se puede desactivar en **Ajustes → Cámaras** (interruptor **Cámara de seguridad**).
 
-Si tiene preguntas, escriba a epiai.lab@gmail.com.
+Si tiene preguntas, escriba a epiai.lab [at] gmail.com.
 
-> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab@gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) e indique dónde está.
+> **Sobre la traducción.** Esta página fue traducida por un modelo de IA y puede contener errores. Si encuentra un error, escriba a epiai.lab [at] gmail.com o [abra una incidencia en GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) e indique dónde está.
 >
 > Si esta traducción y el texto en inglés difieren, prevalece el texto en inglés.

@@ -399,6 +399,7 @@ private struct OptionsSheet: View {
                 Opt(text: tr("Запас буфера"), on: false, value: "\(s.bufferSec) \(tr("сек"))") { state.sheet = .buffer },
                 Opt(text: tr("Таймер"), on: false, value: s.idleOn ? "\(s.idleMin) \(tr("мин"))" : tr("Выкл")) { state.sheet = .timer },
                 Opt(text: tr("Плеер"), on: false, value: engine.engineName) { state.sheet = .engine },
+                Opt(text: tr("Подключить пульт"), on: false) { state.sheet = nil; state.openRemote() },
                 Opt(text: tr("Все настройки"), on: false) { state.sheet = nil; state.openSettings() },
             ]
         case .audio:

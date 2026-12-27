@@ -58,16 +58,24 @@ fun main() {
     if (!Vlc.available) { noVlc(); return }
     application {
         val ws = rememberWindowState(size = DpSize(1280.dp, 760.dp))
-        val app = remember { AppState() }
+        val remote = remember { arrayOfNulls<DesktopRemote>(1) }
+        val app = remember {
+            AppState().also { a ->
+                // phone remote: the server lives with the app and is switched on in the settings
+                val r = DesktopRemote(a); remote[0] = r
+                a.remote = dev.tv.app.remote.RemoteBridge(a, r).also { if (a.remoteOn) it.apply(true) }
+            }
+        }
         val keys = remember { Keys(app, ws) }
         val focus = remember { arrayOfNulls<androidx.compose.ui.focus.FocusManager>(1) }
-        Window(onCloseRequest = { app.player.stop(); exitApplication() }, ws, title = Platform.name, icon = painterResource("icon.png"),
+        Window(onCloseRequest = { app.remote?.apply(false); app.player.stop(); exitApplication() }, ws, title = Platform.name, icon = painterResource("icon.png"),
             onPreviewKeyEvent = { keys.handle(it) },
             // an arrow nobody took: nothing has focus (the focused item left the screen) — pick the nearest item
             onKeyEvent = { e -> e.type == KeyEventType.KeyDown && arrow(e.key)?.let { focus[0]?.moveFocus(it) } == true }) {
             LaunchedEffect(Unit) {
                 window.minimumSize = java.awt.Dimension(960, 600)
                 acceptDrops(window, app)
+                remote[0]?.window = window
                 TestProbe.start(window)
                 TestProbe.cam = { a -> when (a) { "swap" -> app.cam.swap(); "next" -> app.cam.testStep(); else -> app.cam.toggle(app) } }
                 dev.tv.app.player.VideoFrame.follow(window)

@@ -4,7 +4,7 @@ import AppKit
 
 /// Только в демо-режиме (IPTV_DEMO=1): управление по сценарию для скриншотов, без мыши и фокуса окна.
 /// Команда — строка в уведомлении local.iptvplayer.demo.command, например:
-/// `go settings`, `section 3`, `layout grid`, `play 2`, `prev`, `key 51`, `aspect zoom`, `menusize 2`, `alpha 3`, `updfreq weekly`, `group Кино`, `sheet menu`, `link <url> <name>`, `cam toggle|swap|next|prev|size|corner|close`, `camlinks <url> <url>…`, `camkind 0|1|2`, `camframe <имя>`, `camstate`, `screen <имя>`, `burst <имя> <кадров> <мс>`, `camon on|off`, `shot 01-home`, `frame 01-video`.
+/// `go settings`, `section 3`, `layout grid`, `play 2`, `prev`, `key 51`, `aspect zoom`, `menusize 2`, `alpha 3`, `updfreq weekly`, `group Кино`, `sheet menu`, `link <url> <name>`, `cam toggle|swap|next|prev|size|corner|close`, `camlinks <url> <url>…`, `camkind 0|1|2`, `camframe <имя>`, `camstate`, `screen <имя>`, `burst <имя> <кадров> <мс>`, `camon on|off`, `remote on|off|qr|code|forget`, `shot 01-home`, `frame 01-video`.
 /// Снимок окна не содержит видео: его кадр сохраняет команда `frame`. Файлы сохраняются в IPTV_SHOT_DIR (по умолчанию — «Рабочий стол»).
 @MainActor
 enum DemoControl {
@@ -120,6 +120,16 @@ enum DemoControl {
             NSLog("cam: order %@", order(state.engine.videoView, c.container))
         case "camkind": if let k = Int(arg) { state.cam.kind = min(2, max(0, k)) }
         case "camon": state.update { $0.camOn = arg != "off" }
+        case "remote":
+            // пульт на телефоне: `qr` — раздел с QR-кодом, `code` — код пары в журнал (проверка пары без экрана), `forget` — отключить все телефоны
+            switch arg {
+            case "on": state.remote.set(true)
+            case "off": state.remote.set(false)
+            case "qr": state.openRemote()
+            case "forget": state.remote.server.phones.forEach { state.remote.server.remove($0) }
+            case "code": NSLog("remote: running=%d port=%d code=%@", state.remote.running ? 1 : 0, Int(state.remote.server.port), state.remote.server.currentCode ?? "-")
+            default: break
+            }
         case "shot": shot(arg.isEmpty ? "episode-iptv" : arg)
         case "screen": screen(arg.isEmpty ? "episode-iptv" : arg)
         case "burst":

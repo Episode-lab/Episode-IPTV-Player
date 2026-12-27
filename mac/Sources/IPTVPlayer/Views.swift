@@ -19,7 +19,7 @@ struct ContentView: View {
             if bare { Color.black } else { AppBackground() }
             ZStack(alignment: .topLeading) {
                 if state.current != nil { VideoLayer(preview: preview, mini: swapped).zIndex(swapped ? 1 : 0) }
-                if camera { CamLayer(alpha: state.settings.panelOpacity, top: state.isFullscreen ? 12 : 30).zIndex(swapped ? 0 : 1) }
+                if camera { CamLayer(alpha: 1, top: state.isFullscreen ? 12 : 30).zIndex(swapped ? 0 : 1) }
             }
             if !bare && !preview { AppBackground().opacity(0.97) }
             Group {
@@ -224,6 +224,7 @@ func navItems(_ state: AppState) -> [NavItem] {
         NavItem(icon: "magnifyingglass", title: tr("Поиск")) { state.go(.search) },
         NavItem(icon: "text.badge.plus", title: tr("Плейлисты")) { state.go(.sources) },
         NavItem(icon: "gearshape.fill", title: tr("Настройки")) { state.openSettings() },
+        NavItem(icon: "iphone", title: tr("Подключить пульт")) { state.openRemote() },
     ]
 }
 

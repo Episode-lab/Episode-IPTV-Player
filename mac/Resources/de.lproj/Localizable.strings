@@ -267,3 +267,27 @@
 "Предыдущая камера" = "Vorherige Kamera";
 "Следующая камера" = "Nächste Kamera";
 "Поменять камеру и канал местами" = "Kamera und Kanal tauschen";
+
+/* Пульт на телефоне (1.4.0) */
+"Подключить пульт" = "Fernbedienung verbinden";
+"Пульт в браузере" = "Fernbedienung im Browser";
+"Пульт на телефоне" = "Handy-Fernbedienung";
+"QR-код, подключённые телефоны" = "QR-Code, verbundene Handys";
+"Управление с телефона" = "Steuerung per Handy";
+"Телефон в домашней сети работает как пульт. Выключено — плеер не принимает команды." = "Ein Handy im Heimnetz dient als Fernbedienung. Aus — der Player nimmt keine Befehle an.";
+"Подключить телефон" = "Handy verbinden";
+"Показать QR-код" = "QR-Code zeigen";
+"Отсканируйте камерой телефона. Код действует 5 минут." = "Mit der Handykamera scannen. Der Code gilt 5 Minuten.";
+"Код" = "Code";
+"Подключённые телефоны" = "Verbundene Handys";
+"Нет подключённых телефонов" = "Keine Handys verbunden";
+"на связи" = "online";
+"был" = "zuletzt";
+"Отключить" = "Trennen";
+"Не удалось открыть порт для пульта" = "Port für die Fernbedienung nicht verfügbar";
+"Как пользоваться пультом" = "So nutzen Sie die Fernbedienung";
+"Телефон и плеер должны быть в одной домашней сети (один роутер или Wi-Fi)." = "Handy und Player müssen im selben Heimnetz sein (ein Router oder WLAN).";
+"Android: отсканируйте QR-код камерой. Пульт откроется в браузере, приложение не нужно." = "Android: QR-Code mit der Kamera scannen. Die Fernbedienung öffnet sich im Browser, keine App nötig.";
+"iPhone: отсканируйте QR-код камерой. Пульт откроется в Safari, приложение не нужно." = "iPhone: QR-Code mit der Kamera scannen. Die Fernbedienung öffnet sich in Safari, eine App ist nicht nötig.";
+"Значок на главном экране: в Chrome на Android — меню ⋮ › «Добавить на главный экран»; в Safari на iPhone — «Поделиться» › «На экран Домой». С этого значка пульт открывается сразу, на iPhone — на весь экран." = "Symbol auf dem Startbildschirm: in Chrome auf Android — Menü ⋮ › „Zum Startbildschirm hinzufügen“; in Safari auf dem iPhone — Teilen › „Zum Home-Bildschirm“. Das Symbol öffnet die Fernbedienung sofort, auf dem iPhone im Vollbild.";
+"Нет сети: подключите Mac к Wi-Fi или к роутеру" = "Kein Netzwerk: Verbinden Sie den Mac mit dem WLAN oder einem Router";

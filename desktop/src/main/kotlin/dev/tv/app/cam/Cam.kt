@@ -42,6 +42,7 @@ private object C {
     val kind = T("Что подключаем", "Що підключаємо", "Device", "Gerät", "Appareil", "Cihaz", "Dispositivo")
     val own = T("Своя ссылка", "Власне посилання", "Own link", "Eigener Link", "Lien personnalisé", "Özel bağlantı", "Enlace propio")
     val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10", "Rekorder-Adresse, z. B. 192.0.2.10", "Adresse de l’enregistreur, par exemple 192.0.2.10", "Kayıt cihazı adresi, örneğin 192.0.2.10", "Dirección del grabador, por ejemplo 192.0.2.10")
+    val port = T("RTSP-порт (обычно 554)", "RTSP-порт (зазвичай 554)", "RTSP port (usually 554)", "RTSP-Port (meist 554)", "Port RTSP (souvent 554)", "RTSP portu (genelde 554)", "Puerto RTSP (normalmente 554)")
     val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera", "rtsp://…-Links, durch Leerzeichen getrennt, einer pro Kamera", "Liens rtsp://… séparés par des espaces, un par caméra", "Boşlukla ayrılmış rtsp://… bağlantıları, kamera başına bir tane", "Enlaces rtsp://… separados por espacios, uno por cámara")
     val user = T("Логин", "Логін", "Login", "Benutzername", "Identifiant", "Kullanıcı adı", "Usuario")
     val pass = T("Пароль", "Пароль", "Password", "Passwort", "Mot de passe", "Şifre", "Contraseña")
@@ -113,7 +114,13 @@ class Cam {
     /** Адрес потока. main — основной (чёткий) поток, иначе лёгкий. */
     private fun url(main: Boolean): String? {
         if (kind == 2) return links().getOrNull(index)
-        val host = get("host").trim().removePrefix("rtsp://").trimEnd('/').let { if (':' in it) it else "$it:554" }
+        // адрес без схемы и пути; порт — из поля «RTSP-порт», иначе 554. Порт в адресе (часто HTTP 80 или порт сервера 8000/8850)
+        // для RTSP не годится: берём его, только если поле порта пустое и это не известный порт веб/сервера.
+        val raw = get("host").trim().substringAfter("://").substringBefore('/').substringAfter('@')
+        val hp = raw.substringBefore(':'); val inHost = raw.substringAfter(':', "").toIntOrNull()
+        val pf = get("port").trim().toIntOrNull()?.takeIf { it in 1..65535 }
+        val port = pf ?: inHost?.takeIf { it in 1..65535 && it !in listOf(80, 443, 8000, 8080, 8443) } ?: 554
+        val host = "$hp:$port"
         val n = cams().getOrElse(index) { 1 }
         return if (kind == 1) "rtsp://$host/cam/realmonitor?channel=$n&subtype=${if (main) 0 else 1}"
         else "rtsp://$host/Streaming/Channels/$n${if (main) "01" else "02"}"
@@ -199,11 +206,11 @@ class Cam {
 
     /**
      * Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место.
-     * Маленькое окно прозрачно так же, как панели плеера; чёрная подложка — только у непрозрачного.
+     * Окно камеры всегда непрозрачное, с чёрной подложкой: канал сквозь камеру не виден. Прозрачность панелей его не меняет.
      */
     @Composable fun Layer() {
         if (!shown) return
-        val a = if (swapped) 1f else LocalPanelAlpha.current
+        val a = 1f
         Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.background(Color.Black) else it }) {
             Picture(Modifier.fillMaxSize(), a)
             Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
@@ -232,13 +239,13 @@ class Cam {
         item {
             var h by remember { mutableStateOf(get("host")) }; var u by remember { mutableStateOf(get("user")) }
             var p by remember { mutableStateOf(get("pass")) }; var c by remember { mutableStateOf(get("cams")) }
-            var l by remember { mutableStateOf(get("links")) }
+            var l by remember { mutableStateOf(get("links")) }; var pt by remember { mutableStateOf(get("port")) }
             var done by remember { mutableStateOf(false) }
             var test by remember { mutableStateOf(false) }
-            fun save() { prefs.edit().putString("host", h.trim()).putString("user", u.trim()).putString("pass", p).putString("cams", c.trim()).putString("links", l.trim()).apply(); index = 0; done = true }
+            fun save() { prefs.edit().putString("host", h.trim()).putString("user", u.trim()).putString("pass", p).putString("cams", c.trim()).putString("links", l.trim()).putString("port", pt.trim()).apply(); index = 0; done = true }
             Column(Modifier.clipTo(16).background(Surface1).padding(14.dp), Arrangement.spacedBy(8.dp)) {
                 if (kind == 2) Field(l, C.links(), Modifier.fillMaxWidth(), url = true) { l = it; done = false }
-                else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Field(h, C.host(), Modifier.weight(1.4f), url = true) { h = it; done = false }; Field(c, C.list(), Modifier.weight(1f)) { c = it; done = false } }
+                else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Field(h, C.host(), Modifier.weight(1.4f), url = true) { h = it; done = false }; Field(pt, C.port(), Modifier.weight(0.7f), url = true) { pt = it.filter(Char::isDigit).take(5); done = false }; Field(c, C.list(), Modifier.weight(1f)) { c = it; done = false } }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Field(u, C.user(), Modifier.weight(1f), url = true) { u = it; done = false }
                     Field(p, C.pass(), Modifier.weight(1f), url = true, secret = true) { p = it; done = false }

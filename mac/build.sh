@@ -36,8 +36,10 @@ if [ "${TEST:-}" = 1 ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier local.iptvplayer.app.test" \
         -c "Set :CFBundleName Episode IPTV test" -c "Set :CFBundleDisplayName Episode IPTV test" "$APP/Contents/Info.plist"
 fi
-# Переводы интерфейса: все Resources/<код>.lproj (en, uk, de, fr, tr, es); ru.lproj пустой — русский текст в коде
+# Переводы интерфейса: все Resources/<код>.lproj (en, uk, de, fr, tr, es); в ru.lproj только InfoPlist.strings — русский текст в коде
 for l in Resources/*.lproj; do cp -R "$l" "$APP/Contents/Resources/"; done
+# Страница пульта на телефоне: те же файлы, что в Android и в версии для Windows и Linux (не копия в репозитории)
+ditto ../app/src/main/resources/remote "$APP/Contents/Resources/remote"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/Manrope.ttf "$APP/Contents/Resources/Manrope.ttf"
 cp Vendor/VLCKit-LICENSE.txt "$APP/Contents/Resources/VLCKit-LICENSE.txt"

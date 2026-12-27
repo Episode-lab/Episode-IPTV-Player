@@ -19,6 +19,7 @@ class KeyEvent(val action: Int, val keyCode: Int, val repeatCount: Int = 0) {
         const val KEYCODE_SPACE = 62
         const val KEYCODE_ENTER = 66
         const val KEYCODE_MENU = 82
+        const val KEYCODE_BACK = 4
         const val KEYCODE_MEDIA_PLAY_PAUSE = 85
         const val KEYCODE_MEDIA_STOP = 86
         const val KEYCODE_MEDIA_NEXT = 87

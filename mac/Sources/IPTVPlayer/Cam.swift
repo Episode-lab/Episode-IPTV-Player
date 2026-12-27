@@ -10,7 +10,7 @@ final class Cam: NSObject, ObservableObject {
     /// 0 — Hikvision, 1 — Dahua, 2 — свои ссылки.
     static let own = 2
     /// Номер раздела «Камеры» в настройках.
-    static let section = 7
+    static let section = 8
 
     @Published private(set) var shown = false
     @Published private(set) var swapped = false

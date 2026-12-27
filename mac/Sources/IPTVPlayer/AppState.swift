@@ -170,6 +170,8 @@ final class AppState: ObservableObject {
     let engine = PlayerEngine()
     let cam = Cam()
     let epg = EPGStore()
+    /// Пульт на телефоне (страница в браузере телефона).
+    let remote = Remote()
     /// Программа приходит позже канала, запущенного при старте, поэтому плеер получает её при каждом обновлении.
     private var epgWatch: AnyCancellable?
 
@@ -283,6 +285,7 @@ final class AppState: ObservableObject {
         engine.rebuild()
         migrateLegacySource()
         epg.loadCache()
+        remote.attach(self)
         Task { await openActive(first: true) }
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             guard let self else { return }
@@ -329,6 +332,13 @@ final class AppState: ObservableObject {
         settingsSection = section
         if case .settings = screen { return }
         go(.settings)
+    }
+
+    /// Кнопка «Подключить пульт»: включить пульт и открыть его раздел настроек сразу с QR-кодом.
+    func openRemote() {
+        if !remote.on { remote.set(true) }
+        remote.qrNow = true
+        openSettings(section: Remote.section)
     }
 
     func say(_ text: String) {

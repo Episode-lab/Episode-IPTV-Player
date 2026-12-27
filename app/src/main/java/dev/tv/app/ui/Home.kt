@@ -63,19 +63,21 @@ fun navItems(app: AppState) = listOf(
     NavItem(Icons.Rounded.Search, L.search()) { app.go(Screen.Search) },
     NavItem(Icons.AutoMirrored.Rounded.PlaylistAdd, L.playlists()) { app.go(Screen.Sources) },
     NavItem(Icons.Rounded.Settings, L.settings()) { app.go(Screen.Settings) },
+    NavItem(Icons.Rounded.PhoneAndroid, L.connectRemote()) { app.openRemote() },
 )
 
 // ======================= Вариант 1: полоска значков, группы, каналы, карточка передачи =======================
 @Composable
 fun HomeMenu(app: AppState) {
     val first = remember { FocusRequester() }
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().padding(start = 78.dp, end = 14.dp, top = 10.dp, bottom = 12.dp)) {
-            TopBar(app)
+    // узкий экран (телефон): группы и превью уже, место отдаётся названиям каналов
+    WidthBox { narrow ->
+        Column(Modifier.fillMaxSize().padding(start = 78.dp, end = if (narrow) 8.dp else 14.dp, top = 10.dp, bottom = 12.dp)) {
+            TopBar(app, narrow)
             Row(Modifier.weight(1f)) {
-                Glass(Modifier.width(176.dp).fillMaxHeight()) { GroupList(app, Modifier.fillMaxSize(), service = false) }
-                ChannelList(app, Modifier.weight(1f), first) { ch -> if (app.player.channel?.id == ch.id) app.go(Screen.Player) else app.play(ch) }
-                PreviewPane(app, Modifier.width(318.dp))
+                Glass(Modifier.width(if (narrow) 132.dp else 176.dp).fillMaxHeight()) { GroupList(app, Modifier.fillMaxSize(), service = false, narrow = narrow) }
+                ChannelList(app, Modifier.weight(1f), first, narrow) { ch -> if (app.player.channel?.id == ch.id) app.go(Screen.Player) else app.play(ch) }
+                PreviewPane(app, Modifier.width(if (narrow) 300.dp else 318.dp), narrow)
             }
         }
         Rail(app, Modifier.align(Alignment.CenterStart))
@@ -103,7 +105,7 @@ fun Rail(app: AppState, modifier: Modifier) {
 }
 
 @Composable
-private fun TopBar(app: AppState) {
+private fun TopBar(app: AppState, narrow: Boolean = false) {
     val g = app.group
     Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 6.dp, end = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Txt(L.tv(), 25.sp, weight = FontWeight.Bold)
@@ -114,7 +116,7 @@ private fun TopBar(app: AppState) {
                 Icon(Icons.Rounded.Search, null, Modifier.size(18.dp), onPress(a, TextDim)); Spacer(Modifier.width(8.dp)); Txt(L.searchHint(), 13.sp, onPress(a, TextDim))
             }
         }
-        Spacer(Modifier.width(18.dp))
+        Spacer(Modifier.width(if (narrow) 12.dp else 18.dp))
         Column(horizontalAlignment = Alignment.End) {
             Txt(hm(app.nowSec * 1000), 22.sp, LocalAccent.current, FontWeight.Bold, lineHeight = 24.sp)
             Txt(SimpleDateFormat("EEE, d MMMM", Locale(lang.code)).format(Date(app.nowSec * 1000)), 11.sp, TextDim, lineHeight = 13.sp)
@@ -123,7 +125,7 @@ private fun TopBar(app: AppState) {
 }
 
 @Composable
-fun GroupList(app: AppState, modifier: Modifier, service: Boolean = true) {
+fun GroupList(app: AppState, modifier: Modifier, service: Boolean = true, narrow: Boolean = false) {
     val groups = app.groups.filter { service || it.key != Group.FAV && it.key != Group.HIST }
     val st = rememberLazyListState((groups.indexOfFirst { it.key == app.groupKey } - 2).coerceAtLeast(0))
     Row(modifier.padding(start = 6.dp, top = 6.dp, bottom = 6.dp)) {
@@ -131,19 +133,19 @@ fun GroupList(app: AppState, modifier: Modifier, service: Boolean = true) {
             items(groups, key = { it.key }, contentType = { 0 }) { g ->
                 val on = g.key == app.groupKey
                 Press({ app.selectGroup(g.key) }, Modifier.fillMaxWidth().height(40.dp), selected = on, shape = RoundedCornerShape(11.dp)) { a ->
-                    Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxSize().padding(horizontal = if (narrow) 8.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Txt(g.title, 13.sp, onPress(a, if (on) TextMain else TextDim), FontWeight.SemiBold, Modifier.weight(1f))
                         Txt("${g.channels.size}", 11.sp, if (on) LocalAccent.current else TextDim, FontWeight.SemiBold)
                     }
                 }
             }
         }
-        Scroller(st, Modifier.width(26.dp))
+        Scroller(st, Modifier.width(if (narrow) 18.dp else 26.dp))
     }
 }
 
 @Composable
-fun ChannelList(app: AppState, modifier: Modifier, focus: FocusRequester, onOpen: (Channel) -> Unit) {
+fun ChannelList(app: AppState, modifier: Modifier, focus: FocusRequester, narrow: Boolean = false, onOpen: (Channel) -> Unit) {
     val list = app.group.channels
     val cur = app.player.channel?.id
     val start = list.indexOfFirst { it.id == cur }.coerceAtLeast(0)
@@ -154,9 +156,9 @@ fun ChannelList(app: AppState, modifier: Modifier, focus: FocusRequester, onOpen
                 Column(horizontalAlignment = Alignment.CenterHorizontally) { Txt(L.emptyFav(), 18.sp, TextDim); Spacer(Modifier.height(6.dp)); Txt(L.holdFav(), 13.sp, TextDim) }
             }
             else LazyColumn(Modifier.weight(1f), st, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                itemsIndexed(list, key = { _, c -> c.id }, contentType = { _, _ -> 0 }) { i, ch -> ChannelRow(app, ch, ch.id == cur, if (i == start) focus else null) { onOpen(ch) } }
+                itemsIndexed(list, key = { _, c -> c.id }, contentType = { _, _ -> 0 }) { i, ch -> ChannelRow(app, ch, ch.id == cur, if (i == start) focus else null, narrow) { onOpen(ch) } }
             }
-            Scroller(st, Modifier.width(28.dp))
+            Scroller(st, Modifier.width(if (narrow) 18.dp else 28.dp))
         }
         focus.grab(app.ready)
     }
@@ -168,17 +170,18 @@ private val qHd = Regex("""\b(FHD|HD)\b""", RegexOption.IGNORE_CASE)
 fun qualityOf(name: String): String? = if (q4k.containsMatchIn(name)) "4K" else qHd.find(name)?.value?.uppercase()
 
 @Composable
-fun ChannelRow(app: AppState, ch: Channel, playing: Boolean, focus: FocusRequester?, onOpen: () -> Unit) {
+fun ChannelRow(app: AppState, ch: Channel, playing: Boolean, focus: FocusRequester?, narrow: Boolean = false, onOpen: () -> Unit) {
     val fav = ch.id in app.favorites
     val p = app.nowOn(ch)
     Row(Modifier.fillMaxWidth().height(54.dp), verticalAlignment = Alignment.CenterVertically) {
         Press(onOpen, Modifier.weight(1f).fillMaxHeight(), onLong = { app.toggleFav(ch) }, selected = playing, focus = focus, shape = RoundedCornerShape(13.dp)) { a ->
             Row(Modifier.fillMaxSize().padding(start = 4.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.width(36.dp), Alignment.Center) { Txt("${ch.num}", 12.sp, if (playing) LocalAccent.current else TextDim, FontWeight.SemiBold) }
-                Logo(ch.name, app.logo(ch), Modifier.size(48.dp, 36.dp), radius = 8.dp)
-                Spacer(Modifier.width(11.dp))
+                Box(Modifier.width(if (narrow) 28.dp else 36.dp), Alignment.Center) { Txt("${ch.num}", 12.sp, if (playing) LocalAccent.current else TextDim, FontWeight.SemiBold) }
+                Logo(ch.name, app.logo(ch), if (narrow) Modifier.size(40.dp, 30.dp) else Modifier.size(48.dp, 36.dp), radius = 8.dp)
+                Spacer(Modifier.width(if (narrow) 8.dp else 11.dp))
                 Column(Modifier.weight(1f)) {
-                    Txt(ch.name, 15.sp, onPress(a), FontWeight.SemiBold, lineHeight = 18.sp)
+                    // без передачи название может занять две строки
+                    Txt(ch.name, if (narrow) 14.sp else 15.sp, onPress(a), FontWeight.SemiBold, lines = if (p == null) 2 else 1, lineHeight = 18.sp)
                     if (p != null) {
                         Txt(p.title, 12.sp, TextDim, lineHeight = 15.sp)
                         Spacer(Modifier.height(3.dp))
@@ -194,12 +197,12 @@ fun ChannelRow(app: AppState, ch: Channel, playing: Boolean, focus: FocusRequest
             }
         }
         // звёздочка отдельно — для курсора
-        RoundBtn(if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline, size = 36.dp, idle = Color.Transparent, tint = if (fav) LocalAccent.current else Color(0xFF4A5563)) { app.toggleFav(ch) }
+        RoundBtn(if (fav) Icons.Rounded.Star else Icons.Rounded.StarOutline, size = if (narrow) 30.dp else 36.dp, idle = Color.Transparent, tint = if (fav) LocalAccent.current else Color(0xFF4A5563)) { app.toggleFav(ch) }
     }
 }
 
 @Composable
-private fun PreviewPane(app: AppState, modifier: Modifier) {
+private fun PreviewPane(app: AppState, modifier: Modifier, narrow: Boolean = false) {
     val pl = app.player
     val ch = pl.channel
     Column(modifier.fillMaxHeight().padding(start = 8.dp)) {
@@ -236,9 +239,10 @@ private fun PreviewPane(app: AppState, modifier: Modifier) {
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Btn(L.full(), Icons.Rounded.Fullscreen, primary = true) { app.go(Screen.Player) }
-            RoundBtn(Icons.Rounded.Replay, size = 46.dp) { app.go(Screen.Guide(true, ch.id)) }
-            RoundBtn(Icons.Rounded.Stop, size = 46.dp) { pl.stop() }
+            // на узкой панели длинная надпись («На весь экран») сокращается, круглые кнопки остаются видны
+            Btn(L.full(), Icons.Rounded.Fullscreen, Modifier.weight(1f, fill = false), primary = true) { app.go(Screen.Player) }
+            RoundBtn(Icons.Rounded.Replay, size = if (narrow) 42.dp else 46.dp) { app.go(Screen.Guide(true, ch.id)) }
+            RoundBtn(Icons.Rounded.Stop, size = if (narrow) 42.dp else 46.dp) { pl.stop() }
         }
         Spacer(Modifier.height(10.dp))
         val next = pl.programs.filter { it.start > pl.contentMs / 1000 }.take(6)

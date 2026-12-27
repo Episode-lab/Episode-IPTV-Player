@@ -156,7 +156,10 @@ private fun typeSub(t: SourceType) = when (t) { SourceType.FILE -> L.sysPick(); 
 private fun typeHelp(t: SourceType) = when (t) { SourceType.FILE -> L.dropHint(); SourceType.LINK -> L.linkHelpDesk(); SourceType.PHONE -> L.phoneHelp() }
 
 @Composable
-fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
+fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = ChipView(text, on, modifier, onClick)
+
+@Composable
+private fun ChipView(text: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) =
     Press(onClick, modifier.height(40.dp), idle = if (on) LocalAccent.current else Surface2, activeBg = if (on) Color.White else null, shape = CircleShape) { _ -> Box(Modifier.fillMaxHeight().padding(horizontal = 16.dp), Alignment.Center) { Txt(text, 14.sp, if (on) Ink else TextMain, FontWeight.SemiBold) } }
 
 /** Добавление плейлиста. Внизу инструкция для выбранного способа; при открытой клавиатуре она прячется, чтобы поле было видно. */
@@ -278,16 +281,17 @@ fun SettingsScreen(app: AppState) {
     val secs = listOf(
         Sec(Icons.Rounded.Palette, L.secLook(), L.secLookSub()), Sec(Icons.Rounded.PlayCircle, L.secPlayer(), L.secPlayerSub()),
         Sec(Icons.Rounded.Tv, L.secPicture(), L.secPictureSubDesk()), Sec(Icons.Rounded.Headphones, L.secSound(), L.secSoundSubDesk()),
-        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSubDesk()), Sec(Icons.Rounded.SystemUpdateAlt, L.secUpd(), L.secUpdSub())) +
+        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSubDesk()), Sec(Icons.Rounded.SystemUpdateAlt, L.secUpd(), L.secUpdSub()),
+        Sec(Icons.Rounded.PhoneAndroid, L.secRemote(), L.secRemoteSub())) +
         if (app.cam.enabled) listOf(Sec(Icons.Rounded.Videocam, L.secCam(), L.secCamSub())) else emptyList()
     // кнопка «Камера» без настроенной камеры ведёт сразу в её раздел
-    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else if (app.settingsUpd) UPD_SEC else -1).also { app.settingsCam = false; app.settingsUpd = false } }
+    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else if (app.settingsUpd) UPD_SEC else if (app.settingsRemote) REMOTE_SEC else -1).also { app.settingsCam = false; app.settingsUpd = false; app.settingsRemote = false } }
     BackLayer(sec >= 0) { sec = -1 }
     Column(Modifier.fillMaxSize()) {
         Header(if (sec < 0) L.settings() else L.settings() + "  ›  " + secs[sec].title, { if (sec >= 0) sec = -1 else app.back() }) { Txt("${Platform.name} ${BuildInfo.VERSION}", 13.sp, TextDim) }
         if (sec < 0) {
             Column(Modifier.weight(1f).padding(start = 88.dp, end = 88.dp, top = 6.dp, bottom = 30.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val perRow = if (secs.size > 6) 4 else 3
+                val perRow = if (secs.size > 8) 5 else if (secs.size > 6) 4 else 3
                 for (row in secs.indices.chunked(perRow)) Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (i in row) Press({ sec = i }, Modifier.weight(1f).fillMaxHeight(), idle = Surface1, shape = RoundedCornerShape(20.dp), focus = if (i == 0) f else null) { a ->
                         Column(Modifier.fillMaxSize().border(1.dp, Line, RoundedCornerShape(20.dp)).padding(20.dp)) {
@@ -312,7 +316,7 @@ fun SettingsScreen(app: AppState) {
                         item { Line(L.layoutName()) { for (l in HomeLayout.entries) Chip(layoutTitle(l), s.layout == l) { app.update { it.copy(layout = l) } } } }
                         if (s.layout == HomeLayout.GRID) item { Line(L.gridCols()) { for (n in listOf(6, 7, 8, 9, 10)) Chip("$n", s.gridCols == n) { app.update { it.copy(gridCols = n) } } } }
                         item { Line(L.menuSize(), L.menuSizeSub()) { listOf(L.sizeLarge(), L.sizeStandard(), L.sizeSmall()).forEachIndexed { i, t -> Chip(t, s.menuSize.coerceIn(0, 2) == i) { app.update { it.copy(menuSize = i) } } } } }
-                        item { Line(L.panelAlpha(), if (app.cam.enabled) L.panelAlphaSubCam() else L.panelAlphaSub()) { L.panelAlphas.forEachIndexed { i, t -> Chip(t(), s.panelAlpha.coerceIn(0, 3) == i) { app.update { it.copy(panelAlpha = i) } } } } }
+                        item { Line(L.panelAlpha(), L.panelAlphaSub()) { L.panelAlphas.forEachIndexed { i, t -> Chip(t(), s.panelAlpha.coerceIn(0, 3) == i) { app.update { it.copy(panelAlpha = i) } } } } }
                         item { Line(L.accentName()) { Accents.forEachIndexed { i, c -> Press({ app.update { it.copy(accent = i) } }, Modifier.size(42.dp), shape = CircleShape, idle = Surface2) { Box(Modifier.align(Alignment.Center).size(if (s.accent == i) 32.dp else 22.dp).background(c, CircleShape)) { if (s.accent == i) Icon(Icons.Rounded.Check, null, Modifier.align(Alignment.Center), Ink) } } } } }
                     }
                     1 -> {
@@ -349,6 +353,7 @@ fun SettingsScreen(app: AppState) {
                         item { Switch(L.autoStartTitleDesk(), L.autoStartDesk(), s.autoStart) { app.update { it.copy(autoStart = !it.autoStart) }; AutoStart.set(app.settings.autoStart) } }
                     }
                     UPD_SEC -> updateItems(app)
+                    REMOTE_SEC -> remoteItems(app)
                     else -> {
                         item { Switch(L.camOn(), L.camOnSub(), s.camOn) { if (s.camOn && app.cam.shown) app.cam.toggle(app); app.update { it.copy(camOn = !it.camOn) } } }
                         if (s.camOn) app.cam.settings(this)
@@ -364,14 +369,22 @@ private fun LazyListScope.title(t: () -> String) = item { Txt(t(), 18.sp, weight
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Line(title: String, sub: String? = null, content: @Composable () -> Unit) = Row(Modifier.fillMaxWidth().clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+fun Line(title: String, sub: String? = null, content: @Composable () -> Unit) =
+    LineView(title, sub, content)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LineView(title: String, sub: String?, content: @Composable () -> Unit) = Row(Modifier.fillMaxWidth().clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
     Column(Modifier.weight(0.8f)) { Txt(title, 15.sp, weight = FontWeight.SemiBold, lines = 2); if (sub != null) Txt(sub, 12.sp, TextDim, lines = 3) }
     Spacer(Modifier.width(12.dp))
     FlowRow(Modifier.weight(1.4f), Arrangement.spacedBy(8.dp, Alignment.End), Arrangement.spacedBy(6.dp)) { content() }
 }
 
 @Composable
-fun Switch(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = Press(onClick, Modifier.fillMaxWidth().heightIn(min = 60.dp), idle = Surface1, shape = RoundedCornerShape(16.dp)) { a ->
+fun Switch(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = SwitchView(title, sub, on, onClick)
+
+@Composable
+private fun SwitchView(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = Press(onClick, Modifier.fillMaxWidth().heightIn(min = 60.dp), idle = Surface1, shape = RoundedCornerShape(16.dp)) { a ->
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp).align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) { Txt(title, 15.sp, onPress(a), FontWeight.SemiBold); if (sub != null) Txt(sub, 12.sp, TextDim, lines = 2) }
         Spacer(Modifier.width(16.dp))

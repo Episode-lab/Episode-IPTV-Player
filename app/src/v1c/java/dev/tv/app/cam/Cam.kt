@@ -22,7 +22,11 @@ import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,6 +53,7 @@ private object C {
     val kind = T("Что подключаем", "Що підключаємо", "Device", "Gerät", "Appareil", "Cihaz", "Dispositivo")
     val own = T("Своя ссылка", "Власне посилання", "Own link", "Eigener Link", "Lien personnalisé", "Özel bağlantı", "Enlace propio")
     val host = T("Адрес регистратора, например 192.0.2.10", "Адреса реєстратора, наприклад 192.0.2.10", "Recorder address, for example 192.0.2.10", "Rekorder-Adresse, z. B. 192.0.2.10", "Adresse de l’enregistreur, par exemple 192.0.2.10", "Kayıt cihazı adresi, örneğin 192.0.2.10", "Dirección del grabador, por ejemplo 192.0.2.10")
+    val port = T("RTSP-порт (обычно 554)", "RTSP-порт (зазвичай 554)", "RTSP port (usually 554)", "RTSP-Port (meist 554)", "Port RTSP (souvent 554)", "RTSP portu (genelde 554)", "Puerto RTSP (normalmente 554)")
     val links = T("Ссылки rtsp://… через пробел, по одной на камеру", "Посилання rtsp://… через пробіл, по одному на камеру", "rtsp://… links separated by spaces, one per camera", "rtsp://…-Links, durch Leerzeichen getrennt, einer pro Kamera", "Liens rtsp://… séparés par des espaces, un par caméra", "Boşlukla ayrılmış rtsp://… bağlantıları, kamera başına bir tane", "Enlaces rtsp://… separados por espacios, uno por cámara")
     val user = T("Логин", "Логін", "Login", "Benutzername", "Identifiant", "Kullanıcı adı", "Usuario")
     val pass = T("Пароль", "Пароль", "Password", "Passwort", "Mot de passe", "Şifre", "Contraseña")
@@ -101,8 +106,14 @@ class Cam(private val ctx: Context) {
     private val lib by lazy { LibVLC(ctx, arrayListOf("--no-audio", "--rtsp-tcp", "--no-stats", "--quiet")) }
     private var player: MediaPlayer? = null
     // у каждого плеера своя TextureView: новая камера не ждёт, пока прежний поток закроет соединение
-    private var tex = android.view.TextureView(ctx)
+    private var tex = android.view.TextureView(ctx).also { it.isOpaque = true }
     private var texAlpha = 1f
+
+    /**
+     * Прозрачность картинки. Видимое окно — непрозрачная TextureView: кадры VLC приходят с неполным альфа-каналом,
+     * и без этого канал под окном просвечивает сквозь камеру при любой прозрачности панелей. Прозрачна только при закрытии.
+     */
+    private fun android.view.TextureView.see(a: Float) { isOpaque = a >= 1f; alpha = a }
     private val view by lazy {
         android.widget.FrameLayout(ctx).apply {
             addView(tex, android.widget.FrameLayout.LayoutParams(-1, -1, android.view.Gravity.CENTER))
@@ -155,7 +166,7 @@ class Cam(private val ctx: Context) {
         val o = runCatching { org.json.JSONObject(json) }.getOrNull() ?: return
         kind = o.optInt("kind", kind).coerceIn(0, 2)
         val e = prefs.edit().putInt("kind", kind)
-        for (k in listOf("host", "user", "cams", "links")) e.putString(k, o.optString(k).trim().take(2000))
+        for (k in listOf("host", "port", "user", "cams", "links")) e.putString(k, o.optString(k).trim().take(2000))
         if (o.optString("pass").isNotEmpty()) e.putString("pass", o.optString("pass").take(200))
         e.apply()
         index = 0; rev++; note = C.pcGot()
@@ -167,12 +178,12 @@ class Cam(private val ctx: Context) {
 <style>body{background:#0a0d12;color:#f2f5f8;font:17px/1.45 system-ui,sans-serif;padding:28px 20px;max-width:560px;margin:auto}h1{font-size:26px}label{display:block;color:#98a4b3;margin-top:12px;font-size:14px}input,select,button{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;border:0;padding:14px;margin:4px 0;background:#1c232e;color:#f2f5f8;min-height:54px}button{background:#ff6b3d;color:#0a0d12;font-weight:700;margin-top:18px}#m{font-weight:600}</style>
 <h1>${C.name()}</h1>
 <label>${C.kind()}</label><select id="kind" onchange="t()"><option value="0">Hikvision</option><option value="1">Dahua</option><option value="2">${C.own()}</option></select>
-<div id="a"><label>${C.host()}</label><input id="host" value="${esc(get("host"))}" autocapitalize="off"><label>${C.list()}</label><input id="cams" value="${esc(get("cams"))}"></div>
+<div id="a"><label>${C.host()}</label><input id="host" value="${esc(get("host"))}" autocapitalize="off"><label>${C.port()}</label><input id="port" inputmode="numeric" value="${esc(get("port"))}"><label>${C.list()}</label><input id="cams" value="${esc(get("cams"))}"></div>
 <div id="b"><label>${C.links()}</label><input id="links" value="${esc(get("links"))}" autocapitalize="off"></div>
 <label>${C.user()}</label><input id="user" value="${esc(get("user"))}" autocapitalize="off"><label>${C.pcKeep()}</label><input id="pass" type="password">
 <button onclick="s()">${L.save()}</button><p id="m"></p>
 <script>var g=function(i){return document.getElementById(i)};g('kind').value='$kind';function t(){var o=g('kind').value=='2';g('a').style.display=o?'none':'';g('b').style.display=o?'':'none'}t();
-function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass'].forEach(function(k){d[k]=g(k).value});g('m').textContent='…';var x=new XMLHttpRequest();x.open('POST',location.pathname.replace(/\/$/,'')+'/link');x.onload=function(){g('m').textContent=x.status==200?'${C.saved()}':'Error '+x.status};x.onerror=function(){g('m').textContent='Error'};x.send(JSON.stringify(d))}</script></html>"""
+function s(){var d={kind:+g('kind').value};['host','port','cams','links','user','pass'].forEach(function(k){d[k]=g(k).value});g('m').textContent='…';var x=new XMLHttpRequest();x.open('POST',location.pathname.replace(/\/$/,'')+'/link');x.onload=function(){g('m').textContent=x.status==200?'${C.saved()}':'Error '+x.status};x.onerror=function(){g('m').textContent='Error'};x.send(JSON.stringify(d))}</script></html>"""
     private val ready get() = if (kind == 2) links().isNotEmpty() else get("host").isNotBlank()
 
     private fun links() = get("links").split(' ', '\n', '\t', ',', ';').map { it.trim() }.filter { "://" in it }
@@ -190,7 +201,13 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
     /** Адрес потока. main — основной (чёткий) поток, иначе лёгкий. */
     private fun url(main: Boolean): String? {
         if (kind == 2) return links().getOrNull(index)
-        val host = get("host").trim().removePrefix("rtsp://").trimEnd('/').let { if (':' in it) it else "$it:554" }
+        // адрес без схемы и пути; порт — из поля «RTSP-порт», иначе 554. Порт в адресе (часто HTTP 80 или порт сервера 8000/8850)
+        // для RTSP не годится: берём его, только если поле порта пустое и это не известный порт веб/сервера.
+        val raw = get("host").trim().substringAfter("://").substringBefore('/').substringAfter('@')
+        val hp = raw.substringBefore(':'); val inHost = raw.substringAfter(':', "").toIntOrNull()
+        val pf = get("port").trim().toIntOrNull()?.takeIf { it in 1..65535 }
+        val port = pf ?: inHost?.takeIf { it in 1..65535 && it !in listOf(80, 443, 8000, 8080, 8443) } ?: 554
+        val host = "$hp:$port"
         val n = cams().getOrElse(index) { 1 }
         return if (kind == 1) "rtsp://$host/cam/realmonitor?channel=$n&subtype=${if (main) 0 else 1}"
         else "rtsp://$host/Streaming/Channels/$n${if (main) "01" else "02"}"
@@ -220,9 +237,9 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
             if (closing) { again = true; return }
             // прежний плеер ещё держит свою поверхность: новому даём новую, старая уйдёт после его остановки
             val old = tex
-            tex = android.view.TextureView(ctx).also { it.alpha = texAlpha }
+            tex = android.view.TextureView(ctx).also { it.see(texAlpha) }
             view.addView(tex, android.widget.FrameLayout.LayoutParams(old.layoutParams.width, old.layoutParams.height, android.view.Gravity.CENTER))
-            old.alpha = 0f
+            old.see(0f)
         }
         index = index.coerceIn(0, count() - 1)
         val full = swapped && shown && hd && kind != 2
@@ -278,17 +295,17 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
                 if (t !== tex) view.removeView(t)
                 work.execute { runCatching { p.release() } }
                 if (--stopping == 0) {
-                    if (closing) { closing = false; shown = false; again = false }
+                    if (closing) { closing = false; shown = false; val re = again; again = false; if (re && attached) start() }
                     else if (again) { again = false; if (attached) start() }
                 }
             }
         }
     }
 
-    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. alpha < 1 — полупрозрачное окно (TextureView это умеет). */
+    /** Картинка живёт, пока она на экране: ушли в меню — поток закрыт. alpha 0 — окно закрывается. */
     @Composable private fun Picture(modifier: Modifier, alpha: Float = 1f) {
-        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { texAlpha = alpha; tex.alpha = alpha })
-        DisposableEffect(Unit) { attached = true; if (!closing) start(); onDispose { attached = false; stop(); state = "" } }
+        AndroidView({ view.also { (it.parent as? android.view.ViewGroup)?.removeView(it) } }, modifier, update = { texAlpha = alpha; tex.see(alpha) })
+        DisposableEffect(Unit) { attached = true; if (!closing) start() else again = true; onDispose { attached = false; stop(); state = "" } }
     }
 
     @Composable private fun Label(modifier: Modifier) =
@@ -303,16 +320,24 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
 
     /**
      * Слой с картинкой камеры. После обмена лежит под каналом: окно канала «прорезает» в нём место.
-     * Маленькое окно прозрачно так же, как панели плеера; чёрная подложка — только у непрозрачного.
+     * Окно камеры всегда непрозрачное, с чёрной подложкой: канал сквозь камеру не виден. Прозрачность панелей его не меняет.
      */
     @Composable fun Layer() {
         if (!shown) return
-        val a = if (closing) 0f else if (swapped) 1f else LocalPanelAlpha.current
-        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.background(Color.Black) else it }) {
+        val a = if (closing) 0f else 1f
+        Box((if (swapped) Modifier.zIndex(-1f).fillMaxSize() else mini()).let { if (a >= 1f) it.opaque() else it }) {
             Picture(Modifier.fillMaxSize(), a)
             if (!closing) Label(Modifier.align(if (bottom && !swapped) Alignment.BottomStart else Alignment.TopStart))
         }
     }
+
+    /**
+     * Окно без единой прозрачной точки. VLC пишет в TextureView свой альфа-канал, и одной чёрной подложки мало:
+     * канал под окном всё равно просвечивал. Окно рисуется в отдельный слой, затем чёрный цвет заполняет
+     * всё, что осталось прозрачным (DstOver), и слой ложится на экран целиком непрозрачным.
+     */
+    private fun Modifier.opaque() = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent { drawContent(); drawRect(Color.Black, blendMode = BlendMode.DstOver) }
 
     /** Кнопки на маленьком окне. Нажатие на само окно меняет камеру и канал местами. */
     @Composable fun Controls(bar: Boolean) {
@@ -348,13 +373,13 @@ function s(){var d={kind:+g('kind').value};['host','cams','links','user','pass']
         item(key = "f$rev") {
             var h by remember { mutableStateOf(get("host")) }; var u by remember { mutableStateOf(get("user")) }
             var p by remember { mutableStateOf(get("pass")) }; var c by remember { mutableStateOf(get("cams")) }
-            var l by remember { mutableStateOf(get("links")) }
+            var l by remember { mutableStateOf(get("links")) }; var pt by remember { mutableStateOf(get("port")) }
             var done by remember { mutableStateOf(false) }
             var test by remember { mutableStateOf(false) }
-            fun save() { prefs.edit().putString("host", h.trim()).putString("user", u.trim()).putString("pass", p).putString("cams", c.trim()).putString("links", l.trim()).apply(); index = 0; done = true }
+            fun save() { prefs.edit().putString("host", h.trim()).putString("user", u.trim()).putString("pass", p).putString("cams", c.trim()).putString("links", l.trim()).putString("port", pt.trim()).apply(); index = 0; done = true }
             Column(Modifier.clipTo(16).background(Surface1).padding(14.dp), Arrangement.spacedBy(8.dp)) {
                 if (kind == 2) Field(l, C.links(), Modifier.fillMaxWidth(), url = true) { l = it; done = false }
-                else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Field(h, C.host(), Modifier.weight(1.4f), url = true) { h = it; done = false }; Field(c, C.list(), Modifier.weight(1f)) { c = it; done = false } }
+                else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Field(h, C.host(), Modifier.weight(1.4f), url = true) { h = it; done = false }; Field(pt, C.port(), Modifier.weight(0.7f), url = true) { pt = it.filter(Char::isDigit).take(5); done = false }; Field(c, C.list(), Modifier.weight(1f)) { c = it; done = false } }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Field(u, C.user(), Modifier.weight(1f), url = true) { u = it; done = false }
                     Field(p, C.pass(), Modifier.weight(1f), url = true, secret = true) { p = it; done = false }

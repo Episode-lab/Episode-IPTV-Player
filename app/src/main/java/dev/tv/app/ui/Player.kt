@@ -293,6 +293,7 @@ private fun Options(app: AppState, s: Sheet, open: (Sheet) -> Unit, close: () ->
             Opt(L.subs(), false, cur(TrackKind.TEXT, L.off())) { open(Sheet.SUBS) },
             Opt(L.bufferName(), false, "${st.bufferSec} ${L.sec()}") { open(Sheet.BUFFER) },
             Opt(L.timer(), false, if (st.idleOn) "${st.idleMin} ${L.min()}" else L.off()) { open(Sheet.TIMER) },
+            Opt(L.connectRemote(), false) { close(); app.openRemote() },
             Opt(L.allSettings(), false) { close(); app.go(Screen.Settings) })
             .let { if (QUALITY_CHOICE) it else it.drop(1) }
             .let { if (ENGINE_CHOICE) it.toMutableList().apply { add(size - 1, Opt(L.engine(), false, engineTitle(st.engine)) { open(Sheet.ENGINE) }) } else it }

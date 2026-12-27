@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.compose") version "1.13.0"
 }
 
-val appVersion = "1.3.0"
+val appVersion = "1.4.0"
 // TEST=1 — test build: own id, name and data folder; does not touch the main app.
 val test = providers.environmentVariable("TEST").orNull == "1"
 
@@ -27,6 +27,9 @@ val shared = listOf(
     "dev/tv/app/ui/Home.kt",
     "dev/tv/app/ui/Guide.kt",
     "dev/tv/app/ui/Player.kt",
+    "dev/tv/app/remote/RemoteServer.kt",
+    "dev/tv/app/remote/RemoteBridge.kt",
+    "dev/tv/app/ui/RemoteUi.kt",
 )
 val sharedSrc = tasks.register<Sync>("sharedSources") {
     from("../app/src/main/java") { include(shared) }
@@ -47,6 +50,7 @@ sourceSets.main {
     kotlin.srcDir(sharedSrc)
     kotlin.srcDir(buildInfo)
     resources.srcDir("../app/src/main/res/font")
+    resources.srcDir("../app/src/main/resources")
 }
 
 val target = (findProperty("target") as String?) ?: "current"
@@ -62,6 +66,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")
     implementation("uk.co.caprica:vlcj:4.12.1")
     implementation("org.json:json:20250517")
+    implementation("com.google.zxing:core:3.5.3")
     implementation("org.xerial:sqlite-jdbc:3.50.3.0")
 }
 
@@ -85,7 +90,7 @@ compose.desktop {
             vendor = "Episode Lab"
             description = "Episode IPTV"
             linux {
-                appCategory = "AudioVideo"; debMaintainer = "epiai.lab@gmail.com"; shortcut = true
+                appCategory = "AudioVideo"; debMaintainer = "370634488+Episode-lab@users.noreply.github.com"; shortcut = true
                 menuGroup = "AudioVideo"; iconFile.set(project.file("src/main/resources/icon.png"))
             }
             windows {

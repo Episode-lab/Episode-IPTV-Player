@@ -267,3 +267,27 @@
 "Предыдущая камера" = "Cámara anterior";
 "Следующая камера" = "Cámara siguiente";
 "Поменять камеру и канал местами" = "Intercambiar la cámara y el canal";
+
+/* Пульт на телефоне (1.4.0) */
+"Подключить пульт" = "Conectar mando";
+"Пульт в браузере" = "Mando en el navegador";
+"Пульт на телефоне" = "Mando en el móvil";
+"QR-код, подключённые телефоны" = "Código QR, móviles conectados";
+"Управление с телефона" = "Control desde el móvil";
+"Телефон в домашней сети работает как пульт. Выключено — плеер не принимает команды." = "Un móvil de la red doméstica funciona como mando. Desactivado: el reproductor no acepta órdenes.";
+"Подключить телефон" = "Conectar un móvil";
+"Показать QR-код" = "Mostrar código QR";
+"Отсканируйте камерой телефона. Код действует 5 минут." = "Escanéalo con la cámara del móvil. El código vale 5 minutos.";
+"Код" = "Código";
+"Подключённые телефоны" = "Móviles conectados";
+"Нет подключённых телефонов" = "No hay móviles conectados";
+"на связи" = "en línea";
+"был" = "visto";
+"Отключить" = "Desconectar";
+"Не удалось открыть порт для пульта" = "No se pudo abrir el puerto del mando";
+"Как пользоваться пультом" = "Cómo usar el mando";
+"Телефон и плеер должны быть в одной домашней сети (один роутер или Wi-Fi)." = "El móvil y el reproductor deben estar en la misma red doméstica (un router o Wi-Fi).";
+"Android: отсканируйте QR-код камерой. Пульт откроется в браузере, приложение не нужно." = "Android: escanea el código QR con la cámara. El mando se abre en el navegador, sin instalar ninguna app.";
+"iPhone: отсканируйте QR-код камерой. Пульт откроется в Safari, приложение не нужно." = "iPhone: escanea el código QR con la cámara. El mando se abre en Safari; no hace falta ninguna app.";
+"Значок на главном экране: в Chrome на Android — меню ⋮ › «Добавить на главный экран»; в Safari на iPhone — «Поделиться» › «На экран Домой». С этого значка пульт открывается сразу, на iPhone — на весь экран." = "Icono en la pantalla de inicio: en Chrome para Android — menú ⋮ › «Añadir a pantalla de inicio»; en Safari para iPhone — Compartir › «Añadir a pantalla de inicio». El icono abre el mando al momento; en iPhone, a pantalla completa.";
+"Нет сети: подключите Mac к Wi-Fi или к роутеру" = "Sin red: conecta el Mac al Wi-Fi o a un router";

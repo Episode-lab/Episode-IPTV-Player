@@ -239,3 +239,10 @@ fun MenuScale(app: AppState, content: @Composable () -> Unit) {
     val k = menuScales[app.settings.menuSize.coerceIn(menuScales.indices)]
     CompositionLocalProvider(LocalDensity provides Density(d.density * k, d.fontScale), content = content)
 }
+
+/** Узкий экран: телефон в альбомной ориентации (~860–920 dp) или узкое окно на ПК. ТВ-приставки — от 960 dp. */
+val NARROW = 940.dp
+
+/** Экран во всю ширину; в content приходит true, если экран узкий. */
+@Composable
+fun WidthBox(content: @Composable BoxScope.(narrow: Boolean) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) { content(maxWidth < NARROW) }

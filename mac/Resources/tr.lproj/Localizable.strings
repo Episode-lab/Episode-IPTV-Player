@@ -267,3 +267,27 @@
 "Предыдущая камера" = "Önceki kamera";
 "Следующая камера" = "Sonraki kamera";
 "Поменять камеру и канал местами" = "Kamera ile kanalın yerini değiştir";
+
+/* Пульт на телефоне (1.4.0) */
+"Подключить пульт" = "Kumanda bağla";
+"Пульт в браузере" = "Tarayıcıda kumanda";
+"Пульт на телефоне" = "Telefon kumandası";
+"QR-код, подключённые телефоны" = "QR kod, bağlı telefonlar";
+"Управление с телефона" = "Telefondan kontrol";
+"Телефон в домашней сети работает как пульт. Выключено — плеер не принимает команды." = "Ev ağındaki telefon kumanda olarak çalışır. Kapalı — oynatıcı komut almaz.";
+"Подключить телефон" = "Telefon bağla";
+"Показать QR-код" = "QR kodu göster";
+"Отсканируйте камерой телефона. Код действует 5 минут." = "Telefon kamerasıyla tarayın. Kod 5 dakika geçerlidir.";
+"Код" = "Kod";
+"Подключённые телефоны" = "Bağlı telefonlar";
+"Нет подключённых телефонов" = "Bağlı telefon yok";
+"на связи" = "çevrimiçi";
+"был" = "son görülme";
+"Отключить" = "Bağlantıyı kes";
+"Не удалось открыть порт для пульта" = "Kumanda için bağlantı noktası açılamadı";
+"Как пользоваться пультом" = "Kumanda nasıl kullanılır";
+"Телефон и плеер должны быть в одной домашней сети (один роутер или Wi-Fi)." = "Telefon ve oynatıcı aynı ev ağında olmalıdır (tek modem veya Wi-Fi).";
+"Android: отсканируйте QR-код камерой. Пульт откроется в браузере, приложение не нужно." = "Android: QR kodu kamerayla tarayın. Kumanda tarayıcıda açılır, uygulama gerekmez.";
+"iPhone: отсканируйте QR-код камерой. Пульт откроется в Safari, приложение не нужно." = "iPhone: QR kodu kamerayla tarayın. Kumanda Safari’de açılır, uygulama gerekmez.";
+"Значок на главном экране: в Chrome на Android — меню ⋮ › «Добавить на главный экран»; в Safari на iPhone — «Поделиться» › «На экран Домой». С этого значка пульт открывается сразу, на iPhone — на весь экран." = "Ana ekranda simge: Android’de Chrome — menü ⋮ › “Ana ekrana ekle”; iPhone’da Safari — Paylaş › “Ana Ekrana Ekle”. Simge kumandayı hemen açar; iPhone’da tam ekran açılır.";
+"Нет сети: подключите Mac к Wi-Fi или к роутеру" = "Ağ yok: Mac’i Wi-Fi’a veya modeme bağlayın";

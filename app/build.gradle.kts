@@ -12,8 +12,8 @@ android {
         // 35: Google Play Protect блокирует приложения, у которых targetSdk ниже уровня Android на устройстве больше чем на 2.
         // Файлы с флешки на Android 11+ открываются ещё и через системный выбор файлов (см. FilePick).
         targetSdk = 35
-        versionCode = 4
-        versionName = "v1.3"
+        versionCode = 5
+        versionName = "v1.4"
         // armeabi-v7a — приставки; arm64-v8a — телефоны и новые приставки
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
@@ -25,14 +25,16 @@ android {
             // приложение ставится на свою приставку, не в магазин.
             // Ключ не менять: обновление ставится поверх v1.0/v1.1 и сохраняет данные только с той же подписью.
             signingConfig = signingConfigs.getByName("debug")
+            // бета для проверки на своей приставке: ставится поверх основной (данные сохраняются), имя «… beta»
+            if (providers.gradleProperty("beta").isPresent) { versionNameSuffix = "-beta"; resValue("string", "app_name", "Episode IPTV 1.4 beta") }
         }
         // пробная сборка: свой идентификатор и название, ставится рядом с основной программой и не трогает её данные
         create("preview") {
             initWith(getByName("release"))
             applicationIdSuffix = ".test"
-            versionNameSuffix = "-test"
+            versionNameSuffix = "-beta"
             matchingFallbacks += "release"
-            resValue("string", "app_name", "Episode IPTV test")
+            resValue("string", "app_name", "Episode IPTV 1.4 beta")
         }
     }
     // v1 — основная; v1c — то же самое плюс камера видеонаблюдения

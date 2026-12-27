@@ -106,8 +106,16 @@ fun SourcesScreen(app: AppState) {
     val f = remember { FocusRequester() }
     val ctx = LocalContext.current
     val welcome = app.sources.isEmpty()
+    // узкий экран (телефон): приветствие над строкой языков, карточки ниже и названия в две строки
+    WidthBox { narrow ->
+    val cardH = if (!welcome) 120.dp else if (narrow) 170.dp else 190.dp
     Column(Modifier.fillMaxSize()) {
-        if (welcome) Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 34.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (welcome && narrow) Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 18.dp)) {
+            Txt(L.welcome(), 28.sp, weight = FontWeight.Bold); Txt(L.welcomeSub(), 15.sp, TextDim, lines = 2)
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { for (l in Lang.entries) Chip(l.title, lang == l) { app.setLanguage(l) } }
+        }
+        else if (welcome) Row(Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 34.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { Txt(L.welcome(), 32.sp, weight = FontWeight.Bold); Txt(L.welcomeSub(), 16.sp, TextDim) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { for (l in Lang.entries) Chip(l.title, lang == l) { app.setLanguage(l) } }
         } else Header(L.playlists(), { app.back() })
@@ -136,25 +144,26 @@ fun SourcesScreen(app: AppState) {
                 }
                 Txt(L.add(), 18.sp, weight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp))
             } else Spacer(Modifier.weight(1f))
-            Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = if (welcome) 130.dp else 24.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = if (welcome && !narrow) 130.dp else if (narrow) 16.dp else 24.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 SourceType.entries.forEachIndexed { i, t ->
-                    Press({ app.go(Screen.Add(t)) }, Modifier.weight(1f).height(if (welcome) 190.dp else 120.dp), idle = Surface1, grow = 1.02f, shape = RoundedCornerShape(18.dp), focus = if (i == 0) f else null) { a ->
+                    Press({ app.go(Screen.Add(t)) }, Modifier.weight(1f).height(cardH), idle = Surface1, grow = 1.02f, shape = RoundedCornerShape(18.dp), focus = if (i == 0) f else null) { a ->
                         Column(Modifier.fillMaxSize().padding(18.dp), Arrangement.SpaceBetween) {
-                            Icon(typeIcon(t), null, Modifier.size(if (welcome) 46.dp else 32.dp), onPress(a, LocalAccent.current))
-                            Column { Txt(typeTitle(t), 19.sp, onPress(a), FontWeight.Bold); Txt(typeSub(t), 13.sp, onPress(a, TextDim), lines = 2) }
+                            Icon(typeIcon(t), null, Modifier.size(if (!welcome) 32.dp else if (narrow) 38.dp else 46.dp), onPress(a, LocalAccent.current))
+                            Column { Txt(typeTitle(t), if (narrow) 17.sp else 19.sp, onPress(a), FontWeight.Bold, lines = if (narrow) 2 else 1); Txt(typeSub(t), 13.sp, onPress(a, TextDim), lines = if (narrow) 3 else 2) }
                         }
                     }
                 }
                 // третья-четвёртая карточка: получить плейлист по партнёрской ссылке (адрес виден на карточке)
                 Press({ openPartner(ctx) },
-                    Modifier.weight(1f).height(if (welcome) 190.dp else 120.dp), idle = Surface1, grow = 1.02f, shape = RoundedCornerShape(18.dp)) { a ->
+                    Modifier.weight(1f).height(cardH), idle = Surface1, grow = 1.02f, shape = RoundedCornerShape(18.dp)) { a ->
                     Column(Modifier.fillMaxSize().padding(18.dp), Arrangement.SpaceBetween) {
-                        Icon(Icons.Rounded.PersonAdd, null, Modifier.size(if (welcome) 46.dp else 32.dp), onPress(a, LocalAccent.current))
-                        Column { Txt(L.partnerBtn(), 19.sp, onPress(a), FontWeight.Bold); Txt(L.partnerTitle(), 13.sp, onPress(a, TextDim), lines = 2) }
+                        Icon(Icons.Rounded.PersonAdd, null, Modifier.size(if (!welcome) 32.dp else if (narrow) 38.dp else 46.dp), onPress(a, LocalAccent.current))
+                        Column { Txt(L.partnerBtn(), if (narrow) 15.sp else 19.sp, onPress(a), FontWeight.Bold, lines = if (narrow) 4 else 2, lineHeight = if (narrow) 18.sp else 19.sp * 1.3f); Txt(L.partnerTitle(), 13.sp, onPress(a, TextDim), lines = 2) }
                     }
                 }
             }
         }
+    }
     }
     f.grab()
 }
@@ -165,7 +174,10 @@ private fun typeSub(t: SourceType) = when (t) { SourceType.FILE -> L.byFileSub()
 private fun typeHelp(t: SourceType) = when (t) { SourceType.FILE -> L.fileHelp(); SourceType.LINK -> L.linkHelp(); SourceType.PHONE -> L.phoneHelp() }
 
 @Composable
-fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
+fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = ChipView(text, on, modifier, onClick)
+
+@Composable
+private fun ChipView(text: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) =
     Press(onClick, modifier.height(40.dp), idle = if (on) LocalAccent.current else Surface2, activeBg = if (on) Color.White else null, shape = CircleShape) { _ -> Box(Modifier.fillMaxHeight().padding(horizontal = 16.dp), Alignment.Center) { Txt(text, 14.sp, if (on) Ink else TextMain, FontWeight.SemiBold) } }
 
 /** Добавление плейлиста. Внизу инструкция для выбранного способа; при открытой клавиатуре она прячется, чтобы поле было видно. */
@@ -387,27 +399,32 @@ fun SettingsScreen(app: AppState) {
     val secs = listOf(
         Sec(Icons.Rounded.Palette, L.secLook(), L.secLookSub()), Sec(Icons.Rounded.PlayCircle, L.secPlayer(), L.secPlayerSub()),
         Sec(Icons.Rounded.Tv, L.secPicture(), L.secPictureSub()), Sec(Icons.Rounded.Headphones, L.secSound(), L.secSoundSub()),
-        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSub()), Sec(Icons.Rounded.SystemUpdateAlt, L.secUpd(), L.secUpdSub())) +
+        Sec(Icons.AutoMirrored.Rounded.PlaylistPlay, L.secSources(), L.secSourcesSub()), Sec(Icons.Rounded.Timer, L.secTimer(), L.secTimerSub()), Sec(Icons.Rounded.SystemUpdateAlt, L.secUpd(), L.secUpdSub()),
+        Sec(Icons.Rounded.PhoneAndroid, L.secRemote(), L.secRemoteSub())) +
         if (app.cam.enabled) listOf(Sec(Icons.Rounded.Videocam, L.secCam(), L.secCamSub())) else emptyList()
     // кнопка «Камера» без настроенной камеры ведёт сразу в её раздел
-    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else if (app.settingsUpd) UPD_SEC else -1).also { app.settingsCam = false; app.settingsUpd = false } }
+    var sec by remember { mutableIntStateOf(if (app.settingsCam && app.cam.enabled) secs.lastIndex else if (app.settingsUpd) UPD_SEC else if (app.settingsRemote) REMOTE_SEC else -1).also { app.settingsCam = false; app.settingsUpd = false; app.settingsRemote = false } }
     BackLayer(sec >= 0) { sec = -1 }
     Column(Modifier.fillMaxSize()) {
         Header(if (sec < 0) L.settings() else L.settings() + "  ›  " + secs[sec].title, { if (sec >= 0) sec = -1 else app.back() }) { Txt("${androidx.compose.ui.res.stringResource(dev.tv.app.R.string.app_name)} ${BuildConfig.VERSION_NAME}", 13.sp, TextDim) }
         if (sec < 0) {
-            Column(Modifier.weight(1f).padding(start = 88.dp, end = 88.dp, top = 6.dp, bottom = 30.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val perRow = if (secs.size > 6) 4 else 3
+            // узкий экран (телефон): поля меньше, название плитки в две строки
+            WidthBox { narrow ->
+            Column(Modifier.fillMaxSize().padding(start = if (narrow) 40.dp else 88.dp, end = if (narrow) 40.dp else 88.dp, top = 6.dp, bottom = if (narrow) 16.dp else 30.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val perRow = if (secs.size > 8) 5 else if (secs.size > 6) 4 else 3
                 for (row in secs.indices.chunked(perRow)) Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (i in row) Press({ sec = i }, Modifier.weight(1f).fillMaxHeight(), idle = Surface1, shape = RoundedCornerShape(20.dp), focus = if (i == 0) f else null) { a ->
-                        Column(Modifier.fillMaxSize().border(1.dp, Line, RoundedCornerShape(20.dp)).padding(20.dp)) {
-                            Icon(secs[i].icon, null, Modifier.size(30.dp), LocalAccent.current)
+                        Column(Modifier.fillMaxSize().border(1.dp, Line, RoundedCornerShape(20.dp)).padding(if (narrow) 14.dp else 20.dp)) {
+                            Icon(secs[i].icon, null, Modifier.size(if (narrow) 26.dp else 30.dp), LocalAccent.current)
                             Spacer(Modifier.weight(1f))
-                            Txt(secs[i].title, 19.sp, onPress(a), FontWeight.Bold)
+                            if (narrow) Txt(secs[i].title, 16.sp, onPress(a), FontWeight.Bold, lines = 2, lineHeight = 19.sp)
+                            else Txt(secs[i].title, 19.sp, onPress(a), FontWeight.Bold)
                             Txt(secs[i].sub, 12.sp, TextDim, lines = 2, lineHeight = 16.sp)
                         }
                     }
                     repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
                 }
+            }
             }
             f.grab()
             return@Column
@@ -421,7 +438,7 @@ fun SettingsScreen(app: AppState) {
                         item { Line(L.layoutName()) { for (l in HomeLayout.entries) Chip(layoutTitle(l), s.layout == l) { app.update { it.copy(layout = l) } } } }
                         if (s.layout == HomeLayout.GRID) item { Line(L.gridCols()) { for (n in listOf(6, 7, 8, 9, 10)) Chip("$n", s.gridCols == n) { app.update { it.copy(gridCols = n) } } } }
                         item { Line(L.menuSize(), L.menuSizeSub()) { listOf(L.sizeLarge(), L.sizeStandard(), L.sizeSmall()).forEachIndexed { i, t -> Chip(t, s.menuSize.coerceIn(0, 2) == i) { app.update { it.copy(menuSize = i) } } } } }
-                        item { Line(L.panelAlpha(), if (app.cam.enabled) L.panelAlphaSubCam() else L.panelAlphaSub()) { L.panelAlphas.forEachIndexed { i, t -> Chip(t(), s.panelAlpha.coerceIn(0, 3) == i) { app.update { it.copy(panelAlpha = i) } } } } }
+                        item { Line(L.panelAlpha(), L.panelAlphaSub()) { L.panelAlphas.forEachIndexed { i, t -> Chip(t(), s.panelAlpha.coerceIn(0, 3) == i) { app.update { it.copy(panelAlpha = i) } } } } }
                         item { Line(L.accentName()) { Accents.forEachIndexed { i, c -> Press({ app.update { it.copy(accent = i) } }, Modifier.size(42.dp), shape = CircleShape, idle = Surface2) { Box(Modifier.align(Alignment.Center).size(if (s.accent == i) 32.dp else 22.dp).background(c, CircleShape)) { if (s.accent == i) Icon(Icons.Rounded.Check, null, Modifier.align(Alignment.Center), Ink) } } } } }
                     }
                     1 -> {
@@ -469,6 +486,7 @@ fun SettingsScreen(app: AppState) {
                         }
                     }
                     UPD_SEC -> updateItems(app)
+                    REMOTE_SEC -> remoteItems(app)
                     else -> {
                         item { Switch(L.camOn(), L.camOnSub(), s.camOn) { if (s.camOn && app.cam.shown) app.cam.toggle(app); app.update { it.copy(camOn = !it.camOn) } } }
                         if (s.camOn) app.cam.settings(this)
@@ -484,14 +502,22 @@ private fun LazyListScope.title(t: () -> String) = item { Txt(t(), 18.sp, weight
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Line(title: String, sub: String? = null, content: @Composable () -> Unit) = Row(Modifier.fillMaxWidth().clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+fun Line(title: String, sub: String? = null, content: @Composable () -> Unit) =
+    LineView(title, sub, content)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LineView(title: String, sub: String?, content: @Composable () -> Unit) = Row(Modifier.fillMaxWidth().clipTo(16).background(Surface1).padding(horizontal = 18.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
     Column(Modifier.weight(0.8f)) { Txt(title, 15.sp, weight = FontWeight.SemiBold, lines = 2); if (sub != null) Txt(sub, 12.sp, TextDim, lines = 3) }
     Spacer(Modifier.width(12.dp))
     FlowRow(Modifier.weight(1.4f), Arrangement.spacedBy(8.dp, Alignment.End), Arrangement.spacedBy(6.dp)) { content() }
 }
 
 @Composable
-fun Switch(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = Press(onClick, Modifier.fillMaxWidth().heightIn(min = 60.dp), idle = Surface1, shape = RoundedCornerShape(16.dp)) { a ->
+fun Switch(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = SwitchView(title, sub, on, onClick)
+
+@Composable
+private fun SwitchView(title: String, sub: String?, on: Boolean, onClick: () -> Unit) = Press(onClick, Modifier.fillMaxWidth().heightIn(min = 60.dp), idle = Surface1, shape = RoundedCornerShape(16.dp)) { a ->
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp).align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) { Txt(title, 15.sp, onPress(a), FontWeight.SemiBold); if (sub != null) Txt(sub, 12.sp, TextDim, lines = 2) }
         Spacer(Modifier.width(16.dp))

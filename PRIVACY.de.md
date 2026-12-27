@@ -27,8 +27,8 @@ Diese Seite betrifft Episode IPTV 1.3 für Android, Mac, Windows und Linux.
 - Die Kameraeinstellungen, einschließlich des Benutzernamens und des Passworts, die Sie eingeben, werden auf dem Gerät gespeichert und sind **nicht verschlüsselt**. Android: in den privaten Einstellungen der App; das Android-Backup ist für diese App ausgeschaltet. Mac: in den Einstellungen der App. Windows und Linux: in der Datei `camera.properties` im Datenordner der App (Windows: `%APPDATA%\Episode IPTV`; Linux: `~/.local/share/episode-iptv`).
 - Das Kamerafenster lässt sich unter **Einstellungen → Kameras** ausschalten (Schalter **Überwachungskamera**).
 
-Wenn Sie Fragen haben, schreiben Sie an epiai.lab@gmail.com.
+Wenn Sie Fragen haben, schreiben Sie an epiai.lab [at] gmail.com.
 
-> **Zur Übersetzung.** Diese Seite wurde von einem KI-Modell übersetzt und kann Fehler enthalten. Wenn Sie einen Fehler finden, schreiben Sie an epiai.lab@gmail.com oder [eröffnen Sie ein Issue auf GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) und geben Sie die Stelle an.
+> **Zur Übersetzung.** Diese Seite wurde von einem KI-Modell übersetzt und kann Fehler enthalten. Wenn Sie einen Fehler finden, schreiben Sie an epiai.lab [at] gmail.com oder [eröffnen Sie ein Issue auf GitHub](https://github.com/Episode-lab/Episode-IPTV-Player/issues) und geben Sie die Stelle an.
 >
 > Wenn diese Übersetzung und der englische Text voneinander abweichen, gilt der englische Text.

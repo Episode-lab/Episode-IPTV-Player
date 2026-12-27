@@ -20,7 +20,7 @@ MPL-2.0 allows its files to be combined with GPL code (MPL-2.0, section 3.3). Be
 | AndroidX Media3, Jetpack Compose, AndroidX Activity and ProfileInstaller | Android app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
 | Compose Multiplatform, Skiko, kotlinx.coroutines | Windows and Linux app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
 | Coil | Android app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
-| ZXing core | Android app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
+| ZXing core | Android, Windows and Linux app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
 | sqlite-jdbc (xerial) | Windows and Linux app | Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) |
 | JSON in Java (`org.json`) | Windows and Linux app | Public domain |
 | Java runtime added by jpackage: Eclipse Temurin 17 (Windows package), OpenJDK 17 from Ubuntu (Linux package) | Windows and Linux packages | GPL-2.0 with Classpath Exception |

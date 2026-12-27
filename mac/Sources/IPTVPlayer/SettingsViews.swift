@@ -242,6 +242,7 @@ struct SettingsScreen: View {
          SettingsSection(icon: "list.bullet.rectangle", title: tr("Плейлисты и программа"), sub: tr("Списки каналов, телепрограмма, 18+")),
          SettingsSection(icon: "timer", title: tr("Таймер и запуск"), sub: tr("Остановка при бездействии, вход в систему")),
          SettingsSection(icon: "arrow.down.circle.fill", title: tr("Обновления"), sub: tr("Версия, проверка, автопроверка")),
+         SettingsSection(icon: "iphone", title: tr("Пульт на телефоне"), sub: tr("QR-код, подключённые телефоны")),
          SettingsSection(icon: "video.fill", title: tr("Камеры"), sub: tr("Регистратор, окно камеры, проверка"))]
     }
 
@@ -303,7 +304,7 @@ struct SettingsScreen: View {
                             Chip(t, s.menuSize == i) { state.update { $0.menuSize = i } }
                         }
                     }
-                    Line(tr("Прозрачность панелей"), s.camOn ? tr("Панели и меню поверх видео, окно камеры") : tr("Панели и меню поверх видео")) {
+                    Line(tr("Прозрачность панелей"), tr("Панели и меню поверх видео")) {
                         ForEach(Array([tr("Непрозрачный"), tr("25%"), tr("50%"), tr("Прозрачный")].enumerated()), id: \.offset) { i, t in
                             Chip(t, s.panelAlpha == i) { state.update { $0.panelAlpha = i } }
                         }
@@ -377,6 +378,8 @@ struct SettingsScreen: View {
                     SwitchLine(title: tr("Открывать при входе в систему"), sub: tr("Mac сам откроет Episode IPTV после включения и входа"), on: state.openAtLogin) {
                         state.openAtLogin.toggle()
                     }
+                case Remote.section:
+                    RemoteSettings(remote: state.remote)
                 case Cam.section:
                     SwitchLine(title: tr("Камера наблюдения"), sub: tr("Кнопка «Камера» в плеере и окно камеры поверх канала. Выключите, если камеры нет"), on: s.camOn) {
                         state.update { $0.camOn.toggle() }

@@ -27,8 +27,8 @@ Bu sayfa Android, Mac, Windows ve Linux için Episode IPTV 1.3 hakkındadır.
 - Girdiğiniz kullanıcı adı ve parola dahil kamera ayarları cihazda saklanır ve **şifrelenmez**. Android: uygulamanın özel ayarlarında; bu uygulama için Android yedeklemesi kapalıdır. Mac: uygulama ayarlarında. Windows ve Linux: uygulama veri klasöründeki `camera.properties` dosyasında (Windows: `%APPDATA%\Episode IPTV`; Linux: `~/.local/share/episode-iptv`).
 - Kamera penceresi **Ayarlar → Kameralar** bölümünden kapatılabilir (**Güvenlik kamerası** anahtarı).
 
-Sorularınız varsa epiai.lab@gmail.com adresine yazın.
+Sorularınız varsa epiai.lab [at] gmail.com adresine yazın.
 
-> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
+> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab [at] gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
 >
 > Bu çeviri ile İngilizce metin arasında fark olursa İngilizce metin geçerlidir.

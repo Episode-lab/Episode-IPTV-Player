@@ -6,7 +6,7 @@
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
-![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-orange)
 
 **Episode IPTV, macOS için ücretsiz bir IPTV oynatıcıdır.** Kendiniz eklediğiniz M3U oynatma listelerini oynatır. Uygulamada **hiç kanal ve hiç oynatma listesi yoktur**. Aynı uygulama Android, Windows ve Linux'ta da çalışır: bkz. [ana README](../README.tr.md). macOS 13 Ventura veya daha yeni sürümü olan Intel Mac'lerde ve Apple Silicon Mac'lerde çalışır. macOS 12 ve daha eski sürümler desteklenmez.
 
@@ -27,6 +27,7 @@
 | Arşiv | Arşivi olan kanallar için catch-up: geçmiş bir programı izleyin, mevcut programı baştan başlatın, canlı yayını duraklatıp sonra devam edin. 1.3 sürümünde gerçek kanallarla denetlenmedi. |
 | Oynatıcı | Sarma çubuğu olan kontrol çubuğu, çözünürlük, görüntü biçimi (her kanal için saklanır), ses ve altyazı parçaları, arabellek boyutu, ses seviyesi dengeleme, yazılım kod çözme, etkinlik olmadığında durdurma. |
 | Kamera penceresi | Bir IP kamera (Hikvision, Dahua veya kendi `rtsp://` bağlantınız) kanalın üzerinde küçük bir pencerede; yerlerini değiştirebilirsiniz. Ses yok. Varsayılan olarak açıktır; Ayarlar'daki **Güvenlik kamerası** anahtarıyla kapatın. Kullanıcı adı ve parola uygulama ayarlarında saklanır, **şifrelenmez**. |
+| Telefon kumandası | Oynatıcıyı aynı ev ağındaki telefonunuzun tarayıcısından kontrol edin. Uygulama kurmanız gerekmez. Ana ekran menüsünde veya oynatıcı menüsünde **Kumanda bağla**'yı seçin ya da **Ayarlar → Telefon kumandası** bölümünü açın. Bkz. [Telefon kumandası](#telefon-kumandası). |
 | Diller | İngilizce, Rusça, Ukraynaca, Almanca, Fransızca, Türkçe ve İspanyolca. İlk açılış İngilizcedir; dili Ayarlar'dan değiştirin. **Tercih edilen ses dili**: akıştaki gibi veya 7 dilden biri. Bazı çeviriler bir yapay zekâ modeliyle yapılmıştır. |
 | Güncellemeler | Uygulama menüsünde ve Ayarlar'da **Güncellemeleri denetle…**. Denetim sıklığı: Açılışta, Her gün, Her hafta veya Kapalı (varsayılan Her gün). Daha yeni bir sürüm olduğunda sorar: **Sürüm sayfasını aç** veya **Daha sonra**. Kendi başına hiçbir şey indirmez veya kurmaz. |
 | Gizlilik | Hesap yok, analiz yok. Uygulama, eklediğiniz adreslere ve güncelleme denetimi için `api.github.com` adresine bağlanır. Denetim yalnızca uygulama sürümünü içeren `User-Agent` başlığını ve bir `Accept` başlığını gönderir. |
@@ -35,7 +36,7 @@
 
 ## Kurulum
 
-1. [Son sürümü](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) açın ve `Episode-IPTV-for-Mac-1.3.0.dmg` dosyasını indirin.
+1. [Son sürümü](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) açın ve `Episode-IPTV-for-Mac-1.4.0.dmg` dosyasını indirin.
 2. dmg dosyasına çift tıklayın. Bir pencere açılır.
 3. `Episode IPTV` uygulamasını o penceredeki `Applications` klasörüne sürükleyin. Önceki bir sürümdeki oynatma listeleriniz, favorileriniz ve ayarlarınız kalır, çünkü uygulama tanımlayıcısı değişmedi. Eski "Episode IPTV for Mac" uygulaması varsa (sürüm 1.2 ve öncesi), bundan sonra silebilirsiniz.
 4. **Yalnızca ilk açılışta:** uygulama kod imzalı değildir ve macOS tanımlanmamış bir geliştirici hakkında uyarır. Uygulamaya sağ tıklayın, **Aç** seçeneğini seçin, sonra tekrar **Aç** düğmesine tıklayın. Veya **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açın ve **Yine de Aç** seçeneğini seçin.
@@ -45,6 +46,17 @@
 ![Mac'te Episode IPTV: Ayarlar, Görünüm: dil, ana ekran, panel boyutu ve saydamlığı](../docs/screenshots/etv13-mac-settings-language.jpg)
 
 Ekran görüntülerindeki demo video: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.
+
+## Telefon kumandası
+
+Episode IPTV'yi telefonunuzdaki tarayıcıdan kontrol edin. Uygulama gerekmez. Telefon ve Mac aynı ev ağında olmalıdır (tek modem veya Wi-Fi). Kumanda yalnızca ev ağınızın içinde çalışır: oynatıcı internete hiçbir şey göndermez.
+
+1. Ana ekran menüsünde veya oynatıcı menüsünde **Kumanda bağla**'yı seçin ya da **Ayarlar → Telefon kumandası** bölümünü açın. Panelde bir QR kod, oynatıcının adresi ve bir kod görünür. Kod 5 dakika geçerlidir.
+2. Telefon kamerasını QR koda tutun ve bağlantıyı açın.
+3. Kumanda tarayıcıda açılır: Android'de Chrome'da, iPhone'da Safari'de.
+4. Kumandayı kapatmak için **Ayarlar → Telefon kumandası** bölümünü açın ve **Telefondan kontrol** seçeneğini **Kapalı** yapın.
+
+En fazla 8 telefon bağlanabilir. Tek bir telefonun bağlantısını kesmek için aynı bölümdeki **Bağlı telefonlar** listesini kullanın.
 
 ## Tuşlar
 
@@ -85,6 +97,6 @@ macOS 13 Ventura veya daha yeni. Intel ve Apple Silicon (evrensel sürüm).
 
 [MPL-2.0](../LICENSE). Oynatma motoru VLCKit, LGPL 2.1 ile lisanslıdır; metin `Vendor/VLCKit-LICENSE.txt` dosyasında ve uygulamanın içindedir.
 
-> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab@gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
+> **Çeviri hakkında.** Bu sayfa bir yapay zekâ modeli tarafından çevrilmiştir ve hata içerebilir. Bir hata fark ederseniz epiai.lab [at] gmail.com adresine yazın veya [GitHub'da bir kayıt açın](https://github.com/Episode-lab/Episode-IPTV-Player/issues) ve hatanın yerini belirtin.
 >
 > Bu çeviri ile İngilizce metin arasında fark olursa İngilizce metin geçerlidir.

@@ -6,7 +6,7 @@
 ![Platform: macOS](https://img.shields.io/badge/Platform-macOS_13%2B-lightgrey)
 ![CPU: Intel and Apple Silicon](https://img.shields.io/badge/CPU-Intel_%7C_Apple_Silicon-blue)
 ![Engine: VLCKit](https://img.shields.io/badge/Engine-VLCKit_(LGPL_2.1)-orange)
-![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-orange)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-orange)
 
 **Episode IPTV is a free IPTV player for macOS.** It plays the M3U playlists that you add yourself. The app contains **no channels and no playlists**. The same app also runs on Android, Windows and Linux: see the [main README](../README.md). It runs on Intel Macs and on Apple Silicon Macs with macOS 13 Ventura or newer. macOS 12 and older are not supported.
 
@@ -27,6 +27,7 @@
 | Archive | Catch-up for channels that have it: watch a past programme, start the current one from the beginning, pause live TV and continue later. Not checked with real channels in version 1.3. |
 | Player | Control bar with seek line, resolution, picture format (kept for each channel), audio and subtitle tracks, buffer size, volume leveling, software decoding, stop after a period without activity. |
 | Camera window | An IP camera (Hikvision, Dahua or your own `rtsp://` link) in a small window over the channel; you can swap them. No sound. On by default; turn it off with the **Security camera** switch in Settings. The login and the password are stored in the app settings, **not encrypted**. |
+| Phone remote | Control the player from your phone's browser on the same home network. No app to install. Choose **Connect remote** in the home menu or in the player menu, or open **Settings → Phone remote**. See [Phone remote](#phone-remote). |
 | Languages | English, Russian, Ukrainian, German, French, Turkish and Spanish. The first start is in English; change the language in Settings. **Preferred audio language**: as in the stream or one of the 7 languages. Some translations were made by an AI model. |
 | Updates | **Check for Updates…** in the app menu and in Settings. Check frequency: At start, Daily, Weekly or Off (the default is Daily). When a newer version exists, it asks: **Open Release Page** or **Later**. It does not download or install anything by itself. |
 | Privacy | No account, no analytics. The app talks to the addresses that you add, and to `api.github.com` for the update check. The check sends only the `User-Agent` header with the app version and an `Accept` header. |
@@ -35,7 +36,7 @@
 
 ## Install
 
-1. Open the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and download `Episode-IPTV-for-Mac-1.3.0.dmg`.
+1. Open the [latest release](https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest) and download `Episode-IPTV-for-Mac-1.4.0.dmg`.
 2. Double-click the dmg file. A window opens.
 3. Drag `Episode IPTV` onto the `Applications` folder in that window. Your playlists, favourites and settings from an earlier version stay, because the app identifier did not change. If you have the older app "Episode IPTV for Mac" (version 1.2 and earlier), you can delete it after that.
 4. **First start only:** the app is not code-signed, and macOS warns about an unidentified developer. Right-click the app, choose **Open**, then click **Open** again. Or open **System Settings → Privacy & Security** and choose **Open Anyway**.
@@ -45,6 +46,17 @@
 ![Episode IPTV on Mac: Settings, Look: language, home screen, panel size and transparency](../docs/screenshots/etv13-mac-settings-language.jpg)
 
 Demo video in the screenshots: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.
+
+## Phone remote
+
+Control Episode IPTV from the browser on your phone. No app is needed. The phone and the Mac must be on the same home network (one router or Wi-Fi). The remote works only inside your home network: the player does not send anything to the internet.
+
+1. Choose **Connect remote** in the home menu or in the player menu, or open **Settings → Phone remote**. The panel shows a QR code, the player's address and a code. The code works for 5 minutes.
+2. Point the phone camera at the QR code and open the link.
+3. The remote opens in the browser: on Android in Chrome, on iPhone in Safari.
+4. To turn the remote off, open **Settings → Phone remote** and set **Phone control** to **Off**.
+
+Up to 8 phones can be connected. To disconnect one phone, use the **Connected phones** list in the same section.
 
 ## Keys
 

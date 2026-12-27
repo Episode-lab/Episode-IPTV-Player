@@ -28,7 +28,9 @@ extension Color {
     static let helpText = Color(hex: 0xFFC6CFDA)
 }
 
-let accents: [Color] = [0xFFFF6B3D, 0xFF2EC4A6, 0xFF4C9DFF, 0xFFE8B931, 0xFFE85D8F].map { Color(hex: $0) }
+/// Цвета оформления; числа нужны и пульту на телефоне (тема страницы).
+let accentHex: [UInt32] = [0xFFFF6B3D, 0xFF2EC4A6, 0xFF4C9DFF, 0xFFE8B931, 0xFFE85D8F]
+let accents: [Color] = accentHex.map { Color(hex: $0) }
 
 private struct AccentKey: EnvironmentKey {
     static let defaultValue = accents[0]

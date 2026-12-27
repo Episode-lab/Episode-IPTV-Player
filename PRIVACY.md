@@ -27,4 +27,4 @@ This page is about Episode IPTV 1.3 for Android, Mac, Windows and Linux.
 - Camera settings, including the login and the password that you enter, are stored on the device and are **not encrypted**. Android: in the private settings of the app; Android backup is off for this app. Mac: in the app settings. Windows and Linux: in the file `camera.properties` in the app data folder (Windows: `%APPDATA%\Episode IPTV`; Linux: `~/.local/share/episode-iptv`).
 - The camera window can be turned off in **Settings → Cameras** (switch **Security camera**).
 
-If you have questions, write to epiai.lab@gmail.com.
+If you have questions, write to epiai.lab [at] gmail.com.

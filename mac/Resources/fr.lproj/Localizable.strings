@@ -267,3 +267,27 @@
 "Предыдущая камера" = "Caméra précédente";
 "Следующая камера" = "Caméra suivante";
 "Поменять камеру и канал местами" = "Échanger la caméra et la chaîne";
+
+/* Пульт на телефоне (1.4.0) */
+"Подключить пульт" = "Connecter la télécommande";
+"Пульт в браузере" = "Télécommande dans le navigateur";
+"Пульт на телефоне" = "Télécommande mobile";
+"QR-код, подключённые телефоны" = "Code QR, téléphones connectés";
+"Управление с телефона" = "Contrôle depuis le téléphone";
+"Телефон в домашней сети работает как пульт. Выключено — плеер не принимает команды." = "Un téléphone du réseau domestique sert de télécommande. Désactivé : le lecteur n’accepte aucune commande.";
+"Подключить телефон" = "Connecter un téléphone";
+"Показать QR-код" = "Afficher le code QR";
+"Отсканируйте камерой телефона. Код действует 5 минут." = "Scannez-le avec l’appareil photo du téléphone. Le code est valable 5 minutes.";
+"Код" = "Code";
+"Подключённые телефоны" = "Téléphones connectés";
+"Нет подключённых телефонов" = "Aucun téléphone connecté";
+"на связи" = "en ligne";
+"был" = "vu";
+"Отключить" = "Déconnecter";
+"Не удалось открыть порт для пульта" = "Impossible d’ouvrir le port de la télécommande";
+"Как пользоваться пультом" = "Utiliser la télécommande";
+"Телефон и плеер должны быть в одной домашней сети (один роутер или Wi-Fi)." = "Le téléphone et le lecteur doivent être sur le même réseau domestique (un routeur ou Wi-Fi).";
+"Android: отсканируйте QR-код камерой. Пульт откроется в браузере, приложение не нужно." = "Android : scannez le code QR avec l’appareil photo. La télécommande s’ouvre dans le navigateur, aucune application n’est nécessaire.";
+"iPhone: отсканируйте QR-код камерой. Пульт откроется в Safari, приложение не нужно." = "iPhone : scannez le code QR avec l’appareil photo. La télécommande s’ouvre dans Safari, aucune application n’est nécessaire.";
+"Значок на главном экране: в Chrome на Android — меню ⋮ › «Добавить на главный экран»; в Safari на iPhone — «Поделиться» › «На экран Домой». С этого значка пульт открывается сразу, на iPhone — на весь экран." = "Icône sur l’écran d’accueil : dans Chrome sur Android — menu ⋮ › « Ajouter à l’écran d’accueil » ; dans Safari sur iPhone — Partager › « Sur l’écran d’accueil ». L’icône ouvre la télécommande directement, en plein écran sur iPhone.";
+"Нет сети: подключите Mac к Wi-Fi или к роутеру" = "Pas de réseau : connectez le Mac au Wi-Fi ou à un routeur";
